@@ -1,0 +1,1674 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "\"Fix announced\": the fix is listed in the security data, but the package lists of the release do not offer it yet."
+msgstr ""
+
+msgid "%1$d–%2$d of %3$d"
+msgstr ""
+
+msgid "%d affected installations"
+msgstr ""
+
+msgid "%d entries loaded."
+msgstr ""
+
+msgid "%d fix(es) announced by the distribution are not yet in the package lists of the release (no \"update missing\" until they are published)."
+msgstr ""
+
+msgid "%s gets no free security updates any more (since %s)."
+msgstr ""
+
+msgid "%s has fixes that are not installed here: update to %s."
+msgstr ""
+
+msgid "(all)"
+msgstr ""
+
+msgid "+ sub-entities"
+msgstr ""
+
+msgid "A CVE number, or words of the description or the software name (all must match, -word excludes)."
+msgstr ""
+
+msgid "A newer version has been available for %d days."
+msgstr ""
+
+msgid "Accept risk"
+msgstr ""
+
+msgid "Accept risk…"
+msgstr ""
+
+msgid "Accepted (exception)"
+msgstr ""
+
+msgid "Accepted by an administrator until %s."
+msgstr ""
+
+msgid "Accepted risks (exceptions)"
+msgstr ""
+
+msgid "accepted until"
+msgstr ""
+
+msgid "action required"
+msgstr ""
+
+msgid "Action required"
+msgstr ""
+
+msgid "Action required (installations)"
+msgstr ""
+
+msgid "active"
+msgstr ""
+
+msgid "actively exploited"
+msgstr ""
+
+msgid "Actively exploited"
+msgstr ""
+
+msgid "actively exploited (CISA KEV)"
+msgstr ""
+
+msgid "Actively exploited (CISA KEV)"
+msgstr ""
+
+msgid "Actively exploited (CISA KEV), but the NVD has no version data: possibly affected."
+msgstr ""
+
+msgid "Actively exploited (installations)"
+msgstr ""
+
+msgid "Actively exploited according to CISA KEV, but the NVD has no version data for them. The check by version is therefore not possible: installations that are not on the newest version count as possibly affected. Please check the vendor advisory."
+msgstr ""
+
+msgid "Actively exploited only"
+msgstr ""
+
+msgid "actively exploited vulnerabilities (CISA KEV)"
+msgstr ""
+
+msgid "Actively exploited vulnerabilities (CISA KEV)"
+msgstr ""
+
+msgid "actively exploited vulnerability (CISA KEV) affects this version"
+msgstr ""
+
+msgid "Actively exploited vulnerability known for this product (CISA KEV), version is not the newest"
+msgstr ""
+
+msgid "Added"
+msgstr ""
+
+msgid "Affected computers"
+msgstr ""
+
+msgid "Affected software"
+msgstr ""
+
+msgid "Affected versions"
+msgstr ""
+
+msgid "All %d with something to do"
+msgstr ""
+
+msgid "all fixes"
+msgstr ""
+
+msgid "All installations are on the newest version, they are probably patched."
+msgstr ""
+
+msgid "All known security fixes of %s are installed."
+msgstr ""
+
+msgid "All known security fixes of the distribution are installed"
+msgstr ""
+
+msgid "All known security fixes of the distribution are installed."
+msgstr ""
+
+msgid "All software"
+msgstr ""
+
+msgid "all versions"
+msgstr ""
+
+msgid "Allow downloads of public data (endoflife.date, NVD, EPSS, CISA, Google, Microsoft)"
+msgstr ""
+
+msgid "An actively exploited vulnerability has no fix of the distribution yet."
+msgstr ""
+
+msgid "Ansible inventory"
+msgstr ""
+
+msgid "Ansible inventory (INI) of these computers: groups by priority (sd_kev, sd_critical, sd_red, sd_open, sd_outdated) and per software (sd_sw_...). Also usable as node source in Rundeck. Only names that are valid host names."
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "as of"
+msgstr ""
+
+msgid "As of"
+msgstr ""
+
+msgid "At most %d exceptions are possible."
+msgstr ""
+
+msgid "At most 180 days. Never valid for actively exploited vulnerabilities; void when a more serious vulnerability appears."
+msgstr ""
+
+msgid "auto"
+msgstr ""
+
+msgid "auto (version check)"
+msgstr ""
+
+msgid "Below minimum"
+msgstr ""
+
+msgid "Built-in mapping: this package uses the upstream version numbers of this product."
+msgstr ""
+
+msgid "By"
+msgstr ""
+
+msgid "Change since %s"
+msgstr ""
+
+msgid "Channel"
+msgstr ""
+
+msgid "Check installed versions exactly against the National Vulnerability Database"
+msgstr ""
+
+msgid "Check the distribution data now"
+msgstr ""
+
+msgid "checked"
+msgstr ""
+
+msgid "Checked for vulnerabilities"
+msgstr ""
+
+msgid "Checked: version-exact NVD / vendor data, CISA KEV and the Debian / Ubuntu fix data of the software in the plugin catalogue. Software outside these sources cannot be judged - \"not found\" is not a proof."
+msgstr ""
+
+msgid "CISA KEV catalogue not loaded yet."
+msgstr ""
+
+msgid "CISA KEV names only the software, not the versions: every version that is not the newest may be affected."
+msgstr ""
+
+msgid "CNA / CISA: versions from the CVE record, because the NVD has not analysed the CVE yet."
+msgstr ""
+
+msgid "Collapse"
+msgstr ""
+
+msgid "Compare with the package lists of the release (like \"apt list --upgradable\")"
+msgstr ""
+
+msgid "Compared with endoflife.date"
+msgstr ""
+
+msgid "Compared with the fix version of the release of each computer (Ubuntu CVE tracker, Debian security tracker). Back-ported fixes are recognised: a higher package revision contains the fix even if the upstream version is old."
+msgstr ""
+
+msgid "Compared with the newest fully rolled out version of the vendor list (the version of Chrome Enterprise, not Early Stable)"
+msgstr ""
+
+msgid "Compared with the official version list of the vendor"
+msgstr ""
+
+msgid "Compared with the security data of the source package %s."
+msgstr ""
+
+msgid "Computer"
+msgstr ""
+
+msgid "Computer view"
+msgstr ""
+
+msgid "computers"
+msgstr ""
+
+msgid "Computers"
+msgstr ""
+
+msgid "computers (CISA KEV)"
+msgstr ""
+
+msgid "computers affected"
+msgstr ""
+
+msgid "computers possibly affected"
+msgstr ""
+
+msgid "Computers that need an update"
+msgstr ""
+
+msgid "Computers to update"
+msgstr ""
+
+msgid "computers with a critical vulnerability"
+msgstr ""
+
+msgid "computers with a red version"
+msgstr ""
+
+msgid "computers with an actively exploited vulnerability"
+msgstr ""
+
+msgid "computers with CVSS 9.0 or higher"
+msgstr ""
+
+msgid "Computers with something to update"
+msgstr ""
+
+msgid "computers, possibly affected (CISA KEV)"
+msgstr ""
+
+msgid "Considered: the %d most urgent software products of the overview (with the same filters). Up-to-date versions, accepted risks and versions within the grace period count as no or low priority."
+msgstr ""
+
+msgid "created by"
+msgstr ""
+
+msgid "Created in the report of a software (\"Accept risk…\"). At most 180 days; never valid for actively exploited vulnerabilities; void when a more serious vulnerability appears. Expired exceptions have no effect and are removed after 90 days."
+msgstr ""
+
+msgid "critical"
+msgstr ""
+
+msgid "Critical"
+msgstr ""
+
+msgid "Critical only"
+msgstr ""
+
+msgid "Critical scores are always shown as black badges with the word \"Critical\". The pulsing is slow (no flashing), is switched off automatically for people who chose \"reduce motion\" in their system, and is never used in print or PDF."
+msgstr ""
+
+msgid "Critical vulnerabilities"
+msgstr ""
+
+msgid "Critical vulnerabilities (CVSS 9.0–10.0) pulse gently"
+msgstr ""
+
+msgid "Critical vulnerability (installations)"
+msgstr ""
+
+msgid "CSV export"
+msgstr ""
+
+msgid "Currently hidden software"
+msgstr ""
+
+msgid "CVE (CISA KEV)"
+msgstr ""
+
+msgid "CVE check"
+msgstr ""
+
+msgid "CVE view"
+msgstr ""
+
+msgid "CVE-2026-1234, openssh, remote code execution …"
+msgstr ""
+
+msgid "CVEs"
+msgstr ""
+
+msgid "CVEs in the inventory"
+msgstr ""
+
+msgid "CVEs known (CISA KEV)"
+msgstr ""
+
+msgid "CVSS 7.0 to 8.9"
+msgstr ""
+
+msgid "CVSS 9.0 or higher"
+msgstr ""
+
+msgid "CVSS = base score of the NVD (critical 9.0–10.0, high 7.0–8.9, medium 4.0–6.9, low below 4.0). \"Exploited\" = listed in the CISA KEV catalogue. EPSS shows only values of 1 % or more. The list covers the last years only (see settings)."
+msgstr ""
+
+msgid "CVSS max"
+msgstr ""
+
+msgid "Data: endoflife.date (MIT licence), CISA KEV (CC0), EPSS by FIRST (see www.first.org/epss), CVE records of the CVE Program (CVE® is a registered trademark of The MITRE Corporation), OSV, Debian, Ubuntu, Google, Microsoft. Licences and notices: THIRD-PARTY-NOTICES.md in the plugin folder."
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "days"
+msgstr ""
+
+msgid "Debian / Ubuntu data is being downloaded in the background."
+msgstr ""
+
+msgid "Debian / Ubuntu data not loaded yet."
+msgstr ""
+
+msgid "Debian / Ubuntu package: can only be checked with distribution data, there is none for it."
+msgstr ""
+
+msgid "Debian / Ubuntu package: rated with the fix versions of this release."
+msgstr ""
+
+msgid "Debian / Ubuntu package: the reference is the fix version of each release (see the versions)."
+msgstr ""
+
+msgid "Debian / Ubuntu packages (distribution data)"
+msgstr ""
+
+msgid "Debian and Ubuntu fix security problems by back-porting the patch into the old version (\"1:8.9p1-3ubuntu0.18\" is OpenSSH 8.9p1 with all fixes). Such packages are therefore never compared with upstream versions, endoflife.date or NVD version ranges, but only with the fix versions of the distribution itself (Ubuntu CVE tracker, Debian security tracker, via api.osv.dev), per release of each computer. Linux Mint uses the data of its Ubuntu base."
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Details in the CVE view"
+msgstr ""
+
+msgid "Display of critical vulnerabilities"
+msgstr ""
+
+msgid "Distribution"
+msgstr ""
+
+msgid "distribution (Debian/Ubuntu)"
+msgstr ""
+
+msgid "distribution fixes"
+msgstr ""
+
+msgid "Distribution package: the fix may be back-ported without a new version number."
+msgstr ""
+
+msgid "distro data only"
+msgstr ""
+
+msgid "Download EPSS data now"
+msgstr ""
+
+msgid "Download failed"
+msgstr ""
+
+msgid "Download failed: %s"
+msgstr ""
+
+msgid "Download interrupted, it will be retried."
+msgstr ""
+
+msgid "Download KEV catalogue now"
+msgstr ""
+
+msgid "Download lifecycle data now"
+msgstr ""
+
+msgid "Download paused, it continues the next time a page is opened."
+msgstr ""
+
+msgid "Download running in the background."
+msgstr ""
+
+msgid "Download vendor version lists now"
+msgstr ""
+
+msgid "Downloaded"
+msgstr ""
+
+msgid "Due date of CISA for this actively exploited vulnerability (US federal agencies must fix it by then, BOD 22-01). A good deadline for everybody."
+msgstr ""
+
+msgid "e.g. java -runtime, php*-fpm, CVE-2026-1234"
+msgstr ""
+
+msgid "e.g. linux, windows 11, ubuntu 22.04 -mint"
+msgstr ""
+
+msgid "end of life"
+msgstr ""
+
+msgid "End of life"
+msgstr ""
+
+msgid "End of life / too old"
+msgstr ""
+
+msgid "end of life, too old or security update missing"
+msgstr ""
+
+msgid "Entity"
+msgstr ""
+
+msgid "entries"
+msgstr ""
+
+msgid "EPSS (FIRST.org) estimates how likely a vulnerability is exploited in the next 30 days. The public daily file is downloaded once a day."
+msgstr ""
+
+msgid "EPSS exploit probability not loaded yet."
+msgstr ""
+
+msgid "EPSS: probability that this vulnerability is exploited in the next 30 days"
+msgstr ""
+
+msgid "Every computer is counted once, however many affected packages it has."
+msgstr ""
+
+msgid "Every CVE the plugin found in your inventory, worst first. Search a CVE number to see which software and how many computers it affects."
+msgstr ""
+
+msgid "Every newer version of this product ships security fixes: an outdated installation becomes a missing security update when the grace period is over."
+msgstr ""
+
+msgid "Every severity"
+msgstr ""
+
+msgid "every version that is not the newest (CISA KEV has no versions)"
+msgstr ""
+
+msgid "exact (NVD)"
+msgstr ""
+
+msgid "Exception not valid: actively exploited"
+msgstr ""
+
+msgid "Exception not valid: new serious vulnerability"
+msgstr ""
+
+msgid "Exception removed."
+msgstr ""
+
+msgid "Exception saved."
+msgstr ""
+
+msgid "Exclude updates, KBs and noise"
+msgstr ""
+
+msgid "Expand"
+msgstr ""
+
+msgid "expired"
+msgstr ""
+
+msgid "Exploit probability (EPSS)"
+msgstr ""
+
+msgid "Exploited"
+msgstr ""
+
+msgid "Exploited (installations)"
+msgstr ""
+
+msgid "Exploited vulnerabilities"
+msgstr ""
+
+msgid "Exploited vulnerabilities from the CISA KEV catalogue"
+msgstr ""
+
+msgid "Filters"
+msgstr ""
+
+msgid "Filters are kept until you click Reset."
+msgstr ""
+
+msgid "fix announced"
+msgstr ""
+
+msgid "fix by"
+msgstr ""
+
+msgid "Fix only with Ubuntu Pro (ESM)"
+msgstr ""
+
+msgid "Fix versions of Debian and Ubuntu (api.osv.dev)"
+msgstr ""
+
+msgid "fix versions of the distribution (per release)"
+msgstr ""
+
+msgid "Fixed in"
+msgstr ""
+
+msgid "fixed in"
+msgstr ""
+
+msgid "Fixes of the distribution missing"
+msgstr ""
+
+msgid "Fixes of the distribution that are not installed"
+msgstr ""
+
+msgid "For products of the built-in list the installed version is compared exactly with the NVD data; the badge shows the highest CVSS score (critical = black, high = red, medium = orange, low = grey). The flame marks actively exploited vulnerabilities (CISA KEV). For all other software only the CISA KEV hint by product name is shown: KEV has no version data, so installations that are not on the newest version are marked as possibly affected. \"?\" means the product name match is uncertain. Please verify."
+msgstr ""
+
+msgid "For some installed versions the version number is not precise enough for an exact check (marked \"?\")."
+msgstr ""
+
+msgid "for the rated installations"
+msgstr ""
+
+msgid "For these products every newer version ships security fixes. An outdated installation turns red (\"security update missing\") when the newer version comes from a reliable source (vendor list or endoflife.date) and the grace period is over. One regular expression per line."
+msgstr ""
+
+msgid "from Sury"
+msgstr ""
+
+msgid "Full report"
+msgstr ""
+
+msgid "Grace period for updates (days)"
+msgstr ""
+
+msgid "hidden"
+msgstr ""
+
+msgid "high"
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "High or worse"
+msgstr ""
+
+msgid "hint (CISA KEV)"
+msgstr ""
+
+msgid "History"
+msgstr ""
+
+msgid "incl. possibly affected"
+msgstr ""
+
+msgid "Include sub-entities"
+msgstr ""
+
+msgid "Includes"
+msgstr ""
+
+msgid "incomplete"
+msgstr ""
+
+msgid "install the security updates of the distribution on %d installations"
+msgstr ""
+
+msgid "Installations"
+msgstr ""
+
+msgid "installations"
+msgstr ""
+
+msgid "installations affected"
+msgstr ""
+
+msgid "Installations in grace period"
+msgstr ""
+
+msgid "installations with a critical CVE"
+msgstr ""
+
+msgid "Installations with a newer version that is younger than the grace period of %d days: they stay yellow."
+msgstr ""
+
+msgid "installations with a time-limited exception"
+msgstr ""
+
+msgid "installations with an actively exploited vulnerability"
+msgstr ""
+
+msgid "Installations with critical CVE"
+msgstr ""
+
+msgid "Installations with CVE"
+msgstr ""
+
+msgid "installations without a fix of the distribution"
+msgstr ""
+
+msgid "Installed"
+msgstr ""
+
+msgid "installed"
+msgstr ""
+
+msgid "Invalid endoflife.date product: %s"
+msgstr ""
+
+msgid "Invalid KEV product name: %s"
+msgstr ""
+
+msgid "Invalid NVD product name: %s"
+msgstr ""
+
+msgid "Invalid pattern: %s"
+msgstr ""
+
+msgid "Inventory is \"too old\" after (days)"
+msgstr ""
+
+msgid "Inventory too old"
+msgstr ""
+
+msgid "Inventory totals as of"
+msgstr ""
+
+msgid "It comes from the security updates."
+msgstr ""
+
+msgid "It gets no security updates from this release: check whether it is still needed (apt autoremove / apt purge) or replace it."
+msgstr ""
+
+msgid "Java: the NVD names the last affected update, the fix is in the next newer one. Only the first three numbers count (21.0.13.1 equals 21.0.13)."
+msgstr ""
+
+msgid "Keep the inventory totals for 5 minutes (faster pages)"
+msgstr ""
+
+msgid "KEV (name only)"
+msgstr ""
+
+msgid "KEV lists products, not versions: please check the vendor advisory."
+msgstr ""
+
+msgid "known"
+msgstr ""
+
+msgid "Known vulnerabilities"
+msgstr ""
+
+msgid "Known vulnerabilities (CVE)"
+msgstr ""
+
+msgid "Last download failed:"
+msgstr ""
+
+msgid "Last inventory"
+msgstr ""
+
+msgid "Latest"
+msgstr ""
+
+msgid "latest"
+msgstr ""
+
+msgid "Lifecycle data and inventory"
+msgstr ""
+
+msgid "Lifecycle data from endoflife.date"
+msgstr ""
+
+msgid "Lifecycle data URL:"
+msgstr ""
+
+msgid "Linux distribution package: compared by upstream version. The distribution may have back-ported security fixes."
+msgstr ""
+
+msgid "Linux distribution packages: the list compares upstream version numbers. Distributions often fix vulnerabilities without a new upstream version (back-port), so entries marked \"Distro\" may already be fixed. Please check the distribution security tracker."
+msgstr ""
+
+msgid "lists"
+msgstr ""
+
+msgid "lists could not be loaded (see settings)."
+msgstr ""
+
+msgid "Lists whose newest release is older than 45 days are not used (the vendor data would be out of date)."
+msgstr ""
+
+msgid "loading"
+msgstr ""
+
+msgid "loading…"
+msgstr ""
+
+msgid "Low"
+msgstr ""
+
+msgid "manual mapping"
+msgstr ""
+
+msgid "Manual mappings, one per line: regular expression => KEV product name. Example:"
+msgstr ""
+
+msgid "Manual mappings, one per line: regular expression => product. They win over the automatic match. Example:"
+msgstr ""
+
+msgid "Mark software with actively exploited vulnerabilities (CVE)"
+msgstr ""
+
+msgid "Match automatically by name"
+msgstr ""
+
+msgid "Match software to endoflife.date"
+msgstr ""
+
+msgid "Medium"
+msgstr ""
+
+msgid "Medium or worse"
+msgstr ""
+
+msgid "minimum"
+msgstr ""
+
+msgid "Minimum version"
+msgstr ""
+
+msgid "more"
+msgstr ""
+
+msgid "name match uncertain"
+msgstr ""
+
+msgid "new release line"
+msgstr ""
+
+msgid "Newer Early Stable %s is being rolled out to %s %% of the users; it counts once all users get it."
+msgstr ""
+
+msgid "Newer than the stable version (beta or dev channel)."
+msgstr ""
+
+msgid "Newer version %s is being rolled out in steps (%s %% of the users so far); it counts once all users get it."
+msgstr ""
+
+msgid "newest added"
+msgstr ""
+
+msgid "Newest version"
+msgstr ""
+
+msgid "newest version in GLPI"
+msgstr ""
+
+msgid "Newest version in the package lists of %s (no security data for this package)."
+msgstr ""
+
+msgid "Newest version in the PHP repository of Ondřej Surý for %s."
+msgstr ""
+
+msgid "Newest version known to the plugin, but a serious known vulnerability (CVSS 7.0 or higher, or actively exploited) still affects it."
+msgstr ""
+
+msgid "newest version, but a serious vulnerability is still open"
+msgstr ""
+
+msgid "Next page"
+msgstr ""
+
+msgid "No computer in the selected entities has an affected version."
+msgstr ""
+
+msgid "No computer needs an update of this software."
+msgstr ""
+
+msgid "No computer with an open update for these filters."
+msgstr ""
+
+msgid "No CVE matches."
+msgstr ""
+
+msgid "No distribution data loaded yet."
+msgstr ""
+
+msgid "No exceptions."
+msgstr ""
+
+msgid "No fix known yet"
+msgstr ""
+
+msgid "no fix yet"
+msgstr ""
+
+msgid "no fixed version yet: follow the vendor advisory (%d installations)"
+msgstr ""
+
+msgid "No installation found for these filters."
+msgstr ""
+
+msgid "No installation of this software on a computer you may see."
+msgstr ""
+
+msgid "No lifecycle data from endoflife.date yet: the newest version found in GLPI is used as reference."
+msgstr ""
+
+msgid "No software found for these filters."
+msgstr ""
+
+msgid "No software in your inventory is affected by this CVE, as far as the data of the plugin goes."
+msgstr ""
+
+msgid "No verdict without evidence: red only for end of life, below the minimum version, a known serious or actively exploited vulnerability of exactly this version, or a newer version from a reliable source after the grace period. The newest version found in GLPI is only a weak reference (marked *) and never makes anything red."
+msgstr ""
+
+msgid "No verdict: Linux package without data of the distribution. A newer version elsewhere in GLPI may belong to another release and never reach this one."
+msgstr ""
+
+msgid "No verdict: no distribution data is downloaded for this release."
+msgstr ""
+
+msgid "No verdict: the check with distribution data is switched off in the settings."
+msgstr ""
+
+msgid "No verdict: the operating system is unknown or not Debian, Ubuntu or Linux Mint."
+msgstr ""
+
+msgid "No verdict: the version %s cannot come from the source package %s (other version line, e.g. an extension of another project with the same name prefix). Its security data does not apply."
+msgstr ""
+
+msgid "No verdict: the version does not fit the version line in the package name (e.g. an extension with its own version), so the data of that product does not apply."
+msgstr ""
+
+msgid "No verdict: there is no data of the distribution for this package (can only be checked with distribution data)."
+msgstr ""
+
+msgid "No verdict: this package has an own version number that cannot be compared with the fix version of the source package."
+msgstr ""
+
+msgid "No vulnerability with version data known in the NVD for the installed versions."
+msgstr ""
+
+msgid "not checked"
+msgstr ""
+
+msgid "Not checked."
+msgstr ""
+
+msgid "Not from the package lists of the release (installed by hand or from another source): compared with the newest version of this software in GLPI."
+msgstr ""
+
+msgid "not known"
+msgstr ""
+
+msgid "not loaded yet"
+msgstr ""
+
+msgid "Not loaded yet."
+msgstr ""
+
+msgid "not on the newest version"
+msgstr ""
+
+msgid "Not rated (no reliable source)"
+msgstr ""
+
+msgid "Not rated by the NVD yet"
+msgstr ""
+
+msgid "Not rated:"
+msgstr ""
+
+msgid "Note: since 2026 the NVD adds version data to only part of the new CVEs. A vulnerability without version data cannot be assigned to a version here. \"0 CVE\" therefore does not mean \"safe\": please also follow the vendor security notices."
+msgstr ""
+
+msgid "Nothing to update on this computer."
+msgstr ""
+
+msgid "NVD data not loaded yet."
+msgstr ""
+
+msgid "NVD download is switched off."
+msgstr ""
+
+msgid "NVD update started. It runs in the background while this page is open."
+msgstr ""
+
+msgid "NVD vulnerability data is being downloaded in the background."
+msgstr ""
+
+msgid "NVD vulnerability data not loaded yet."
+msgstr ""
+
+msgid "of computers"
+msgstr ""
+
+msgid "of installations"
+msgstr ""
+
+msgid "of which EOL"
+msgstr ""
+
+msgid "Official version list of the vendor"
+msgstr ""
+
+msgid "Official version lists of Google (Chrome) and Microsoft (Edge)"
+msgstr ""
+
+msgid "old"
+msgstr ""
+
+msgid "older than %d days"
+msgstr ""
+
+msgid "One computer can have several affected packages (php, php-cli, php-common ...). Every computer is counted once."
+msgstr ""
+
+msgid "One regular expression per line, case-insensitive, matched against the software name. Lines starting with # are ignored."
+msgstr ""
+
+msgid "One value per day for the entities you see, recorded when the overview is opened without filters. Only numbers are stored, in the plugin data folder."
+msgstr ""
+
+msgid "Only computers that need something, the most urgent first, at most %d. The full report lists every computer."
+msgstr ""
+
+msgid "Only fixed package names of the plugin and fixed release names are sent (no versions, nothing from GLPI). Packages without data stay grey: \"can only be checked with distribution data\"."
+msgstr ""
+
+msgid "Only not checked exactly for vulnerabilities"
+msgstr ""
+
+msgid "Only software with %s."
+msgstr ""
+
+msgid "Only the first %d computers are listed."
+msgstr ""
+
+msgid "Only these fixed public lists are downloaded, once a day, in the background; nothing from GLPI is sent. They know every build, platform and channel (incl. Extended Stable), so parallel builds such as 158.0.8127.88 and .89 count as the same release."
+msgstr ""
+
+msgid "only this software record"
+msgstr ""
+
+msgid "Only totals per software, version and operating system are kept, in the protected data folder of the plugin, separately for every set of entities. Pages show their \"as of\" time and a link to read the database again. Saving the settings empties this cache."
+msgstr ""
+
+msgid "only version"
+msgstr ""
+
+msgid "Only vulnerabilities added in the last (days)"
+msgstr ""
+
+msgid "Only vulnerabilities published in the last (days)"
+msgstr ""
+
+msgid "Only with critical vulnerabilities (CVSS 9.0+)"
+msgstr ""
+
+msgid "Only with end-of-life installations"
+msgstr ""
+
+msgid "Only with known vulnerabilities (CVE)"
+msgstr ""
+
+msgid "Only with outdated or vulnerable installations"
+msgstr ""
+
+msgid "Only without endoflife.date data"
+msgstr ""
+
+msgid "Open without a fix of the distribution"
+msgstr ""
+
+msgid "Operating system"
+msgstr ""
+
+msgid "Operating system: %s gets security updates until %s."
+msgstr ""
+
+msgid "Order: actively exploited > critical > high > action required > vulnerability open > update available, weighted by the number of installations. Installations within the grace period and accepted risks do not count."
+msgstr ""
+
+msgid "OS"
+msgstr ""
+
+msgid "Outdated"
+msgstr ""
+
+msgid "Overall status"
+msgstr ""
+
+msgid "overdue since"
+msgstr ""
+
+msgid "Own products, one per line: regular expression => NVD name \"vendor:product\" (as in the CPE name, lower case). Example:"
+msgstr ""
+
+msgid "Package lists of the releases (apt)"
+msgstr ""
+
+msgid "packages"
+msgstr ""
+
+msgid "packages with data"
+msgstr ""
+
+msgid "Pages"
+msgstr ""
+
+msgid "PDF / print"
+msgstr ""
+
+msgid "Per page"
+msgstr ""
+
+msgid "per release"
+msgstr ""
+
+msgid "Platform"
+msgstr ""
+
+msgid "Please give a reason (at least 5 characters)."
+msgstr ""
+
+msgid "Possibly a correct Extended Stable installation: the vendor list has no data for that channel, so this is never red because of its age."
+msgstr ""
+
+msgid "possibly affected"
+msgstr ""
+
+msgid "possibly affected by an actively exploited vulnerability"
+msgstr ""
+
+msgid "Previous page"
+msgstr ""
+
+msgid "Priority"
+msgstr ""
+
+msgid "Priority of the distribution"
+msgstr ""
+
+msgid "Product"
+msgstr ""
+
+msgid "Product (KEV)"
+msgstr ""
+
+msgid "products"
+msgstr ""
+
+msgid "Products"
+msgstr ""
+
+msgid "Products checked by default"
+msgstr ""
+
+msgid "products checked exactly"
+msgstr ""
+
+msgid "products with an exact check by version; for the others only the CISA KEV hint exists (filter: not checked)"
+msgstr ""
+
+msgid "products, installations possibly affected"
+msgstr ""
+
+msgid "programs rated"
+msgstr ""
+
+msgid "Programs that need something"
+msgstr ""
+
+msgid "programs with CVSS 9.0 or higher"
+msgstr ""
+
+msgid "programs, possibly affected (CISA KEV)"
+msgstr ""
+
+msgid "Published"
+msgstr ""
+
+msgid "Quick filter…"
+msgstr ""
+
+msgid "Ransomware"
+msgstr ""
+
+msgid "ransomware"
+msgstr ""
+
+msgid "Rate Debian / Ubuntu packages with the fix versions of the distribution"
+msgstr ""
+
+msgid "Rating rules and vendor version lists"
+msgstr ""
+
+msgid "read again"
+msgstr ""
+
+msgid "Read only. On a software: rating of its versions and the computers that need an update. On a computer: its programs that need an update. Same rights as the report (Software: read; computer names only with Computer: read)."
+msgstr ""
+
+msgid "Read-only report: no data is changed in GLPI and no inventory data leaves the server."
+msgstr ""
+
+msgid "Reason"
+msgstr ""
+
+msgid "Reason (shown to everybody)"
+msgstr ""
+
+msgid "Red because of a known serious or actively exploited vulnerability of this version."
+msgstr ""
+
+msgid "Red only with evidence: end of life, below the minimum version, a known serious or actively exploited vulnerability, or a newer version from a reliable source after the grace period of %d days (↻ = still within the grace period)."
+msgstr ""
+
+msgid "Red: a fix of the distribution with high or critical severity, or for an actively exploited vulnerability, is missing."
+msgstr ""
+
+msgid "Red: security relevant product and the grace period is over."
+msgstr ""
+
+msgid "Red: the operating system release is out of support."
+msgstr ""
+
+msgid "Red: the release line gets no more updates (end of life)."
+msgstr ""
+
+msgid "reference"
+msgstr ""
+
+msgid "Reference"
+msgstr ""
+
+msgid "Reference released"
+msgstr ""
+
+msgid "Reference version and its source"
+msgstr ""
+
+msgid "Release"
+msgstr ""
+
+msgid "Release line"
+msgstr ""
+
+msgid "release line still supported"
+msgstr ""
+
+msgid "release unknown"
+msgstr ""
+
+msgid "Released"
+msgstr ""
+
+msgid "released"
+msgstr ""
+
+msgid "Releases"
+msgstr ""
+
+msgid "Reload page"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Remove exception"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Restore defaults"
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "rolled out to all users on"
+msgstr ""
+
+msgid "rollout"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Save as PDF / print"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Search CVE"
+msgstr ""
+
+msgid "Search software"
+msgstr ""
+
+msgid "Searches name and version of the operating system. linux = every Linux distribution (also Ubuntu, Debian, Rocky ...), windows, macos, bsd. -word excludes."
+msgstr ""
+
+msgid "security relevant"
+msgstr ""
+
+msgid "Security relevant software"
+msgstr ""
+
+msgid "Security update missing"
+msgstr ""
+
+msgid "security update missing"
+msgstr ""
+
+msgid "Security updates of the distribution (Debian / Ubuntu)"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Settings saved."
+msgstr ""
+
+msgid "Several words: all must match. -word: must not match. \"two words\": exactly this text. *: any text. A CVE number shows the software with this CVE."
+msgstr ""
+
+msgid "Severity"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Show as table"
+msgstr ""
+
+msgid "Show the exploit probability (EPSS)"
+msgstr ""
+
+msgid "Show the tab \"Softwaredeck\" on software and computers"
+msgstr ""
+
+msgid "shown"
+msgstr ""
+
+msgid "since"
+msgstr ""
+
+msgid "Since 2026 the NVD adds no version data to many new CVEs. For the products below the plugin then reads the affected versions from the CVE record of the publisher (CVE program, github.com/CVEProject/cvelistV5). Requests: NVD keyword search with the fixed product word and the CVE record by its CVE id - never anything from your inventory. As soon as the NVD has version data for a CVE, only the NVD counts."
+msgstr ""
+
+msgid "skipped"
+msgstr ""
+
+msgid "Skipped (unknown to the NVD):"
+msgstr ""
+
+msgid "Software"
+msgstr ""
+
+msgid "Software or version missing."
+msgstr ""
+
+msgid "software products"
+msgstr ""
+
+msgid "Software report"
+msgstr ""
+
+msgid "Software report: %s"
+msgstr ""
+
+msgid "Software versions"
+msgstr ""
+
+msgid "Software versions settings"
+msgstr ""
+
+msgid "Some programs cannot be rated (grey), see below."
+msgstr ""
+
+msgid "Some versions are Linux distribution packages (Debian, Ubuntu, ...). They are compared by their upstream version. Distributions sometimes back-port security fixes without a new upstream version, so please check the distribution security tracker for red entries."
+msgstr ""
+
+msgid "Some versions are not packages of the release of their computer (left over after an upgrade or from another source). The fix versions of that release do not apply to them, so no CVE is reported for them. Check whether they are still needed (apt autoremove / apt purge)."
+msgstr ""
+
+msgid "Some versions have no verdict (grey). Why: see the \"?\" of the version."
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "source packages"
+msgstr ""
+
+msgid "Source: api.osv.dev (Ubuntu CVE tracker, Debian security tracker). Severity: priority of the distribution and CVSS 3, the worse of both. Red = a fix with high/critical severity or an actively exploited one is missing; yellow = only fixes with lower severity are missing."
+msgstr ""
+
+msgid "staged rollout"
+msgstr ""
+
+msgid "State"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Status according to version check"
+msgstr ""
+
+msgid "step %1$d of %2$d"
+msgstr ""
+
+msgid "Still within the grace period of %d days: yellow."
+msgstr ""
+
+msgid "Stored in the plugin data folder, not in the GLPI database."
+msgstr ""
+
+msgid "Tabs and speed"
+msgstr ""
+
+msgid "the check with distribution data is switched off in the settings. Debian / Ubuntu packages are not compared with upstream versions, because back-ported fixes would make that wrong."
+msgstr ""
+
+msgid "The complete public catalogue is downloaded once a day, no inventory data is sent:"
+msgstr ""
+
+msgid "The computer list needs the right to read computers in GLPI."
+msgstr ""
+
+msgid "The computers with the most urgent updates first: actively exploited > critical > high > action required > vulnerability open > update available."
+msgstr ""
+
+msgid "The data is being downloaded in the background while a page of the plugin is open."
+msgstr ""
+
+msgid "The data of the distribution for this package is still being downloaded (background download while a page of the plugin is open)."
+msgstr ""
+
+msgid "The data of the distribution for this package is still being downloaded."
+msgstr ""
+
+msgid "The distribution has announced a fix, but the package lists of the release do not have it yet. apt cannot install it yet."
+msgstr ""
+
+msgid "The distribution may have back-ported the fix."
+msgstr ""
+
+msgid "The end date must be between today and %d days from now."
+msgstr ""
+
+msgid "The exact data for this product is still being downloaded."
+msgstr ""
+
+msgid "The exception list is locked, please try again."
+msgstr ""
+
+msgid "The fix versions of this release do not apply to it, so no CVE verdict."
+msgstr ""
+
+msgid "The history starts now: one value per day is recorded when the overview is opened without filters. The charts appear from the second day on."
+msgstr ""
+
+msgid "The NVD does not know this product name, it cannot be checked exactly."
+msgstr ""
+
+msgid "The NVD has no version data for many new CVEs, so this is no guarantee."
+msgstr ""
+
+msgid "The NVD has no version data for the actively exploited vulnerabilities listed below."
+msgstr ""
+
+msgid "The NVD has no version data for this CVE yet. The affected versions come from the CVE record of the publisher (CNA) or of CISA."
+msgstr ""
+
+msgid "The package lists of %s have a newer version: update to %s."
+msgstr ""
+
+msgid "The package lists of this release are not loaded yet: packages without security data cannot be rated (grey) until they are. Status: Softwaredeck settings, Debian / Ubuntu."
+msgstr ""
+
+msgid "The PHP repository of Ondřej Surý for %s has a newer version: update to %s."
+msgstr ""
+
+msgid "The plugin contacts ONLY these servers (fixed list in the code), over HTTPS, and sends no inventory data. If you use a firewall, allow:"
+msgstr ""
+
+msgid "The plugin downloads the same package lists a server gets with \"apt update\" (release, updates and security, amd64; Ubuntu main and universe, Debian main; PHP by Ondřej Surý). Then \"security update missing\" is only shown when the archive of the release really offers the fixed version, packages from another release are recognised exactly, and packages without security data are compared with the newest version of their release. Nothing from GLPI is sent: only fixed files are requested. The lists are checked with the SHA-256 values of the InRelease file (HTTPS); the PGP signature itself is not checked."
+msgstr ""
+
+msgid "The public data of the products below is downloaded step by step in the background while a plugin page is open (first time about 20–30 minutes, then daily only the changes). Only product names of this list are requested, never anything from your inventory. Matching happens on your server."
+msgstr ""
+
+msgid "The Softwaredeck tab could not be built. Details are in the GLPI log."
+msgstr ""
+
+msgid "The source has no release date, so it counts as old (safe side)."
+msgstr ""
+
+msgid "The totals per software and version are kept for 5 minutes to make the page faster."
+msgstr ""
+
+msgid "The version number cannot be read."
+msgstr ""
+
+msgid "The version number is not precise enough for the vendor list."
+msgstr ""
+
+msgid "The vulnerability data for this product is still being downloaded."
+msgstr ""
+
+msgid "These CVEs affect the installed version, but the distribution has no fix yet (often low priority or still being analysed). An update cannot help; they are shown for information and are only orange when actively exploited."
+msgstr ""
+
+msgid "Third-party repository: ships the upstream version, so it is compared like the upstream software, not with the fixes of Debian / Ubuntu."
+msgstr ""
+
+msgid "This package comes from %s and is not in the package lists of %s."
+msgstr ""
+
+msgid "This package comes from %s, not from %s (left over after an upgrade or from another source)."
+msgstr ""
+
+msgid "This package is not a package of %s (other version line or binary package; left over after an upgrade or from another source)."
+msgstr ""
+
+msgid "This package is not in the package lists of %s (Ubuntu: main and universe are checked). It comes from another source, another release or a component that is not checked."
+msgstr ""
+
+msgid "This product is not part of the version-exact check."
+msgstr ""
+
+msgid "This product is not part of the version-exact vulnerability check (only the products of the built-in list and your own entries are checked). The CISA KEV catalogue has no entry for this name."
+msgstr ""
+
+msgid "This release line gets no more updates (newest version of the line: %s). An update means changing to a newer line."
+msgstr ""
+
+msgid "This software matches an exclusion pattern (update/KB). It is hidden in the overview."
+msgstr ""
+
+msgid "This software version was not found in the inventory."
+msgstr ""
+
+msgid "This version is an Early Stable: the vendor gives it to a small share of the users first. Up to date."
+msgstr ""
+
+msgid "This version is still being rolled out in steps by the vendor. Up to date."
+msgstr ""
+
+msgid "This version number is not precise enough for an exact vulnerability check."
+msgstr ""
+
+msgid "Tip: choose \"Save as PDF\" as printer."
+msgstr ""
+
+msgid "To update"
+msgstr ""
+
+msgid "Too much software for an exact count: installations are shown (one computer with several affected packages counts several times)."
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Ubuntu Pro (ESM) package on a release without standard support: these fixes are not checked by the plugin."
+msgstr ""
+
+msgid "Unable to create the plugin data folder."
+msgstr ""
+
+msgid "Unable to start the NVD update."
+msgstr ""
+
+msgid "Unable to start the update of the Debian / Ubuntu data."
+msgstr ""
+
+msgid "Unable to write the exception list."
+msgstr ""
+
+msgid "Unable to write the settings file."
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "Unknown exception."
+msgstr ""
+
+msgid "up to date"
+msgstr ""
+
+msgid "Up to date"
+msgstr ""
+
+msgid "Up to date %"
+msgstr ""
+
+msgid "Up to date, vulnerability open"
+msgstr ""
+
+msgid "update %d installations to %s"
+msgstr ""
+
+msgid "Update available"
+msgstr ""
+
+msgid "update available"
+msgstr ""
+
+msgid "Update NVD data now"
+msgstr ""
+
+msgid "Update of the Debian / Ubuntu data started. It runs in the background while this page is open."
+msgstr ""
+
+msgid "Update to"
+msgstr ""
+
+msgid "Updates need some days to reach every computer. During this time an outdated installation stays yellow (\"rollout\"). A known serious vulnerability of the installed version makes it red at once."
+msgstr ""
+
+msgid "updates/KBs hidden"
+msgstr ""
+
+msgid "Use the official version lists of Google (Chrome) and Microsoft (Edge)"
+msgstr ""
+
+msgid "Use the versions of the CVE record (CNA / CISA) when the NVD has none"
+msgstr ""
+
+msgid "used by ransomware"
+msgstr ""
+
+msgid "User"
+msgstr ""
+
+msgid "Valid until"
+msgstr ""
+
+msgid "Vendor version lists loaded."
+msgstr ""
+
+msgid "Vendor version lists not loaded yet."
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "Version check"
+msgstr ""
+
+msgid "Version distribution"
+msgstr ""
+
+msgid "Versions"
+msgstr ""
+
+msgid "versions"
+msgstr ""
+
+msgid "Vulnerabilities"
+msgstr ""
+
+msgid "Vulnerabilities (CVE)"
+msgstr ""
+
+msgid "Vulnerabilities and CVSS scores from the NVD"
+msgstr ""
+
+msgid "Vulnerabilities with CVSS score (NVD)"
+msgstr ""
+
+msgid "Vulnerability"
+msgstr ""
+
+msgid "Vulnerability data is being downloaded in the background. Please keep this page open."
+msgstr ""
+
+msgid "Vulnerability data is still being downloaded. Open the full report to continue the download."
+msgstr ""
+
+msgid "Vulnerability data is up to date."
+msgstr ""
+
+msgid "vulnerability open"
+msgstr ""
+
+msgid "Weak reference: compared with the newest version found in GLPI only. Never red for this reason."
+msgstr ""
+
+msgid "Weak reference: the newest version found in GLPI (no exact version from the vendor or endoflife.date). It never makes anything red."
+msgstr ""
+
+msgid "Weak reference: the newest version found in GLPI. It never makes anything red."
+msgstr ""
+
+msgid "What to do first?"
+msgstr ""
+
+msgid "Where else in the inventory? (CVE view)"
+msgstr ""
+
+msgid "with endoflife.date data"
+msgstr ""
+
+msgid "with sub-entities"
+msgstr ""
+
+msgid "with versions of the CVE record"
+msgstr ""
+
+msgid "without NVD versions"
+msgstr ""
+
+msgid "without sub-entities"
+msgstr ""
+
+msgid "Without the exception"
+msgstr ""
+
+msgid "Yellow, not red: there is no security data for this package."
+msgstr ""
+
+msgid "yes (CISA KEV)"
+msgstr ""
+

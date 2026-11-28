@@ -1,0 +1,5 @@
+{# column head that sorts on the server. Expects: sorts, key, label, cls (optional), title (optional) #}
+{% set st = sorts[key] ?? null %}
+<th class="{{ cls|default('') }}"{% if st and st.dir %} aria-sort="{{ st.dir }}"{% endif %}{% if title|default('') %} title="{{ title }}"{% endif %}>
+   {% if st %}<a class="sd-sortbtn" href="{{ st.url }}">{{ label }}<span class="sd-sortmark" aria-hidden="true"></span></a>{% else %}{{ label }}{% endif %}
+</th>

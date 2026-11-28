@@ -1,0 +1,171 @@
+<?php
+
+/**
+ * Softwaredeck plugin for GLPI - GPL-3.0-or-later
+ */
+
+namespace GlpiPlugin\Softwaredeck;
+
+if (!defined('GLPI_ROOT')) {
+    die("Sorry. You can't access this file directly");
+}
+
+/**
+ * Version numbers as integer lists, for exact comparison with the version
+ * ranges of the vulnerability database.
+ *
+ * PHP's version_compare() is not used on purpose: it treats "21" as older
+ * than "21.0" and "21.0.0", which would give wrong results for ranges.
+ * Here missing parts count as 0, so "21" == "21.0.0".
+ *
+ * Styles:
+ *  - default: first dotted number, optional single trailing letter
+ *             ("1.1.1w" -> [1,1,1,23], "9.2p1" -> [9,2], "128.5.0esr" -> [128,5,0]).
+ *             A Debian/RPM epoch ("2:8.2.7-1") is removed first.
+ *  - python:  like default, plus the Windows installer notation 3.12.1150.0 -> 3.12.1.
+ *  - java:    major.minor.update, old and new notations are unified:
+ *             "1.8.0_391", "8u391", "8.0.3910.11" (Oracle MSI), "8.0.392.8"
+ *             (Temurin MSI) -> [8,0,391 or 392];  "17.0.9+9", "17.0.9.9" -> [17,0,9].
+ */
+final class VersionUtil
+{
+    public const STYLE_DEFAULT = 'default';
+    public const STYLE_JAVA    = 'java';
+    public const STYLE_PYTHON  = 'python';
+
+    /**
+     * @return list<int>|null null when the text contains no usable version
+     */
+    public static function parse(string $version, string $style = self::STYLE_DEFAULT): ?array
+    {
+        $v = trim($version);
+        if ($v === '' || strlen($v) > 120) {
+            return null;
+        }
+        // Debian / RPM epoch: "1:2.39.2-1.1" -> "2.39.2-1.1"
+        $v = (string) preg_replace('/^\d+:(?=\d)/', '', $v);
+
+        if ($style === self::STYLE_JAVA) {
+            return self::parseJava($v);
+        }
+
+        if (preg_match('/\d+(?:\.\d+)*/', $v, $m, PREG_OFFSET_CAPTURE) !== 1) {
+            return null;
+        }
+        $parts = self::ints($m[0][0], '.');
+        if ($parts === null) {
+            return null;
+        }
+        // Python MSI installers write 3.12.1150.0 for 3.12.1 (patch * 1000 + release level)
+        if ($style === self::STYLE_PYTHON && isset($parts[2]) && $parts[2] >= 1000) {
+            $parts[2] = intdiv($parts[2], 1000);
+            $parts    = array_slice($parts, 0, 3);
+        }
+        // OpenSSL style: one trailing letter is one more part (1.1.1w > 1.1.1v)
+        $rest = substr($v, $m[0][1] + strlen($m[0][0]));
+        if (preg_match('/^([a-z])(?![a-z0-9])/i', $rest, $l) === 1) {
+            $parts[] = ord(strtolower($l[1])) - 96;
+        }
+        return $parts;
+    }
+
+    /**
+     * @param list<int> $a
+     * @param list<int> $b
+     */
+    public static function compare(array $a, array $b): int
+    {
+        $n = max(count($a), count($b));
+        for ($i = 0; $i < $n; $i++) {
+            $x = $a[$i] ?? 0;
+            $y = $b[$i] ?? 0;
+            if ($x !== $y) {
+                return $x <=> $y;
+            }
+        }
+        return 0;
+    }
+
+    /**
+     * Human readable form of parsed parts ("8u391" for old Java, else dotted).
+     *
+     * @param list<int> $parts
+     */
+    public static function format(array $parts, string $style = self::STYLE_DEFAULT): string
+    {
+        if ($style === self::STYLE_JAVA && ($parts[0] ?? 0) === 8 && ($parts[1] ?? 0) === 0 && isset($parts[2])) {
+            return '8u' . $parts[2];
+        }
+        return implode('.', $parts);
+    }
+
+    /**
+     * How many parts of the version were really written: "17" = 1,
+     * "17.0.9" = 3, "8u391" = 3. Java versions are padded to three parts for
+     * comparing, so their precision has to be counted separately: "17" must
+     * not be treated as "17.0.0" when asking which vulnerabilities apply.
+     */
+    public static function precision(string $version, string $style = self::STYLE_DEFAULT): int
+    {
+        $parts = self::parse($version, $style);
+        if ($parts === null) {
+            return 0;
+        }
+        if ($style !== self::STYLE_JAVA) {
+            return count($parts);
+        }
+        return self::javaParts((string) preg_replace('/^\d+:(?=\d)/', '', trim($version)))[1] ?? 0;
+    }
+
+    /**
+     * Java notations (see class comment). Result always has 3 parts.
+     *
+     * @return list<int>|null
+     */
+    private static function parseJava(string $v): ?array
+    {
+        return self::javaParts($v)[0] ?? null;
+    }
+
+    /**
+     * @return array{0:list<int>, 1:int}|null padded parts and the number of parts that were written
+     */
+    private static function javaParts(string $v): ?array
+    {
+        if (preg_match('/^(?:jdk|jre)?[-_ ]?(\d+)u(\d+)/i', $v, $m) === 1) {
+            return [[(int) $m[1], 0, (int) $m[2]], 3];
+        }
+        if (preg_match('/\d+(?:[._]\d+)*/', $v, $m) !== 1) {
+            return null;
+        }
+        $parts = self::ints($m[0], '._');
+        if ($parts === null) {
+            return null;
+        }
+        // legacy "1.8.0_391" means Java 8 update 391
+        if ($parts[0] === 1 && count($parts) >= 2 && $parts[1] >= 5 && $parts[1] <= 8) {
+            array_shift($parts);
+        }
+        // Oracle Windows installer: 8.0.<update * 10 + build digit>
+        if ($parts[0] === 8 && isset($parts[2]) && $parts[2] >= 1000) {
+            $parts[2] = intdiv($parts[2], 10);
+        }
+        $written = count($parts);
+        return [array_slice(array_pad($parts, 3, 0), 0, 3), $written];
+    }
+
+    /**
+     * @return list<int>|null
+     */
+    private static function ints(string $text, string $separators): ?array
+    {
+        $out = [];
+        foreach (preg_split('/[' . preg_quote($separators, '/') . ']/', $text) ?: [] as $piece) {
+            if ($piece === '' || strlen($piece) > 9) {
+                return null;
+            }
+            $out[] = (int) $piece;
+        }
+        return $out === [] ? null : $out;
+    }
+}

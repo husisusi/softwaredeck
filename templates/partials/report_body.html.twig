@@ -1,0 +1,134 @@
+{# Report content shared by the GLPI page and the print/PDF page. #}
+{% import '@softwaredeck/partials/macros.html.twig' as sd %}
+{% set r = report %}
+{% set pct_problem = r.computers > 0 ? (r.problem_computers * 100 / r.computers)|round : 0 %}
+{% set blink = sd_blink|default(false) and not print_mode|default(false) %}
+
+{% if r.has_distro %}
+   <div class="sd-alert sd-alert--info">{{ __('Some versions are Linux distribution packages (Debian, Ubuntu, ...). They are compared by their upstream version. Distributions sometimes back-port security fixes without a new upstream version, so please check the distribution security tracker for red entries.', 'softwaredeck') }}</div>
+{% endif %}
+
+{% if is_noise %}
+   <div class="sd-alert">{{ __('This software matches an exclusion pattern (update/KB). It is hidden in the overview.', 'softwaredeck') }}</div>
+{% endif %}
+
+<div class="sd-kpis">
+   {{ sd.kpi(__('Computers', 'softwaredeck'), r.computers, null, null) }}
+   {{ sd.kpi(__('Installations', 'softwaredeck'), r.installations, null, null) }}
+   {{ sd.kpi(__('Versions', 'softwaredeck'), r.version_count, r.latest ? __('latest', 'softwaredeck') ~ ': ' ~ r.latest : null, null) }}
+   {{ sd.kpi(__('Outdated', 'softwaredeck'), r.problem_computers, pct_problem ~ ' % ' ~ __('of computers', 'softwaredeck') ~ ' · ' ~ __('of which EOL', 'softwaredeck') ~ ': ' ~ r.eol_computers, r.red_computers > 0 ? 'danger' : (r.problem_computers > 0 ? 'warning' : 'success')) }}
+   {{ sd.kpi(__('Inventory too old', 'softwaredeck'), r.inventory_old, __('older than %d days', 'softwaredeck')|format(max_age), r.inventory_old > 0 ? 'warning' : null) }}
+   {% if cve_check|default(false) %}
+      {% if r.cve_mode == 'distro' %}
+         {{ sd.kpi(__('Fixes of the distribution missing', 'softwaredeck'), r.cve_any_computers,
+               r.distro_total ~ ' CVE' ~ (r.cve_max is not null ? ' · max. CVSS ' ~ r.cve_max|number_format(1, '.', '') : ''),
+               r.cve_critical_computers > 0 ? 'critical' : (r.cve_max_sev == 'high' ? 'danger' : (r.distro_total > 0 ? 'warning' : 'success'))) }}
+         {{ sd.kpi(__('Exploited vulnerabilities', 'softwaredeck'), r.cve_computers, __('computers (CISA KEV)', 'softwaredeck'), r.cve_computers > 0 ? 'cve' : 'success') }}
+      {% elseif r.cve_mode == 'nvd' %}
+         {{ sd.kpi(__('Known vulnerabilities', 'softwaredeck'), r.cve_any_computers,
+               r.cve_total ~ ' CVE' ~ (r.cve_max is not null ? ' · max. CVSS ' ~ r.cve_max|number_format(1, '.', '') : ''),
+               r.cve_critical_computers > 0 ? 'critical' : (r.cve_max_sev == 'high' ? 'danger' : (r.cve_total > 0 ? 'warning' : 'success'))) }}
+         {{ sd.kpi(__('Exploited vulnerabilities', 'softwaredeck'), r.cve_computers, __('computers (CISA KEV)', 'softwaredeck') ~ (r.kev_extra_count > 0 ? ' · ' ~ __('incl. possibly affected', 'softwaredeck') : ''), r.cve_computers > 0 ? 'cve' : 'success') }}
+      {% else %}
+         {{ sd.kpi(__('Exploited vulnerabilities', 'softwaredeck'), r.cve_computers, r.kev_count ~ ' ' ~ __('CVEs known (CISA KEV)', 'softwaredeck'), r.cve_computers > 0 ? 'cve' : (r.kev_count > 0 ? 'warning' : 'success')) }}
+      {% endif %}
+   {% endif %}
+</div>
+
+{% if cve_check|default(false) %}
+   {% include '@softwaredeck/partials/cve_section.html.twig' %}
+{% endif %}
+
+<section class="sd-card">
+   <h2 class="sd-card__title">{{ __('Status according to version check', 'softwaredeck') }}</h2>
+   {{ sd.compliance_bar(r.segments) }}
+   {{ sd.legend(r.segments) }}
+</section>
+
+<section class="sd-card">
+   <h2 class="sd-card__title">{{ __('Version distribution', 'softwaredeck') }}</h2>
+   <div class="sd-card__subtitle">
+      <strong>{{ r.name }}</strong> · {{ r.computers }} {{ __('computers', 'softwaredeck') }} · {{ r.version_count }} {{ __('versions', 'softwaredeck') }}
+      {% if r.product %} · endoflife.date: {{ r.product_label }}{% endif %}
+      {{ sd.reference_note(r) }}
+   </div>
+   {% if r.versions is empty %}
+      <p class="sd-muted">{{ __('No installation found for these filters.', 'softwaredeck') }}</p>
+   {% else %}
+      {{ sd.version_rows(r, blink, print_mode|default(false) ? null : sd_admin|default(null)) }}
+   {% endif %}
+</section>
+
+{% if not can_computer %}
+<section class="sd-card sd-machines">
+   <h2 class="sd-card__title">{{ __('Computers', 'softwaredeck') }}</h2>
+   <p class="sd-muted">{{ __('The computer list needs the right to read computers in GLPI.', 'softwaredeck') }}</p>
+</section>
+{% else %}
+<section class="sd-card sd-machines">
+   <div class="sd-card__titlebar">
+      <h2 class="sd-card__title">{{ in_tab|default(false) ? __('Computers that need an update', 'softwaredeck') : __('Computers', 'softwaredeck') }} <span class="sd-muted">({{ r.machines|length }}{% if in_tab|default(false) %} / {{ machines_all|default(0) }}{% endif %})</span></h2>
+      {% if not print_mode|default(false) %}
+         <input type="search" class="form-control sd-quickfilter sd-noprint" data-sd-filter="#sd-machines-table"
+                placeholder="{{ __('Quick filter…', 'softwaredeck') }}" aria-label="{{ __('Quick filter…', 'softwaredeck') }}">
+      {% endif %}
+   </div>
+   {% if in_tab|default(false) %}
+      <p class="sd-muted">{{ __('Only computers that need something, the most urgent first, at most %d. The full report lists every computer.', 'softwaredeck')|format(machines_max|default(200)) }}</p>
+   {% endif %}
+   {% if in_tab|default(false) and r.machines is empty %}
+      <p class="sd-text-success"><strong>{{ __('No computer needs an update of this software.', 'softwaredeck') }}</strong></p>
+   {% else %}
+   <div class="table-responsive">
+      <table class="table table-hover table-sm sd-table" id="sd-machines-table">
+         <thead>
+            <tr>
+               <th>{{ __('Computer', 'softwaredeck') }}</th>
+               <th>{{ __('Version', 'softwaredeck') }}</th>
+               <th>{{ __('Status', 'softwaredeck') }}</th>
+               {% if r.cve_mode in ['nvd', 'distro'] %}<th>CVSS</th>{% endif %}
+               <th>{{ __('User', 'softwaredeck') }}</th>
+               <th>{{ __('OS', 'softwaredeck') }}</th>
+               <th>{{ __('Entity', 'softwaredeck') }}</th>
+               <th>{{ __('Last inventory', 'softwaredeck') }}</th>
+            </tr>
+         </thead>
+         <tbody>
+            {% for m in r.machines %}
+               <tr data-sd-text="{{ (m.name ~ ' ' ~ m.version ~ ' ' ~ m.user|default('') ~ ' ' ~ m.os ~ ' ' ~ m.entity ~ (m.cve_risk ? ' cve' : '') ~ (m.cve_sev != 'none' ? ' ' ~ m.cve_sev : ''))|lower }}">
+                  <td>
+                     {% if can_computer and not print_mode|default(false) %}
+                        <a href="{{ computer_url }}{{ m.id }}" class="sd-link">{{ m.name }}</a>
+                     {% else %}
+                        {{ m.name }}
+                     {% endif %}
+                  </td>
+                  <td>{{ m.version }}{% if m.release %} <span class="sd-tag sd-tag--distro">{{ m.release }}</span>{% endif %}</td>
+                  <td>
+                     <span class="sd-badge sd-badge--{{ m.color }}">{{ sd.status_label(m.status) }}</span>
+                     {% if m.cve_risk %}<span class="sd-badge sd-badge--cve" title="{{ r.cve_mode in ['nvd', 'distro'] and not m.cve_hint ? __('actively exploited vulnerability (CISA KEV) affects this version', 'softwaredeck') : __('possibly affected by an actively exploited vulnerability', 'softwaredeck') }}">CVE</span>{% endif %}
+                  </td>
+                  {% if r.cve_mode in ['nvd', 'distro'] %}
+                     <td class="sd-nowrap">
+                        {% if m.cve_count > 0 %}
+                           {{ sd.cvss(m.cve_max, m.cve_sev, blink) }} <span class="sd-muted">{{ m.cve_count }} CVE</span>
+                        {% else %}
+                           <span class="sd-muted">–</span>
+                        {% endif %}
+                     </td>
+                  {% endif %}
+                  <td>{{ m.user|default('') ?: '–' }}</td>
+                  <td>{{ m.os }}</td>
+                  <td>{{ m.entity }}</td>
+                  <td>
+                     {{ m.last_inventory ?: '–' }}
+                     {% if m.inventory_old %}<span class="sd-badge sd-badge--warning" title="{{ __('older than %d days', 'softwaredeck')|format(max_age) }}">{{ __('old', 'softwaredeck') }}</span>{% endif %}
+                  </td>
+               </tr>
+            {% endfor %}
+         </tbody>
+      </table>
+   </div>
+   {% endif %}
+</section>
+{% endif %}

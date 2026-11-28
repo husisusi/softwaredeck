@@ -1,0 +1,116 @@
+{#
+   Debian / Ubuntu packages of the report: missing fixes of the distribution,
+   open CVEs without a fix of the distribution, and why some rows have no verdict.
+   Expects: report, sd_blink, print_mode (optional)
+#}
+{% import '@softwaredeck/partials/macros.html.twig' as sd %}
+{% set r = report %}
+{% set blink = sd_blink|default(false) and not print_mode|default(false) %}
+{% set states = r.distro_states|default({}) %}
+{% set unrated = (states.nodata|default(0)) + (states.release|default(0)) + (states.os|default(0)) + (states.esm|default(0)) + (states.binver|default(0)) + (states.unreadable|default(0)) %}
+<section class="sd-card{{ r.distro_total > 0 ? (r.cve_max_sev in ['critical', 'high'] ? ' sd-card--critical' : ' sd-card--cve') : '' }}">
+   <div class="sd-card__titlebar">
+      <h2 class="sd-card__title">
+         {{ __('Security updates of the distribution (Debian / Ubuntu)', 'softwaredeck') }}
+         {% if r.distro_total > 0 %}{{ sd.cvss(r.distro_vulns[0].score, r.distro_vulns[0].severity, blink) }}{% endif %}
+      </h2>
+      {{ sd.collapse_button('sd-distro-body', not print_mode|default(false) and (r.distro_total > 0 or r.distro_open_total > 0)) }}
+   </div>
+   {% if not r.distro_on %}
+      <p class="sd-muted"><strong>{{ __('Not rated:', 'softwaredeck') }}</strong> {{ __('the check with distribution data is switched off in the settings. Debian / Ubuntu packages are not compared with upstream versions, because back-ported fixes would make that wrong.', 'softwaredeck') }}</p>
+   {% else %}
+      <p class="sd-card__subtitle">
+         {% if r.distro_total > 0 %}
+            <strong>{{ r.cve_affected }} {{ __('installations without a fix of the distribution', 'softwaredeck') }}</strong>
+            · {{ r.distro_total }} CVE
+            {% if r.cve_risk > 0 %}· <strong class="sd-text-cve">{{ r.cve_risk }} {{ __('installations with an actively exploited vulnerability', 'softwaredeck') }}</strong>{% endif %}
+         {% elseif (states.ok|default(0)) > 0 %}
+            <strong>✓ {{ __('All known security fixes of the distribution are installed', 'softwaredeck') }}</strong>
+            ({{ __('for the rated installations', 'softwaredeck') }})
+         {% endif %}
+      </p>
+      <p class="sd-muted">{{ __('Compared with the fix version of the release of each computer (Ubuntu CVE tracker, Debian security tracker). Back-ported fixes are recognised: a higher package revision contains the fix even if the upstream version is old.', 'softwaredeck') }}</p>
+      {% if r.distro_pending %}
+         <div class="sd-alert sd-alert--info">{{ __('The data of the distribution for this package is still being downloaded (background download while a page of the plugin is open).', 'softwaredeck') }}</div>
+      {% endif %}
+      {% if unrated > 0 %}
+         <div class="sd-alert sd-alert--info">
+            {{ __('Some versions have no verdict (grey). Why: see the "?" of the version.', 'softwaredeck') }}
+         </div>
+      {% endif %}
+      {% if (states.foreign|default(0)) > 0 %}
+         <div class="sd-alert sd-alert--info">
+            {{ __('Some versions are not packages of the release of their computer (left over after an upgrade or from another source). The fix versions of that release do not apply to them, so no CVE is reported for them. Check whether they are still needed (apt autoremove / apt purge).', 'softwaredeck') }}
+         </div>
+      {% endif %}
+      <div class="sd-collapsible" id="sd-distro-body">
+      {% if r.distro_vulns|length > 0 %}
+         <div class="table-responsive">
+            <table class="table table-sm sd-table">
+               <thead>
+                  <tr>
+                     <th>CVE</th>
+                     <th>{{ __('Severity', 'softwaredeck') }}</th>
+                     <th>{{ __('Exploited', 'softwaredeck') }}</th>
+                     <th>{{ __('Release', 'softwaredeck') }}: {{ __('installed', 'softwaredeck') }} → {{ __('fixed in', 'softwaredeck') }}</th>
+                     <th>{{ __('Installations', 'softwaredeck') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for v in r.distro_vulns %}
+                     {% set rel = v.rows[0].release|default('') %}
+                     <tr>
+                        <td class="sd-nowrap">
+                           {% if print_mode|default(false) %}{{ v.cve }}{% else %}
+                              {% if 'Debian' in rel %}
+                                 <a class="sd-link" href="https://security-tracker.debian.org/tracker/{{ v.cve|url_encode }}" target="_blank" rel="noopener noreferrer">{{ v.cve }}</a>
+                              {% else %}
+                                 <a class="sd-link" href="https://ubuntu.com/security/{{ v.cve|url_encode }}" target="_blank" rel="noopener noreferrer">{{ v.cve }}</a>{% if sd_urls.cves|default(null) and not print_mode|default(false) %} <a class="sd-cvelink" href="{{ sd_urls.cves }}?q={{ v.cve|url_encode }}" title="{{ __('Where else in the inventory? (CVE view)', 'softwaredeck') }}"><i class="ti ti-shield-search" aria-hidden="true"></i><span class="sd-sr">{{ __('CVE view', 'softwaredeck') }}</span></a>{% endif %}
+                              {% endif %}
+                           {% endif %}
+                        </td>
+                        <td class="sd-nowrap">
+                           {% if v.score is not null %}{{ sd.cvss(v.score, v.severity, blink) }}{% elseif v.severity != 'none' %}<span class="sd-badge sd-badge--secondary">{{ sd.sev_label(v.severity) }}</span>{% else %}<span class="sd-muted">–</span>{% endif %}
+                           {% if v.word %}<span class="sd-muted" title="{{ __('Priority of the distribution', 'softwaredeck') }}">({{ v.word }})</span>{% endif %}
+                        </td>
+                        <td class="sd-nowrap">{% if v.kev %}{{ sd.exploited(false) }}{% else %}–{% endif %}</td>
+                        <td>
+                           {% for row in v.rows|slice(0, 6) %}
+                              <div class="sd-nowrap"><span class="sd-tag sd-tag--distro">{{ row.release ?? '?' }}</span> {{ row.version }} → <strong>{{ row.fixed }}</strong> <span class="sd-muted">({{ row.computers }})</span></div>
+                           {% endfor %}
+                           {% if v.rows|length > 6 %}<span class="sd-muted">…</span>{% endif %}
+                        </td>
+                        <td class="text-end">{{ v.computers }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         {% if r.distro_more > 0 %}<p class="sd-footnote">… {{ r.distro_more }} {{ __('more', 'softwaredeck') }}</p>{% endif %}
+      {% endif %}
+      {% if r.distro_open_total > 0 %}
+         <details class="sd-details"{{ print_mode|default(false) ? ' open' : '' }}>
+            <summary>{{ __('Open without a fix of the distribution', 'softwaredeck') }}: {{ r.distro_open_total }} CVE</summary>
+            <p class="sd-muted">{{ __('These CVEs affect the installed version, but the distribution has no fix yet (often low priority or still being analysed). An update cannot help; they are shown for information and are only orange when actively exploited.', 'softwaredeck') }} {{ __('"Fix announced": the fix is listed in the security data, but the package lists of the release do not offer it yet.', 'softwaredeck') }}</p>
+            <div class="table-responsive">
+               <table class="table table-sm sd-table">
+                  <thead><tr><th>CVE</th><th>{{ __('Severity', 'softwaredeck') }}</th><th>{{ __('Exploited', 'softwaredeck') }}</th><th>{{ __('Release', 'softwaredeck') }}</th><th>{{ __('Installations', 'softwaredeck') }}</th></tr></thead>
+                  <tbody>
+                     {% for v in r.distro_open %}
+                        <tr>
+                           <td class="sd-nowrap">{{ v.cve }}{% if v.pro %} <span class="sd-tag" title="{{ __('Fix only with Ubuntu Pro (ESM)', 'softwaredeck') }}">Pro</span>{% endif %}{% if v.unpublished|default(false) %} <span class="sd-tag" title="{{ __('The distribution has announced a fix, but the package lists of the release do not have it yet. apt cannot install it yet.', 'softwaredeck') }}">{{ __('fix announced', 'softwaredeck') }}</span>{% endif %}</td>
+                           <td class="sd-nowrap">{% if v.score is not null %}{{ sd.cvss(v.score, v.severity, false) }}{% elseif v.word %}{{ v.word }}{% else %}–{% endif %}</td>
+                           <td class="sd-nowrap">{% if v.kev %}{{ sd.exploited(false) }}{% else %}–{% endif %}</td>
+                           <td>{% for row in v.rows|slice(0, 4) %}<span class="sd-tag sd-tag--distro">{{ row.release ?? '?' }}</span> {% endfor %}</td>
+                           <td class="text-end">{{ v.computers }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         </details>
+      {% endif %}
+      </div>
+   {% endif %}
+   <p class="sd-footnote">{{ __('Source: api.osv.dev (Ubuntu CVE tracker, Debian security tracker). Severity: priority of the distribution and CVSS 3, the worse of both. Red = a fix with high/critical severity or an actively exploited one is missing; yellow = only fixes with lower severity are missing.', 'softwaredeck') }}</p>
+</section>

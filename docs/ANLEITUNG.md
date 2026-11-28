@@ -1,0 +1,225 @@
+# Softwaredeck – Anleitung (Deutsch)
+
+Softwaredeck zeigt im GLPI jede Software mit ihren installierten Versionen und sagt dir, was veraltet oder unsicher ist.
+Das Plugin **liest nur**: Es schreibt nichts in die GLPI-Datenbank und schickt nichts aus deinem Inventar ins Internet.
+Es lädt öffentliche Daten (Support-Enden, Sicherheitslücken, Versionslisten der Hersteller, Paketlisten der
+Distributionen) und vergleicht auf deinem Server.
+
+Version 1.0.0 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
+
+---
+
+## 1. Installation und Update
+
+1. Release-ZIP `softwaredeck-<version>.zip` herunterladen (enthält nur das Plugin).
+2. Entpacken nach `glpi/plugins/softwaredeck` (Ordnername genau `softwaredeck`). Beim Update den alten Ordner ersetzen.
+   **Nicht** das ganze Git-Repository nach GLPI kopieren: dort liegen auch Tests (`dev/`) und Doku.
+3. Dateirechte: Der Webserver-Benutzer muss das Plugin lesen und in `files/_plugins/` schreiben dürfen
+   (z. B. `chown -R www-data:www-data glpi/plugins/softwaredeck`).
+4. *Einrichtung → Plugins*: *Softwaredeck* installieren und aktivieren.
+5. Ab- und wieder anmelden (GLPI merkt sich das Menü in der Sitzung).
+6. *Werkzeuge → Softwareversionen* öffnen. Beim ersten Mal lädt das Plugin die Daten im Hintergrund
+   (Banner oben). **Seite offen lassen**: ca. 20–30 Minuten, danach täglich nur die Änderungen.
+   Oder den Konsolenbefehl nutzen (Abschnitt 7).
+
+Voraussetzungen: GLPI 11.0 bis 12.0.x, PHP 8.2 oder neuer mit `curl`.
+
+**Intranet / Proxy:** Diese Hosts müssen über den GLPI-Proxy erreichbar sein (oder die Downloads in den Einstellungen abschalten):
+`endoflife.date`, `www.cisa.gov`, `raw.githubusercontent.com`, `services.nvd.nist.gov`, `epss.empiricalsecurity.com`
+(Ersatz `epss.cyentia.com`), `versionhistory.googleapis.com`, `edgeupdates.microsoft.com`, `api.osv.dev`,
+für die Paketlisten `archive.ubuntu.com`, `security.ubuntu.com`, `deb.debian.org`, `security.debian.org`,
+`packages.sury.org`, `ppa.launchpadcontent.net`.
+
+## 2. Rechte
+
+| Recht in GLPI | Was man sieht |
+|---|---|
+| *Software → Lesen* | Übersicht, Berichte, CVE-Ansicht, Reiter auf der Software, CSV, PDF |
+| zusätzlich *Computer → Lesen* | Rechnernamen, Benutzer, Rechner-Sicht, betroffene Computer in der CVE-Ansicht, Reiter auf dem Computer, Ansible-Inventar |
+| *Einrichtung → Ändern* | Einstellungen, Fehlermeldungen der Downloads, Ausnahmen (Risiko akzeptieren) |
+
+Alle Daten nur aus den Entitäten, die der Benutzer gerade aktiv hat.
+
+## 3. Die Farben
+
+| Farbe | Bedeutung |
+|---|---|
+| 🟢 grün | aktuell |
+| 🟡 gelb | neuere Version vorhanden, Linie noch unterstützt; oder noch in der Karenzzeit („wird verteilt“); oder nur mit der neuesten Version im GLPI verglichen (`*`) |
+| 🟠 orange | aktuell, aber eine ernste Lücke (CVSS ab 7,0 oder aktiv ausgenutzt) ist für genau diese Version noch offen |
+| 🔴 rot | **Handlungsbedarf, nur mit Beleg**: Support-Ende, unter Mindestversion, Sicherheitsupdate fehlt, bekannte ernste Lücke |
+| 🔵 blau | Risiko von einem Admin befristet akzeptiert |
+| ⚪ grau | keine Bewertung möglich (Grund im „?“) |
+
+Wichtig: **Rot nur mit Beleg.** Ohne verlässliche Quelle (`*` = neueste Version in deinem GLPI) wird nie rot.
+Die **Karenzzeit** (Standard 7 Tage) gibt Updates Zeit, alle Rechner zu erreichen. Eine bekannte Lücke dieser Version
+macht trotzdem sofort rot.
+
+**CVSS** (Schwere einer Lücke): kritisch 9,0–10 (schwarz, pulsiert sanft), hoch 7,0–8,9 (rot), mittel 4,0–6,9 (orange),
+niedrig (grau). Die Flamme heißt: wird aktiv ausgenutzt (CISA KEV).
+
+## 4. Die Seiten
+
+### Übersicht (*Werkzeuge → Softwareversionen*)
+Kennzahlen (Erklärung hinter dem „i“ oben rechts in jeder Kachel), Gesamtstand, „Was zuerst tun?“ (die 5 dringendsten
+Updates), eine Zeile je Software, Verlauf (Diagramme). Die Liste hat Seiten wie GLPI: 50 pro Seite, unten „1 2 3 … 12“
+und „Pro Seite“. Ein Klick auf eine Spaltenüberschrift sortiert die ganze Liste.
+Der Verlauf zeichnet einen Wert pro Tag auf, wenn die Übersicht **ohne Filter** geöffnet wird (sonst würde die Kurve springen).
+Die Inventar-Summen werden 5 Minuten aufgehoben; dann steht „Inventar-Summen vom HH:MM · neu lesen“.
+
+### Bericht einer Software
+Klick auf eine Software: Versionen mit Bewertung („Warum?“ im Tooltip), Sicherheitslücken (CVE-Liste mit CVSS, EPSS,
+„Behoben in“, CISA-Frist „beheben bis …“, Tag „CNA“/„CISA“ bei Versionen aus dem CVE-Eintrag), bei Debian/Ubuntu die
+Fixes der Distribution je Release, unten die Rechnerliste mit Benutzer. Knöpfe: **CSV** und **PDF/Drucken**.
+
+### CVE-Ansicht
+Knopf „CVE-Ansicht“: alle CVEs im Bestand, die schlimmsten zuerst, 50 pro Seite. Suche nach CVE-Nummer, Wörtern der
+Beschreibung oder Softwarenamen; Filter nach Schweregrad und „nur aktiv ausgenutzt“. Eine CVE-Nummer zeigt die Details:
+betroffene Software, Versionen, Fix-Version je Release, CISA-Frist, Links zu NVD/Ubuntu/Debian und am Ende **alle
+betroffenen Computer** (mit Link, Software, Betriebssystem, Benutzer, Entität; nur mit *Computer → Lesen*, höchstens 500).
+Jeder Computer zählt je CVE einmal, egal wie viele betroffene Pakete er hat. „möglicherweise betroffen“ heißt: CISA KEV
+nennt nur den Softwarenamen, keine Versionen. „Nicht gefunden“ heißt: nicht in den Datenquellen des Plugins – kein Beweis,
+dass nichts betroffen ist.
+
+### Rechner-Sicht
+Knopf „Rechner-Sicht“: Rechner mit den dringendsten Updates zuerst, mit Benutzer und Schnellfilter. Sortiert wird nach
+Punkten je Rechner: aktiv ausgenutzte Lücke 1000, kritische Lücke 100, hohe Lücke 20, rot 10, orange 5, gelb 1 (je
+betroffener Software; Ausnahmen und Karenzzeit zählen nicht).
+Knopf **„Ansible-Inventar“**: INI-Datei mit Gruppen `sd_kev` (aktiv ausgenutzt), `sd_critical`, `sd_red`, `sd_open`,
+`sd_outdated` und je Software `sd_sw_<name>` (z. B. `sd_sw_google_chrome`). Nutzbar mit Ansible, AWX oder als
+Knotenquelle in Rundeck. Es stehen nur Rechnernamen drin, die gültige Hostnamen sind. **Vor dem Ausführen prüfen.**
+
+### Reiter „Softwaredeck“ in GLPI
+Bei jeder Software und jedem Computer gibt es den Reiter „Softwaredeck“ (nur lesen):
+- **Software:** Bewertung der Versionen dieses Eintrags, Lücken, Rechner mit Handlungsbedarf (max. 200), Link zum ganzen Bericht.
+- **Computer:** seine Programme mit Handlungsbedarf zuerst, aktuelle und nicht bewertbare zugeklappt.
+
+Der Reiter startet keinen Download. Abschaltbar in den Einstellungen („Reiter und Geschwindigkeit“).
+
+### Ausnahmen (Risiko akzeptieren)
+Admins können bei einer Version „Risiko akzeptieren“ mit Grund und Enddatum (max. 180 Tage). Nie bei aktiv
+ausgenutzten Lücken; die Ausnahme erlischt, wenn eine ernstere Lücke dazukommt.
+
+### Suchen
+- *Betriebssystem*: `linux` findet alle Linux-Rechner (Ubuntu, Debian, Rocky …), `windows 11`, `ubuntu 22.04`,
+  `macos`; `-mint` schließt aus. Oder die Knöpfe Linux / Windows / macOS neben dem Feld.
+- *Software suchen*: mehrere Wörter = alle müssen passen, `-wort` schließt aus, `"zwei wörter"` = genau so, `*` =
+  beliebig (`php*-fpm`). Eine CVE-Nummer (`CVE-2026-1234`) zeigt, welche Software diese Lücke hat.
+- Taste `/` springt ins Suchfeld.
+
+## 5. Woher kommen die Daten?
+
+| Quelle | Wofür | Lizenz / Bedingungen |
+|---|---|---|
+| endoflife.date | Release-Linien, neueste Versionen, Support-Enden | MIT-Lizenz |
+| NVD (NIST) | Sicherheitslücken mit CVSS und betroffenen Versionen | Nutzungsbedingungen der NVD-API (Hinweis unten) |
+| CISA KEV | aktiv ausgenutzte Lücken, Fristen | CC0 1.0 (gemeinfrei) |
+| EPSS (FIRST) | Wahrscheinlichkeit einer Ausnutzung | frei nutzbar, Quellenangabe erbeten |
+| CVE-Programm (cvelistV5) | betroffene Versionen aus dem CVE-Eintrag, wenn die NVD keine hat (z. B. Notepad++, 7-Zip, VLC, PuTTY) | CVE Terms of Use (MITRE) |
+| OSV (Ubuntu CVE Tracker, Debian Security Tracker) | Fix-Versionen von Debian und Ubuntu je Release | Bedingungen von osv.dev und der Herausgeber |
+| Paketlisten von Debian, Ubuntu und PHP von Ondřej Surý | was im Archiv des Releases wirklich verfügbar ist | Bedingungen der Archive |
+| Google / Microsoft | genaue Chrome- und Edge-Versionen | Bedingungen der Dienste |
+
+Alle Daten werden zur Laufzeit auf deinem Server geladen; das Plugin selbst enthält keine fremden Daten. Details:
+`THIRD-PARTY-NOTICES.md` im Plugin-Ordner.
+
+*This product uses the NVD API but is not endorsed or certified by the NVD.* · EPSS: siehe <https://www.first.org/epss> ·
+CVE® ist eine eingetragene Marke der MITRE Corporation.
+
+**Besonderheiten:**
+- **Chrome** wird mit der Version verglichen, die **alle** Nutzer bekommen haben (wie das Chrome-Enterprise-MSI),
+  nicht mit „Early Stable“. Ein Rechner mit Early Stable ist grün.
+- **Debian/Ubuntu-Pakete** (z. B. `openssh-client 1:8.9p1-3ubuntu0.18`) werden nur mit den Fixes der Distribution bewertet,
+  je Release des Rechners – nie mit der Upstream-Version, weil Distributionen Fixes zurückportieren.
+- **Altpakete**: Ein Paket, das nicht zum Release des Rechners gehört (z. B. `libssl1.1 1.1.1n-0+deb11u5`
+  auf Debian 12, übrig nach dem Upgrade), wird **nicht** mit den Fixes von Debian 12 verglichen. Es wird gelb
+  („stammt aus Debian 11“), nie rot, und es wird keine CVE behauptet.
+- **Nur-Handy-Lücken**: NVD-Bereiche, die nur auf Android/iOS gelten („Chrome … running on Android“), werden nicht verwendet.
+- **„0 CVE“ heißt nicht „sicher“**, sondern „keine Lücke mit Versionsdaten bekannt“. Seit 2026 hat die NVD zu vielen
+  neuen CVEs keine Versionsdaten.
+
+Datenschutz: Jede Anfrage enthält nur feste Werte des Plugins (Produktnamen, CVE-Nummern, Paket- und Release-Namen).
+Nie Rechnernamen, Benutzer oder deine Versionen.
+
+## 6. Einstellungen (*Einrichtung → Plugins → Softwaredeck*)
+
+| Bereich | Wichtig |
+|---|---|
+| NVD | an/aus, Zeitfenster („nur Lücken der letzten … Tage“, Standard 1095), eigene Produkte, „Versionen aus dem CVE-Eintrag“ |
+| Eigene NVD-Produkte | eine Zeile je Produkt: `Regex => hersteller:produkt`, z. B. `^XAMPP\b => apachefriends:xampp` |
+| EPSS, CISA KEV | an/aus, Zeitfenster für KEV-Namenshinweise |
+| Herstellerlisten | Chrome/Edge an/aus, **Karenzzeit** (0–60 Tage) |
+| Debian / Ubuntu | Distributionsdaten an/aus, Paketlisten an/aus, Stand je Release |
+| Reiter und Geschwindigkeit | Reiter an/aus, Inventar-Summen 5 Minuten an/aus |
+| Rauschfilter | Muster für Windows-Updates, KBs usw. (werden ausgeblendet) |
+| Produkt-Zuordnungen | GLPI-Name → endoflife.date-Produkt |
+| Sicherheitsrelevante Produkte | Muster für Produkte, bei denen jede neuere Version Sicherheitsfixes hat (rot nach der Karenzzeit) |
+
+Jede Quelle zeigt ihren Stand und den letzten Fehler. Knöpfe „jetzt laden“ für jede Quelle.
+
+## 7. Downloads ohne offene Seite (crontab)
+
+Ohne offene Plugin-Seite lädt das Plugin nur über den Konsolenbefehl. In die crontab des Webserver-Benutzers
+(`crontab -u www-data -e`), z. B. alle 4 Stunden:
+
+`0 */4 * * * /usr/bin/php /pfad/zu/glpi/bin/console plugins:softwaredeck:update --quiet`
+
+Dieselbe PHP-Version wie der Webserver verwenden (mit `mysqli`; `php -m | grep mysqli` zeigt es). Einmal von Hand
+testen: im GLPI-Ordner `sudo -u www-data php bin/console plugins:softwaredeck:update`. Nie als root (der Befehl
+verweigert das). Das Plugin schreibt dabei nichts in die GLPI-Datenbank (deshalb bewusst keine GLPI-Automatikaktion).
+
+## 8. Häufige Fragen
+
+**Warum ist eine uralte Version grün?** Wahrscheinlich gibt es keine verlässliche Vergleichsquelle, und die Version ist
+die neueste in deinem GLPI (`*`). Lösung: im Bericht eine **Mindestversion** setzen (alles darunter wird rot) oder das
+Produkt einer Quelle zuordnen. Bei alten Lücken das NVD-Zeitfenster vergrößern (z. B. 3650 Tage).
+
+**Warum zeigt `libssl1.1` keine CVE, sondern „stammt aus Debian 11“?** Das Paket ist ein Rest vom alten Release.
+Debian 12 baut nur noch `libssl3` (OpenSSL 3) und liefert für `libssl1.1` keine Updates. Die Fixes von Debian 12 sind
+OpenSSL-3-Versionen und gelten für `libssl1.1` nicht. Prüfe, ob das Paket noch gebraucht wird (`apt autoremove`,
+`apt purge libssl1.1`). Ein alter `docker.io` bleibt dagegen „Sicherheitsupdate fehlt“: Ubuntu liefert dort neue
+Hauptversionen im selben Release.
+
+**PHP-Erweiterungen und Sury?** Erweiterungen wie APCu, redis oder imagick sind eigene Projekte mit eigener Version und
+bekommen nie die Fixes von PHP. Pakete von Ondřej Surý tragen das Schild „Sury“ und werden mit der neuesten Sury-Version
+bzw. den offiziellen PHP-Versionen verglichen. Im „?“ steht, mit welchem Quellpaket verglichen wurde.
+Welche Server PHP von Sury haben, zeigt z. B.:
+`dpkg-query -W -f='${Package} ${Version}\n' 'php*' | grep -E 'debsuryorg|deb\.sury\.org|\+debian[0-9]+~'`
+
+**Warum zeigt ein Produkt „End of Life → neue Release-Linie“?** Die installierte Linie bekommt keine Updates mehr; ein
+Update heißt Wechsel auf eine neuere Linie. „Update auf“ nennt die neueste Version des Produkts.
+
+**Woher weiß das Plugin, ob es auf dem Server wirklich ein Update gibt?** Es lädt dieselben Paketlisten wie
+`apt update` (Ubuntu 22.04/24.04/26.04 main + universe, Debian 12/13 main, je Release, Updates und Security, nur amd64,
+dazu PHP von Sury). „Sicherheitsupdate fehlt“ kommt nur, wenn das Archiv des Releases den Fix wirklich hat. Hat die
+Distribution den Fix nur angekündigt, steht er unter „offen“ mit dem Schild **„Fix angekündigt“**. Gegenprobe auf dem
+Server: `apt-get update && apt-cache policy <paket>` – „Candidate“ ist die neueste Version, die das Plugin auch kennt
+(nach max. 6 Stunden).
+
+**Was bedeutet grün/gelb bei Paketen ohne Sicherheitsdaten?** Grün = neueste Version im Archiv des eigenen Releases,
+gelb = es gibt eine neuere (Hinweis, wenn sie aus `-security` kommt). Nie rot, weil keine Sicherheitsdaten vorliegen.
+Pakete, die gar nicht in den Listen des Releases stehen, sind Altpakete (gelb, wenn eine ältere Release-Marke in der
+Version steht) oder kommen aus einer anderen Quelle (grau, z. B. restricted/multiverse, eigene Pakete).
+
+**Von Hand installierte Pakete (z. B. ein .deb von GitHub)?** Steht die installierte Version nicht in den Paketlisten
+des Releases (oder ist neuer als das Archiv), vergleicht das Plugin sie wie andere Software mit der neuesten Version in
+GLPI (gelb, nie rot nur deswegen). Das „?“ sagt es.
+
+**Sind die Paketlisten sicher?** Jede Liste wird gegen Größe und SHA-256 aus der `InRelease`-Datei geprüft (HTTPS, feste
+Server). Die PGP-Signatur selbst prüft das Plugin **nicht** (geht in reinem PHP nicht). Es wird nichts aus GLPI gesendet;
+die Softwarenamen aus GLPI filtern nur lokal, was gespeichert wird. Platz: einige MB je Liste (`apt-*.tsv` im Datenordner),
+die Deinstallation löscht sie.
+
+**Kann der Verlauf auch gefilterte Ansichten zeigen?** Nein, nur die Ansicht ohne Filter (je Gruppe aktiver Entitäten).
+
+**Was wird gespeichert?** Nur Dateien in `files/_plugins/softwaredeck/` (Einstellungen, öffentliche Daten, Inventar-Summen
+für 5 Minuten, Verlauf als Zahlen, Ausnahmen). Die Deinstallation löscht sie.
+
+## 9. Sicherheit kurz
+
+- Datenbank nur lesend (`SELECT`), keine eigenen Tabellen, keine eigenen Rechte.
+- Feste Liste erlaubter Server, nur HTTPS, Zertifikatsprüfung, Größen- und Zeitlimits, Weiterleitungen geprüft.
+- Alle Daten aus dem Internet werden geprüft, bevor sie angezeigt werden; Ausgaben sind maskiert.
+- Seitenzahl, Seitengröße und Sortierung nur aus festen erlaubten Werten.
+- Datenordner mit Zugriffssperre, Dateien mit eingeschränkten Rechten.
+- Empfehlung: GLPI-Webroot auf `glpi/public` stellen (neue Struktur).

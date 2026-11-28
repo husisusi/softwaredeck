@@ -1,0 +1,90 @@
+{# Computer view: which computers need which updates, most urgent first. #}
+{% import '@softwaredeck/partials/macros.html.twig' as sd %}
+{% set blink = sd_blink|default(false) %}
+
+<div class="sd-page">
+   {% include '@softwaredeck/partials/feed_banner.html.twig' %}
+
+   <div class="sd-head">
+      <div>
+         <a class="sd-back" href="{{ sd_urls.overview }}"><i class="ti ti-arrow-left" aria-hidden="true"></i> {{ __('All software', 'softwaredeck') }}</a>
+         <h1 class="sd-title"><i class="ti ti-device-desktop-exclamation" aria-hidden="true"></i> {{ __('Computers to update', 'softwaredeck') }}</h1>
+         <div class="sd-subtitle">{{ __('The computers with the most urgent updates first: actively exploited > critical > high > action required > vulnerability open > update available.', 'softwaredeck') }} {{ sd.totals_note(totals|default(null)) }}</div>
+      </div>
+      <div class="sd-head__actions">
+         <a class="btn btn-outline-secondary" href="{{ sd_urls.cves }}"><i class="ti ti-shield-search" aria-hidden="true"></i> {{ __('CVE view', 'softwaredeck') }}</a>
+         <a class="btn btn-outline-secondary" href="{{ ansible_url }}" download title="{{ __('Ansible inventory (INI) of these computers: groups by priority (sd_kev, sd_critical, sd_red, sd_open, sd_outdated) and per software (sd_sw_...). Also usable as node source in Rundeck. Only names that are valid host names.', 'softwaredeck') }}"><i class="ti ti-file-code" aria-hidden="true"></i> {{ __('Ansible inventory', 'softwaredeck') }}</a>
+      </div>
+   </div>
+
+   {% include '@softwaredeck/partials/filter_form.html.twig' with {action: sd_urls.computers, with_software: false, with_show: false} %}
+
+   <div class="sd-kpis">
+      {{ sd.kpi(__('Computers with something to update', 'softwaredeck'), pc_kpi.with_problems, null, null) }}
+      {{ sd.kpi(__('Action required', 'softwaredeck'), pc_kpi.red, __('computers with a red version', 'softwaredeck'), pc_kpi.red > 0 ? 'danger' : 'success') }}
+      {{ sd.kpi(__('Exploited vulnerabilities', 'softwaredeck'), pc_kpi.kev, __('computers, possibly affected (CISA KEV)', 'softwaredeck'), pc_kpi.kev > 0 ? 'cve' : 'success') }}
+      {{ sd.kpi(__('Critical vulnerabilities', 'softwaredeck'), pc_kpi.critical, __('computers with CVSS 9.0 or higher', 'softwaredeck'), pc_kpi.critical > 0 ? 'critical' : 'success') }}
+   </div>
+
+   <section class="sd-card">
+      <div class="sd-card__titlebar">
+         <h2 class="sd-card__title">{{ __('Computers', 'softwaredeck') }} <span class="sd-muted">({{ total }})</span></h2>
+         <input type="search" class="form-control sd-quickfilter" data-sd-filter="#sd-computers-table"
+                placeholder="{{ __('Quick filter…', 'softwaredeck') }}" aria-label="{{ __('Quick filter…', 'softwaredeck') }}">
+      </div>
+      {% if computers is empty %}
+         <p class="sd-text-success"><strong>{{ __('No computer with an open update for these filters.', 'softwaredeck') }}</strong></p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm sd-table" id="sd-computers-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Computer', 'softwaredeck') }}</th>
+                     <th>{{ __('Priority', 'softwaredeck') }}</th>
+                     <th>{{ __('To update', 'softwaredeck') }}</th>
+                     <th>{{ __('User', 'softwaredeck') }}</th>
+                     <th>{{ __('Entity', 'softwaredeck') }}</th>
+                     <th>{{ __('OS', 'softwaredeck') }}</th>
+                     <th>{{ __('Last inventory', 'softwaredeck') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for pc in computers %}
+                     <tr data-sd-text="{{ (pc.name ~ ' ' ~ pc.user|default('') ~ ' ' ~ pc.entity ~ ' ' ~ pc.os ~ ' ' ~ pc.text)|lower }}">
+                        <td class="sd-nowrap"><a class="sd-link" href="{{ computer_url }}{{ pc.id }}">{{ pc.name }}</a></td>
+                        <td class="sd-nowrap">
+                           {% if pc.kev > 0 %}{{ sd.exploited(false) }}{% endif %}
+                           {% if pc.cve_max is not null %}{{ sd.cvss(pc.cve_max, pc.cve_sev, blink) }}{% endif %}
+                           {% if pc.red > 0 %}<span class="sd-badge sd-badge--danger">{{ pc.red }} × {{ __('action required', 'softwaredeck') }}</span>{% endif %}
+                           {% if pc.open > 0 %}<span class="sd-badge sd-badge--orange">{{ pc.open }} × {{ __('vulnerability open', 'softwaredeck') }}</span>{% endif %}
+                           {% if pc.outdated > 0 %}<span class="sd-badge sd-badge--warning">{{ pc.outdated }} × {{ __('update available', 'softwaredeck') }}</span>{% endif %}
+                        </td>
+                        <td>
+                           {% for p in pc.problems|slice(0, 8) %}
+                              <a class="sd-badge sd-badge--{{ p.color }} sd-pcitem" href="{{ report_links[p.software] ?? '#' }}" title="{{ sd.status_label(p.status) }}{{ p.rollout ? ' · ' ~ __('rollout', 'softwaredeck') : '' }}{{ p.kev ? ' · ' ~ __('possibly affected by an actively exploited vulnerability', 'softwaredeck') : '' }}">
+                                 {{ p.software }} {{ p.version }}{% if p.release %} ({{ p.release }}){% endif %}{% if p.latest and p.status != 'current_vuln' %} → {{ p.latest }}{% if p.line_ended|default(false) %} ({{ __('new release line', 'softwaredeck') }}){% endif %}{% endif %}
+                              </a>
+                           {% endfor %}
+                           {% if pc.problems|length > 8 %}<span class="sd-muted">+{{ pc.problems|length - 8 }}</span>{% endif %}
+                        </td>
+                        <td>{{ pc.user|default('') ?: '–' }}</td>
+                        <td>{{ pc.entity }}</td>
+                        <td>{{ pc.os }}</td>
+                        <td class="sd-nowrap">
+                           {{ pc.last_inventory ?: '–' }}
+                           {% if pc.inventory_old %}<span class="sd-badge sd-badge--warning" title="{{ __('older than %d days', 'softwaredeck')|format(max_age) }}">{{ __('old', 'softwaredeck') }}</span>{% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         {% if total > computers|length %}<p class="sd-footnote">… {{ total - computers|length }} {{ __('more', 'softwaredeck') }}</p>{% endif %}
+      {% endif %}
+      <p class="sd-footnote">
+         {{ __('Considered: the %d most urgent software products of the overview (with the same filters). Up-to-date versions, accepted risks and versions within the grace period count as no or low priority.', 'softwaredeck')|format(max_families) }}
+      </p>
+   </section>
+
+   {% include '@softwaredeck/partials/eol_status.html.twig' %}
+</div>

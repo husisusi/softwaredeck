@@ -1,0 +1,26 @@
+{# Tab "Softwaredeck" on a GLPI software (read only). Same content as the report, for THIS software record. #}
+{% import '@softwaredeck/partials/macros.html.twig' as sd %}
+
+<div class="sd-page sd-tab">
+   <div class="sd-head">
+      <div>
+         <h2 class="sd-title sd-title--tab"><i class="ti ti-chart-histogram" aria-hidden="true"></i> Softwaredeck: {{ software_name }}</h2>
+         <div class="sd-subtitle">
+            {{ __('As of', 'softwaredeck') }} {{ generated_at }} · {{ report.computers }} {{ __('computers', 'softwaredeck') }} · {{ report.installations }} {{ __('installations', 'softwaredeck') }}
+            · {{ __('only this software record', 'softwaredeck') }}
+         </div>
+      </div>
+      <div class="sd-head__actions">
+         <a class="btn btn-primary btn-sm" href="{{ report_url }}"><i class="ti ti-report-analytics" aria-hidden="true"></i> {{ __('Full report', 'softwaredeck') }}: {{ report.name }}</a>
+      </div>
+   </div>
+   {% if sd_feed.pending|default(false) %}
+      <div class="sd-alert sd-alert--info">{{ __('Vulnerability data is still being downloaded. Open the full report to continue the download.', 'softwaredeck') }}</div>
+   {% endif %}
+   {% if report.versions is empty %}
+      <p class="sd-muted">{{ __('No installation of this software on a computer you may see.', 'softwaredeck') }}</p>
+   {% else %}
+      {% include '@softwaredeck/partials/report_body.html.twig' %}
+   {% endif %}
+   {% if nvd_status|default(null) %}<p class="sd-footnote sd-nvd-notice">This product uses the NVD API but is not endorsed or certified by the NVD.</p>{% endif %}
+</div>

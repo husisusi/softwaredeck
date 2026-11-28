@@ -1,0 +1,20 @@
+{# pages of a long list. Expects: pager (Pager::view) #}
+{% if pager is defined and pager.total > 0 %}
+   <nav class="sd-pager" aria-label="{{ __('Pages', 'softwaredeck') }}">
+      <span class="sd-pager__info">{{ __('%1$d–%2$d of %3$d', 'softwaredeck')|format(pager.from, pager.to, pager.total) }}</span>
+      {% if pager.pages > 1 %}
+         <span class="sd-pager__pages">
+            {% if pager.prev %}<a class="sd-pager__link" href="{{ pager.prev }}" aria-label="{{ __('Previous page', 'softwaredeck') }}">‹</a>{% endif %}
+            {% for l in pager.links %}
+               {% if l.gap %}<span class="sd-pager__gap" aria-hidden="true">…</span>
+               {% elseif l.current %}<span class="sd-pager__link sd-pager__link--on" aria-current="page">{{ l.page }}</span>
+               {% else %}<a class="sd-pager__link" href="{{ l.url }}">{{ l.page }}</a>{% endif %}
+            {% endfor %}
+            {% if pager.next %}<a class="sd-pager__link" href="{{ pager.next }}" aria-label="{{ __('Next page', 'softwaredeck') }}">›</a>{% endif %}
+         </span>
+      {% endif %}
+      <span class="sd-pager__sizes">{{ __('Per page', 'softwaredeck') }}:
+         {% for z in pager.sizes %}{% if z.current %}<strong>{{ z.size }}</strong>{% else %}<a href="{{ z.url }}">{{ z.size }}</a>{% endif %}{{ not loop.last ? ' · ' : '' }}{% endfor %}
+      </span>
+   </nav>
+{% endif %}

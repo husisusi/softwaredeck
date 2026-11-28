@@ -1,0 +1,55 @@
+# Softwaredeck – tests and checks (not part of the plugin)
+
+Only for development. Do NOT copy this into the GLPI plugin folder. In the GitHub repository this is the folder `dev/`;
+run the commands from the repository root with `dev/` in front (`php dev/tests/run.php .`). `dev/tools/build_release.sh`
+builds the release folder and ZIP (plugin only); run the security gate on `release/softwaredeck`.
+Needs PHP 8.2+ (CLI) and Python 3 (the Twig check also needs the `jinja2` package). No GLPI needed.
+
+    php tests/run.php <plugin-dir>                   # unit tests (filter: php tests/run.php <plugin-dir> feed)
+    python3 -I tools/security_gate.py <plugin-dir>
+    python3 -I tools/twig_check.py <plugin-dir>
+    python3 -I tools/i18n_check.py <plugin-dir>
+    python3 -I tools/build_locales.py <plugin-dir>   # rebuilds .pot / de_DE.po / de_DE.mo (German texts: tools/de_new.py)
+    tools/local_tls_check.sh <plugin-dir>            # real cURL against a local HTTPS server (needs openssl and python3)
+    python3 -I tools/browser_check.py <plugin-dir>   # real Chrome via playwright (optional; prints SKIP when playwright/Chrome is missing)
+
+## Test files
+
+The test files run in alphabetical order and some use helper functions of earlier files: run the whole suite, a filter
+only for quick checks.
+
+| File | Topic |
+|---|---|
+| `test_basics.php`, `test_parser_matcher.php`, `test_settings_report.php`, `test_cache_hooks.php` | versions, product matching, settings, report, cache, install/uninstall |
+| `test_feed.php`, `test_redirect.php` | NVD download state machine with a fake server and clock; redirect handling of HttpFetcher |
+| `test_x01_orange_status.php` … `test_x03_kev_safety_net.php` | "up to date, vulnerability open", Java "fixed in", collapse markup, Notepad++ / CPE escaping, KEV safety net, "not checked" |
+| `test_x04_evidence_rules.php`, `test_x08_chrome_rollout.php` | "no verdict without evidence", vendor lists of Chrome and Edge, grace period, rollout (fraction) |
+| `test_x05_ui_features.php` | accepted risks, "what to do first?", computer view, history |
+| `test_x06_distro.php`, `test_x07_distro_repo.php` | dpkg comparison (also against the real `dpkg` when installed), releases, OSV data, rating per release, read-only queries |
+| `test_x09_cna_records.php` | CVE record parser and download (CNA / CISA ADP) |
+| `test_x10_ansible_kev_due.php`, `test_x11_tabs_cache.php`, `test_x12_tabs_run.php` | Ansible inventory, CISA due dates, release files, tabs, inventory totals cache |
+| `test_x13_leftover_packages.php`, `test_x14_mobile_ranges.php` | packages of another release; mobile-only ranges and the one-time NVD rebuild |
+| `test_x15_php_sury.php`, `test_x16_ubuntu_false_alarms.php` | PHP extensions and Sury; name lines, end-of-life targets, OS entries, packages without data |
+| `test_x17_package_lists.php`, `test_x18_release_split.php` | package lists (parser, InRelease, SHA-256, by-hash, xz decoder, fake archive), split by release, console command |
+| `test_x19_search.php` … `test_x22_pages_affected.php` | search terms and OS groups, CVE view, computers per CVE, pages and sorting, affected computers |
+
+## What is real and what is modelled
+
+* The NVD, OSV, CVE record, VersionHistory and edgeupdates answers are **modelled** on the documented formats (and on
+  public example records); they are NOT real answers of those services. The package-list tests use generated `InRelease` /
+  `Packages` files in the documented Debian format.
+* Real-world version strings (Debian, Ubuntu, Sury, Chrome) are used where it matters.
+* The redirect handling of HttpFetcher is tested twice: with fake answers (`tests/test_redirect.php`) and with real cURL
+  against a local HTTPS server (`tools/local_tls_check.sh`).
+* The Twig check converts Twig to Jinja2 and only checks structure and variable names; it does not run Twig.
+* The browser check loads `tools/browser_fixture.html`, a hand-written page that mirrors the Twig output, together with
+  the plugin's REAL `public/css` and `public/js`. The GLPI/Tabler theme is not loaded.
+* GLPI classes (CommonGLPI, Session, DB, Symfony Console …) are replaced by small stand-ins; the real GLPI is not run.
+
+## Security gate
+
+`tools/security_gate.py` checks among others: only `SELECT`s through GLPI's query builder, no CronTask, the exact list of
+approved hosts in `HttpFetcher::ALLOWED_HOSTS`, URL literals only to these hosts, POST only from OsvFeed with catalogue
+values, package-list URLs only from AptCatalog with SHA-256 / size check, no inventory access in the download classes,
+no `|raw` / `innerHTML`, validated CVE ids in tracker links, rights checks in the controllers, no control bytes in source
+files, the GPL text in LICENSE, the NVD notice and the third-party notices, and that no tests or tools are in the package.

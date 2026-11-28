@@ -1,0 +1,86 @@
+<p class="sd-footnote">
+   <i class="ti ti-database" aria-hidden="true"></i>
+   {% if eol_status.fetched_at > 0 %}
+      {{ __('Lifecycle data from endoflife.date', 'softwaredeck') }}
+      ({{ eol_status.count }} {{ __('products', 'softwaredeck') }}, {{ __('as of', 'softwaredeck') }} {{ eol_status.fetched_at|date('Y-m-d H:i') }}).
+   {% else %}
+      {{ __('No lifecycle data from endoflife.date yet: the newest version found in GLPI is used as reference.', 'softwaredeck') }}
+   {% endif %}
+   {% if eol_status.last_error %}
+      <span class="sd-text-danger">{{ __('Last download failed:', 'softwaredeck') }} {{ eol_status.last_error }}</span>
+   {% endif %}
+   {% if nvd_status is defined and nvd_status %}
+      <br><i class="ti ti-bug" aria-hidden="true"></i>
+      {% if nvd_status.fetched_at > 0 %}
+         {{ __('Vulnerabilities and CVSS scores from the NVD', 'softwaredeck') }}
+         ({{ nvd_status.records }} CVE, {{ nvd_status.loaded }} {{ __('products', 'softwaredeck') }}, {{ __('as of', 'softwaredeck') }} {{ nvd_status.fetched_at|date('Y-m-d H:i') }}).
+      {% elseif nvd_status.enabled and nvd_status.pending %}
+         {{ __('NVD vulnerability data is being downloaded in the background.', 'softwaredeck') }}
+         {% if nvd_status.jobs_total > 0 %}({{ nvd_status.jobs_done }} / {{ nvd_status.jobs_total }}){% endif %}
+      {% elseif not nvd_status.enabled %}
+         {{ __('NVD download is switched off.', 'softwaredeck') }}
+      {% else %}
+         {{ __('NVD vulnerability data not loaded yet.', 'softwaredeck') }}
+      {% endif %}
+      {% if nvd_status.last_error %}
+         <span class="sd-text-danger">{{ __('Last download failed:', 'softwaredeck') }} {{ nvd_status.last_error }}</span>
+      {% endif %}
+      {# notice requested by the NVD terms of use, deliberately not translated #}
+      <br><span class="sd-nvd-notice">This product uses the NVD API but is not endorsed or certified by the NVD.</span>
+   {% endif %}
+   {% if epss_status is defined and epss_status %}
+      <br><i class="ti ti-percentage" aria-hidden="true"></i>
+      {% if epss_status.fetched_at > 0 %}
+         {{ __('Exploit probability (EPSS)', 'softwaredeck') }}
+         ({{ epss_status.count }} CVE ≥ 1 %, {{ __('as of', 'softwaredeck') }} {{ epss_status.fetched_at|date('Y-m-d H:i') }}).
+      {% else %}
+         {{ __('EPSS exploit probability not loaded yet.', 'softwaredeck') }}
+      {% endif %}
+      {% if epss_status.last_error %}
+         <span class="sd-text-danger">{{ __('Last download failed:', 'softwaredeck') }} {{ epss_status.last_error }}</span>
+      {% endif %}
+   {% endif %}
+   {% if vendor_status is defined and vendor_status %}
+      <br><i class="ti ti-list-check" aria-hidden="true"></i>
+      {% if vendor_status.fetched_at > 0 %}
+         {{ __('Official version lists of Google (Chrome) and Microsoft (Edge)', 'softwaredeck') }}
+         ({{ __('as of', 'softwaredeck') }} {{ vendor_status.fetched_at|date('Y-m-d H:i') }}).
+      {% else %}
+         {{ __('Vendor version lists not loaded yet.', 'softwaredeck') }}
+      {% endif %}
+      {% if vendor_status.errors > 0 %}
+         <span class="sd-text-danger">{{ vendor_status.errors }} {{ __('lists could not be loaded (see settings).', 'softwaredeck') }}</span>
+      {% endif %}
+   {% endif %}
+   {% if osv_status is defined and osv_status %}
+      <br><i class="ti ti-brand-debian" aria-hidden="true"></i>
+      {% if osv_status.fetched_at > 0 %}
+         {{ __('Fix versions of Debian and Ubuntu (api.osv.dev)', 'softwaredeck') }}
+         ({{ osv_status.cves }} CVE, {{ osv_status.pairs }} {{ __('packages', 'softwaredeck') }}, {{ __('as of', 'softwaredeck') }} {{ osv_status.fetched_at|date('Y-m-d H:i') }}).
+      {% elseif osv_status.enabled and osv_status.pending %}
+         {{ __('Debian / Ubuntu data is being downloaded in the background.', 'softwaredeck') }}
+         {% if osv_status.total > 0 %}({{ osv_status.done }} / {{ osv_status.total }}){% endif %}
+      {% else %}
+         {{ __('Debian / Ubuntu data not loaded yet.', 'softwaredeck') }}
+      {% endif %}
+      {% if osv_status.last_error %}
+         <span class="sd-text-danger">{{ __('Last download failed:', 'softwaredeck') }} {{ osv_status.last_error }}</span>
+      {% endif %}
+   {% endif %}
+   {% if kev_status is defined and kev_status %}
+      <br><i class="ti ti-shield-exclamation" aria-hidden="true"></i>
+      {% if kev_status.fetched_at > 0 %}
+         {{ __('Exploited vulnerabilities from the CISA KEV catalogue', 'softwaredeck') }}
+         ({{ kev_status.count }} {{ __('entries', 'softwaredeck') }}, {{ __('as of', 'softwaredeck') }} {{ kev_status.fetched_at|date('Y-m-d H:i') }}).
+      {% else %}
+         {{ __('CISA KEV catalogue not loaded yet.', 'softwaredeck') }}
+      {% endif %}
+      {% if kev_status.last_error %}
+         <span class="sd-text-danger">{{ __('Last download failed:', 'softwaredeck') }} {{ kev_status.last_error }}</span>
+      {% endif %}
+      <br>
+   {% endif %}
+   {{ __('Read-only report: no data is changed in GLPI and no inventory data leaves the server.', 'softwaredeck') }}
+   {# attribution asked for by the data publishers (see THIRD-PARTY-NOTICES.md) #}
+   <br><span class="sd-muted">{{ __('Data: endoflife.date (MIT licence), CISA KEV (CC0), EPSS by FIRST (see www.first.org/epss), CVE records of the CVE Program (CVE® is a registered trademark of The MITRE Corporation), OSV, Debian, Ubuntu, Google, Microsoft. Licences and notices: THIRD-PARTY-NOTICES.md in the plugin folder.', 'softwaredeck') }}</span>
+</p>

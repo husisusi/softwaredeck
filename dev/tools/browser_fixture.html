@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Softwaredeck browser check fixture</title>
+<link rel="stylesheet" href="softwaredeck.css">
+<style>
+ /* stand-in for the few Tabler/GLPI styles the plugin relies on (the real theme is not available here) */
+ body { font-family: system-ui, sans-serif; margin: 1.5rem; background: #f5f7fb; color: #1d273b; }
+ .btn { border: 1px solid #c8ced6; background: #fff; border-radius: 4px; padding: .15rem .5rem; font-size: .8rem; cursor: pointer; }
+ .btn-sm { font-size: .8rem; }
+ table { border-collapse: collapse; width: 100%; } td, th { padding: .3rem .5rem; border-bottom: 1px solid #e6e7e9; text-align: left; }
+ .ti::before { content: "▲"; font-style: normal; font-size: .7em; }
+ .ti-chevron-down::before { content: "▼"; }
+ .ti-flame::before { content: "🔥"; }
+</style></head>
+<!-- Hand-written HTML that mirrors what the Twig templates output (Twig itself cannot run here).
+     It uses the REAL public/css and public/js of the plugin; keep it in step with templates/partials/cve_section.html.twig. -->
+<body><div class="sd-page">
+
+<div class="sd-kpis" id="kpis">
+  <div class="sd-kpi sd-kpi--success"><div class="sd-kpi__label"><span class="sd-dot sd-bg-success"></span> Up-to-date</div><div class="sd-kpi__value">120</div></div>
+  <div class="sd-kpi sd-kpi--orange"><div class="sd-kpi__label"><span class="sd-dot sd-bg-orange"></span> Up-to-date, aber Lücke offen</div><div class="sd-kpi__value">3</div><div class="sd-kpi__sub">neueste Version, aber eine ernste Sicherheitslücke ist noch offen</div></div>
+  <div class="sd-kpi sd-kpi--warning"><div class="sd-kpi__label"><span class="sd-dot sd-bg-warning"></span> Update verfügbar</div><div class="sd-kpi__value">40</div></div>
+  <div class="sd-kpi sd-kpi--danger"><div class="sd-kpi__label"><span class="sd-dot sd-bg-danger"></span> Handlungsbedarf</div><div class="sd-kpi__value">9</div></div>
+</div>
+
+<section class="sd-card" id="overall">
+  <h2 class="sd-card__title">Gesamtstatus</h2>
+  <div class="sd-bar" role="img">
+    <span class="sd-bar__seg sd-bg-success" style="width: 70%"></span><span class="sd-bar__seg sd-bg-warning" style="width: 12%"></span>
+    <span class="sd-bar__seg sd-bg-orange" style="width: 8%"></span><span class="sd-bar__seg sd-bg-danger" style="width: 8%"></span><span class="sd-bar__seg sd-bg-secondary" style="width: 2%"></span>
+  </div>
+  <div class="sd-legend">
+    <span class="sd-legend__item"><span class="sd-dot sd-bg-success"></span> Up-to-date: <strong>120</strong></span>
+    <span class="sd-legend__item"><span class="sd-dot sd-bg-warning"></span> Update verfügbar: <strong>40</strong></span>
+    <span class="sd-legend__item"><span class="sd-dot sd-bg-orange"></span> Up-to-date, aber Lücke offen: <strong>3</strong></span>
+    <span class="sd-legend__item"><span class="sd-dot sd-bg-danger"></span> Handlungsbedarf: <strong>9</strong></span>
+  </div>
+</section>
+
+
+<section class="sd-card" id="distro-versions">
+  <h2 class="sd-card__title">openssh-client</h2>
+  <div class="sd-versions sd-versions--cve">
+    <div class="sd-versions__row" id="distro-row-ok">
+      <div class="sd-versions__name" title="1:8.9p1-3ubuntu0.18"><span class="sd-versions__upstream">1:8.9p1-3ubuntu0.18</span>
+        <span class="sd-tag sd-tag--distro" id="distro-tag" title="Debian-/Ubuntu-Paket: bewertet mit den Fix-Versionen dieses Releases. Enthält: Linux Mint 21">Ubuntu 22.04 LTS +</span></div>
+      <div class="sd-versions__track"><span class="sd-versions__fill sd-bg-success" style="width:100%"></span></div>
+      <div class="sd-versions__count">9</div><div class="sd-versions__pct">47.4 %</div>
+      <div class="sd-versions__cve"><span class="sd-muted">✓ Fixes</span></div>
+      <div class="sd-versions__badge"><span class="sd-badge sd-badge--success">✓ aktuell</span></div>
+    </div>
+    <div class="sd-versions__row" id="distro-row-red">
+      <div class="sd-versions__name" title="1:9.2p1-2+deb12u2"><span class="sd-versions__upstream">1:9.2p1-2+deb12u2</span>
+        <span class="sd-tag sd-tag--distro">Debian 12</span></div>
+      <div class="sd-versions__track"><span class="sd-versions__fill sd-bg-danger" style="width:11%"></span></div>
+      <div class="sd-versions__count">1</div><div class="sd-versions__pct">5.3 %</div>
+      <div class="sd-versions__cve"><span class="sd-cvss sd-cvss--high"><span class="sd-cvss__score">8.1</span><span class="sd-cvss__label">Hoch</span></span> <span class="sd-muted">2 CVE</span>
+        <div class="sd-versions__fix">Behoben in 1:9.2p1-2+deb12u5</div></div>
+      <div class="sd-versions__badge"><span class="sd-badge sd-badge--danger">⚠ ⬆ 1:9.2p1-2+deb12u5</span></div>
+    </div>
+  </div>
+  <details class="sd-details" id="distro-open"><summary>Offen ohne Fix der Distribution: 1 CVE</summary><p>CVE-2023-51767</p></details>
+</section>
+<section class="sd-card" id="versions">
+  <h2 class="sd-card__title">Versionen</h2>
+  <div class="sd-versions sd-versions--cve">
+    <div class="sd-versions__row">
+      <div class="sd-versions__name"><span class="sd-versions__upstream">21.0.13.1</span><span class="sd-versions__suffix">+2-1~deb13u1</span> <span class="sd-tag sd-tag--distro">Distro</span></div>
+      <div class="sd-versions__track"><span class="sd-versions__fill sd-bg-orange" style="width:100%"></span></div>
+      <div class="sd-versions__count">3</div><div class="sd-versions__pct">100 %</div>
+      <div class="sd-versions__cve"><span class="sd-cvss sd-cvss--high"><span class="sd-cvss__score">8.1</span><span class="sd-cvss__label">Hoch</span></span> <span class="sd-muted">1 CVE</span>
+        <div class="sd-versions__fix" title="Java: ...">Behoben in ≥ 21.0.14</div></div>
+      <div class="sd-versions__badge"><span class="sd-badge sd-badge--orange" id="badge-orange">⚠ Lücke offen</span></div>
+    </div>
+    <div class="sd-versions__row">
+      <div class="sd-versions__name"><span class="sd-versions__upstream">21.0.12</span></div>
+      <div class="sd-versions__track"><span class="sd-versions__fill sd-bg-danger" style="width:40%"></span></div>
+      <div class="sd-versions__count">1</div><div class="sd-versions__pct">25 %</div>
+      <div class="sd-versions__cve"><span class="sd-cvss sd-cvss--high"><span class="sd-cvss__score">8.1</span><span class="sd-cvss__label">Hoch</span></span></div>
+      <div class="sd-versions__badge"><span class="sd-badge sd-badge--danger">⚠ ⬆ 21.0.13</span></div>
+    </div>
+    <div class="sd-versions__row">
+      <div class="sd-versions__name"><span class="sd-versions__upstream">17.0.9</span></div>
+      <div class="sd-versions__track"><span class="sd-versions__fill sd-bg-warning" style="width:30%"></span></div>
+      <div class="sd-versions__count">1</div><div class="sd-versions__pct">10 %</div>
+      <div class="sd-versions__cve"><span class="sd-text-success">✓ 0 CVE</span></div>
+      <div class="sd-versions__badge"><span class="sd-badge sd-badge--warning">⬆ 17.0.10</span></div>
+    </div>
+    <div class="sd-versions__row">
+      <div class="sd-versions__name"><span class="sd-versions__upstream">22.0.1</span></div>
+      <div class="sd-versions__track"><span class="sd-versions__fill sd-bg-success" style="width:30%"></span></div>
+      <div class="sd-versions__count">2</div><div class="sd-versions__pct">10 %</div>
+      <div class="sd-versions__cve"><span class="sd-text-success">✓ 0 CVE</span></div>
+      <div class="sd-versions__badge"><span class="sd-badge sd-badge--success">✓ up-to-date</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CVE card exactly as templates/partials/cve_section.html.twig renders it (nvd mode, screen) -->
+<section class="sd-card sd-card--cve" id="cve-card">
+  <div class="sd-card__titlebar">
+    <h2 class="sd-card__title">Bekannte Sicherheitslücken (CVE) <span class="sd-cvss sd-cvss--high"><span class="sd-cvss__score">8.1</span><span class="sd-cvss__label">Hoch</span></span></h2>
+    <button type="button" class="btn btn-sm btn-outline-secondary sd-collapse" hidden data-sd-collapse="sd-cve-body" aria-controls="sd-cve-body" aria-expanded="true" data-text-collapse="Zuklappen" data-text-expand="Aufklappen"><i class="ti ti-chevron-up sd-collapse__icon" aria-hidden="true"></i> <span class="sd-collapse__text">Zuklappen</span></button>
+  </div>
+  <p class="sd-card__subtitle"><strong>4 Computer betroffen</strong> · 1 CVE</p>
+  <div class="sd-collapsible" id="sd-cve-body">
+    <div class="sd-alert sd-alert--info">Linux-Distributionspakete: ...</div>
+    <div class="table-responsive"><table class="table table-sm sd-table"><thead><tr><th>CVE</th><th>CVSS</th><th>Behoben in</th></tr></thead>
+    <tbody><tr><td>CVE-2026-114938</td><td>8.1</td><td id="fixed-cell">≥ 21.0.14</td></tr></tbody></table></div>
+    <p class="sd-footnote">CVSS = Basiswert der NVD …</p>
+  </div>
+</section>
+<!-- version row with an accepted risk and the admin form, as macros.html.twig renders them -->
+<section class="sd-card" id="versions-051">
+  <div class="sd-versions__badge">
+    <span class="sd-badge sd-badge--info" id="badge-accepted" title="payroll app · admin">✓ akzeptiert bis 2027-02-01</span>
+    <span class="sd-badge sd-badge--warning" id="badge-outdated">⬆ 21.0.9 · wird verteilt 2/7 Tage</span>
+    <details class="sd-except sd-noprint" id="except-form"><summary>Risiko akzeptieren…</summary>
+      <form method="post" action="#" class="sd-except__form"><label class="sd-field"><span>Grund</span><input type="text" name="reason"></label>
+      <div><button type="submit" class="btn btn-primary btn-sm">Risiko akzeptieren</button></div></form>
+    </details>
+  </div>
+</section>
+<!-- history chart as overview.html.twig renders it -->
+<section class="sd-card" id="trend-051"><div class="sd-trend">
+  <figure class="m-0"><figcaption><div class="sd-trend__label">Up-to-date %</div><div class="sd-trend__value">80 %</div></figcaption>
+  <svg class="sd-trend__chart" id="trend-svg" viewBox="0 0 300 90" role="img" aria-label="Up-to-date %">
+    <line class="sd-trend__grid" x1="34" y1="8" x2="294" y2="8"></line><line class="sd-trend__grid" x1="34" y1="70" x2="294" y2="70"></line>
+    <text class="sd-trend__axis" x="30" y="12" text-anchor="end">100 %</text><text class="sd-trend__axis" x="30" y="73" text-anchor="end">0</text>
+    <path class="sd-trend__line" id="trend-line" d="M34 26.6L164 20.4L294 20.4"></path>
+    <circle class="sd-trend__hit" cx="294" cy="20.4" r="7"><title>2026-12-03: 80 %</title></circle>
+    <circle class="sd-trend__dot" cx="294" cy="20.4" r="4"></circle>
+  </svg></figure>
+</div></section>
+</div><script src="softwaredeck.js"></script></body></html>

@@ -1,0 +1,210 @@
+{#
+   Vulnerabilities of the report's software.
+   nvd  = version-exact list from the NVD (CVSS score, fixed-in version, EPSS)
+   kev  = name-based hint from the CISA KEV catalogue (no version data)
+   Expects: report, sd_blink, epss_known, print_mode (optional)
+
+   Collapse button (top right of the card): title, CVSS badge and the summary line stay
+   visible, the details (notes, table, footnotes) fold away. The button is written as
+   "hidden" and only shown by softwaredeck.js, so without JavaScript everything stays
+   open. The print/PDF page has no button and always prints everything.
+#}
+{% import '@softwaredeck/partials/macros.html.twig' as sd %}
+{% set r = report %}
+{% set blink = sd_blink|default(false) and not print_mode|default(false) %}
+{% set can_collapse = not print_mode|default(false) and ((r.cve_mode == 'nvd' and (r.vulns|length > 0 or r.kev_extra|length > 0)) or (r.cve_mode == 'kev' and r.kev|length > 0)) %}
+
+{% if r.distro_rows|default(0) > 0 %}
+   {% include '@softwaredeck/partials/distro_section.html.twig' %}
+{% endif %}
+
+{% if r.cve_mode == 'nvd' %}
+   <section class="sd-card{{ r.cve_critical > 0 ? ' sd-card--critical' : (r.cve_total > 0 ? ' sd-card--cve' : '') }}">
+      <div class="sd-card__titlebar">
+         <h2 class="sd-card__title">
+            {{ __('Known vulnerabilities (CVE)', 'softwaredeck') }}
+            {% if r.cve_total > 0 %}{{ sd.cvss(r.cve_max, r.cve_max_sev, blink) }}{% endif %}
+         </h2>
+         {{ sd.collapse_button('sd-cve-body', can_collapse) }}
+      </div>
+      {% if r.cve_total == 0 and r.kev_extra_count == 0 %}
+         <p class="sd-muted"><strong>{{ __('No vulnerability with version data known in the NVD for the installed versions.', 'softwaredeck') }}</strong></p>
+      {% elseif r.cve_total == 0 %}
+         <p class="sd-card__subtitle">
+            <strong class="sd-text-cve">{{ r.cve_computers }} {{ __('computers possibly affected', 'softwaredeck') }}</strong>
+            ({{ __('not on the newest version', 'softwaredeck') }}) · {{ __('The NVD has no version data for the actively exploited vulnerabilities listed below.', 'softwaredeck') }}
+         </p>
+      {% else %}
+         <p class="sd-card__subtitle">
+            <strong>{{ r.cve_any_computers }} {{ __('computers affected', 'softwaredeck') }}</strong>
+            · {{ r.cve_total }} CVE
+            {% if r.cve_critical_computers > 0 %}· <strong>{{ r.cve_critical_computers }} {{ __('computers with a critical vulnerability', 'softwaredeck') }}</strong>{% endif %}
+            {% if r.cve_computers > 0 %}· <strong class="sd-text-cve">{{ r.cve_computers }} {{ __('computers with an actively exploited vulnerability', 'softwaredeck') }}</strong>{% endif %}
+         </p>
+      {% endif %}
+      <div class="sd-collapsible" id="sd-cve-body">
+      {% if r.cve_unrated > 0 %}
+         <div class="sd-alert sd-alert--info">{{ __('For some installed versions the version number is not precise enough for an exact check (marked "?").', 'softwaredeck') }}</div>
+      {% endif %}
+      {% if r.cve_distro %}
+         <div class="sd-alert sd-alert--info">{{ __('Linux distribution packages: the list compares upstream version numbers. Distributions often fix vulnerabilities without a new upstream version (back-port), so entries marked "Distro" may already be fixed. Please check the distribution security tracker.', 'softwaredeck') }}</div>
+      {% endif %}
+
+      {% if r.vulns|length > 0 %}
+         <div class="table-responsive">
+            <table class="table table-sm sd-table">
+               <thead>
+                  <tr>
+                     <th>CVE</th>
+                     <th>CVSS</th>
+                     <th>{{ __('Exploited', 'softwaredeck') }}</th>
+                     <th title="{{ __('EPSS: probability that this vulnerability is exploited in the next 30 days', 'softwaredeck') }}">EPSS</th>
+                     <th>{{ __('Installed', 'softwaredeck') }}</th>
+                     <th>{{ __('Fixed in', 'softwaredeck') }}</th>
+                     <th>{{ __('Published', 'softwaredeck') }}</th>
+                     <th>{{ __('Description', 'softwaredeck') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for v in r.vulns %}
+                     <tr>
+                        <td class="sd-nowrap">
+                           {% if print_mode|default(false) %}{{ v.cve }}{% else %}
+                           <a class="sd-link" href="https://nvd.nist.gov/vuln/detail/{{ v.cve|url_encode }}" target="_blank" rel="noopener noreferrer">{{ v.cve }}</a>{% if sd_urls.cves|default(null) and not print_mode|default(false) %} <a class="sd-cvelink" href="{{ sd_urls.cves }}?q={{ v.cve|url_encode }}" title="{{ __('Where else in the inventory? (CVE view)', 'softwaredeck') }}"><i class="ti ti-shield-search" aria-hidden="true"></i><span class="sd-sr">{{ __('CVE view', 'softwaredeck') }}</span></a>{% endif %}
+                           {% endif %}
+                           {% if v.source|default('nvd') != 'nvd' %}<span class="sd-tag sd-tag--cna" title="{{ __('The NVD has no version data for this CVE yet. The affected versions come from the CVE record of the publisher (CNA) or of CISA.', 'softwaredeck') }}">{{ v.source == 'adp' ? 'CISA' : 'CNA' }}</span>{% endif %}
+                        </td>
+                        <td class="sd-nowrap">{% if v.score is not null %}{{ sd.cvss(v.score, v.severity, blink) }}{% else %}<span class="sd-muted" title="{{ __('Not rated by the NVD yet', 'softwaredeck') }}">–</span>{% endif %}</td>
+                        <td class="sd-nowrap">
+                           {% if v.kev %}{{ sd.exploited(v.ransomware) }}{% if v.ransomware %} <span class="sd-badge sd-badge--cve">{{ __('ransomware', 'softwaredeck') }}</span>{% endif %}{{ sd.kev_due(v.kev_due|default(null), r.today|default(null)) }}{% else %}–{% endif %}
+                        </td>
+                        <td class="sd-nowrap">{{ sd.epss(v.epss, epss_known|default(false)) }}</td>
+                        <td>
+                           {% for ver in v.versions|slice(0, 4) %}{{ ver }}{{ not loop.last ? ', ' : '' }}{% endfor %}{% if v.versions|length > 4 %} …{% endif %}
+                           <span class="sd-muted">({{ v.computers }})</span>
+                           {% if v.distro %}<span class="sd-tag sd-tag--distro" title="{{ __('Distribution package: the fix may be back-ported without a new version number.', 'softwaredeck') }}">Distro</span>{% endif %}
+                        </td>
+                        <td class="sd-nowrap">{{ v.fixed ?: '–' }}</td>
+                        <td class="sd-nowrap">{{ v.published ?: '–' }}</td>
+                        <td class="sd-desc">{{ v.summary }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         {% if r.vulns_more > 0 %}<p class="sd-footnote">… {{ r.vulns_more }} {{ __('more', 'softwaredeck') }}</p>{% endif %}
+         <p class="sd-footnote">{{ __('CVSS = base score of the NVD (critical 9.0–10.0, high 7.0–8.9, medium 4.0–6.9, low below 4.0). "Exploited" = listed in the CISA KEV catalogue. EPSS shows only values of 1 % or more. The list covers the last years only (see settings).', 'softwaredeck') }}{% if r.cve_cna|default(0) > 0 %} {{ __('CNA / CISA: versions from the CVE record, because the NVD has not analysed the CVE yet.', 'softwaredeck') }}{% endif %}</p>
+      {% endif %}
+
+      {% if r.kev_extra_count > 0 %}
+         <div class="sd-alert sd-alert--info">
+            {{ __('Actively exploited according to CISA KEV, but the NVD has no version data for them. The check by version is therefore not possible: installations that are not on the newest version count as possibly affected. Please check the vendor advisory.', 'softwaredeck') }}
+            {% if r.kev_confidence == 'manual' %}<span class="sd-badge sd-badge--secondary">{{ __('manual mapping', 'softwaredeck') }}</span>{% endif %}
+         </div>
+         <div class="table-responsive">
+            <table class="table table-sm sd-table">
+               <thead>
+                  <tr>
+                     <th>CVE</th>
+                     <th>CVSS</th>
+                     <th>{{ __('Vulnerability', 'softwaredeck') }}</th>
+                     <th>{{ __('Product (KEV)', 'softwaredeck') }}</th>
+                     <th>{{ __('Added', 'softwaredeck') }}</th>
+                     <th>{{ __('Ransomware', 'softwaredeck') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for e in r.kev_extra %}
+                     <tr>
+                        <td class="sd-nowrap">
+                           {% if print_mode|default(false) %}{{ e.cve }}{% else %}
+                           <a class="sd-link" href="https://nvd.nist.gov/vuln/detail/{{ e.cve|url_encode }}" target="_blank" rel="noopener noreferrer">{{ e.cve }}</a>{% if sd_urls.cves|default(null) and not print_mode|default(false) %} <a class="sd-cvelink" href="{{ sd_urls.cves }}?q={{ e.cve|url_encode }}" title="{{ __('Where else in the inventory? (CVE view)', 'softwaredeck') }}"><i class="ti ti-shield-search" aria-hidden="true"></i><span class="sd-sr">{{ __('CVE view', 'softwaredeck') }}</span></a>{% endif %}
+                           {% endif %}
+                        </td>
+                        <td class="sd-nowrap">{% if e.score|default(null) is not null %}{{ sd.cvss(e.score, e.severity, false) }}{% else %}<span class="sd-muted">–</span>{% endif %}</td>
+                        <td>{{ e.name }}</td>
+                        <td>{{ e.vendor }} {{ e.product }}</td>
+                        <td class="sd-nowrap">{{ e.date_added }}{{ sd.kev_due(e.due_date|default(null), r.today|default(null)) }}</td>
+                        <td>{% if e.ransomware %}<span class="sd-badge sd-badge--cve">{{ __('known', 'softwaredeck') }}</span>{% else %}–{% endif %}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+      </div>
+      <p class="sd-footnote">{{ __('Note: since 2026 the NVD adds version data to only part of the new CVEs. A vulnerability without version data cannot be assigned to a version here. "0 CVE" therefore does not mean "safe": please also follow the vendor security notices.', 'softwaredeck') }}</p>
+   </section>
+
+{% elseif r.cve_mode == 'kev' %}
+   <section class="sd-card{{ r.cve_risk > 0 ? ' sd-card--cve' : '' }}">
+      <div class="sd-card__titlebar">
+         <h2 class="sd-card__title">
+            <span class="sd-dot sd-bg-cve" aria-hidden="true"></span>
+            {{ __('Actively exploited vulnerabilities (CISA KEV)', 'softwaredeck') }}
+         </h2>
+         {{ sd.collapse_button('sd-cve-body', can_collapse) }}
+      </div>
+      <p class="sd-card__subtitle">
+         {% if r.cve_risk > 0 %}
+            <strong class="sd-text-cve">{{ r.cve_computers }} {{ __('computers possibly affected', 'softwaredeck') }}</strong>
+            ({{ __('not on the newest version', 'softwaredeck') }}).
+         {% else %}
+            {{ __('All installations are on the newest version, they are probably patched.', 'softwaredeck') }}
+         {% endif %}
+         {{ __('KEV lists products, not versions: please check the vendor advisory.', 'softwaredeck') }}
+         {% if r.cve_product is null %}{{ __('This product is not part of the version-exact check.', 'softwaredeck') }}{% elseif r.cve_skipped %}{{ __('The NVD does not know this product name, it cannot be checked exactly.', 'softwaredeck') }}{% else %}{{ __('The exact data for this product is still being downloaded.', 'softwaredeck') }}{% endif %}
+         {% if r.kev_confidence == 'similar' %}
+            <span class="sd-badge sd-badge--warning">{{ __('name match uncertain', 'softwaredeck') }}</span>
+         {% elseif r.kev_confidence == 'manual' %}
+            <span class="sd-badge sd-badge--secondary">{{ __('manual mapping', 'softwaredeck') }}</span>
+         {% endif %}
+      </p>
+      <div class="sd-collapsible" id="sd-cve-body">
+      <div class="table-responsive">
+         <table class="table table-sm sd-table">
+            <thead>
+               <tr>
+                  <th>CVE</th>
+                  <th>CVSS</th>
+                  <th>{{ __('Vulnerability', 'softwaredeck') }}</th>
+                  <th>{{ __('Product (KEV)', 'softwaredeck') }}</th>
+                  <th>{{ __('Added', 'softwaredeck') }}</th>
+                  <th>{{ __('Ransomware', 'softwaredeck') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for e in r.kev %}
+                  <tr>
+                     <td class="sd-nowrap">
+                        {% if print_mode|default(false) %}{{ e.cve }}{% else %}
+                        <a class="sd-link" href="https://nvd.nist.gov/vuln/detail/{{ e.cve|url_encode }}" target="_blank" rel="noopener noreferrer">{{ e.cve }}</a>{% if sd_urls.cves|default(null) and not print_mode|default(false) %} <a class="sd-cvelink" href="{{ sd_urls.cves }}?q={{ e.cve|url_encode }}" title="{{ __('Where else in the inventory? (CVE view)', 'softwaredeck') }}"><i class="ti ti-shield-search" aria-hidden="true"></i><span class="sd-sr">{{ __('CVE view', 'softwaredeck') }}</span></a>{% endif %}
+                        {% endif %}
+                     </td>
+                     <td class="sd-nowrap">{% if e.score|default(null) is not null %}{{ sd.cvss(e.score, e.severity, false) }}{% else %}<span class="sd-muted">–</span>{% endif %}</td>
+                     <td>{{ e.name }}</td>
+                     <td>{{ e.vendor }} {{ e.product }}</td>
+                     <td class="sd-nowrap">{{ e.date_added }}{{ sd.kev_due(e.due_date|default(null), r.today|default(null)) }}</td>
+                     <td>{% if e.ransomware %}<span class="sd-badge sd-badge--cve">{{ __('known', 'softwaredeck') }}</span>{% else %}–{% endif %}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+      </div>
+   </section>
+
+{% elseif r.cve_mode != 'distro' and not r.distro_only|default(false) %}
+   <section class="sd-card">
+      <h2 class="sd-card__title">{{ __('Known vulnerabilities (CVE)', 'softwaredeck') }}</h2>
+      <p class="sd-muted">
+         {% if r.cve_skipped %}
+            {{ __('The NVD does not know this product name, it cannot be checked exactly.', 'softwaredeck') }}
+         {% elseif r.cve_product is not null %}
+            {{ __('The vulnerability data for this product is still being downloaded.', 'softwaredeck') }}
+         {% else %}
+            <strong>{{ __('Not checked.', 'softwaredeck') }}</strong> {{ __('This product is not part of the version-exact vulnerability check (only the products of the built-in list and your own entries are checked). The CISA KEV catalogue has no entry for this name.', 'softwaredeck') }}
+         {% endif %}
+      </p>
+   </section>
+{% endif %}

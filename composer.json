@@ -1,0 +1,22 @@
+{
+    "name": "glpi-plugin/softwaredeck",
+    "description": "GLPI 11/12 plugin: read-only software version, end-of-life and vulnerability report",
+    "homepage": "https://github.com/husisusi/softwaredeck",
+    "authors": [{"name": "Husisusi", "homepage": "https://github.com/husisusi"}],
+    "type": "glpi-plugin",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "GlpiPlugin\\Softwaredeck\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "8.2.0"
+        }
+    }
+}

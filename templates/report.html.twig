@@ -1,0 +1,26 @@
+{% import '@softwaredeck/partials/macros.html.twig' as sd %}
+
+<div class="sd-page">
+   {% include '@softwaredeck/partials/feed_banner.html.twig' %}
+   <div class="sd-head">
+      <div>
+         <a class="sd-back" href="{{ sd_urls.overview }}"><i class="ti ti-arrow-left" aria-hidden="true"></i> {{ __('All software', 'softwaredeck') }}</a>
+         <h1 class="sd-title">{{ __('Software report', 'softwaredeck') }}: {{ report.name }}</h1>
+         <div class="sd-subtitle">
+            {{ __('As of', 'softwaredeck') }} {{ generated_at }} · {{ report.computers }} {{ __('computers', 'softwaredeck') }} · {{ report.installations }} {{ __('installations', 'softwaredeck') }}
+         </div>
+      </div>
+      <div class="sd-head__actions">
+         <a class="btn btn-outline-secondary" href="{{ csv_url }}" download><i class="ti ti-file-spreadsheet" aria-hidden="true"></i> {{ __('CSV export', 'softwaredeck') }}</a>
+         <a class="btn btn-primary" href="{{ print_url }}" target="_blank" rel="noopener">
+            <i class="ti ti-file-type-pdf" aria-hidden="true"></i> {{ __('PDF / print', 'softwaredeck') }}
+         </a>
+      </div>
+   </div>
+
+   {{ sd.filter_chips(filters, options, report) }}
+   {% include '@softwaredeck/partials/filter_form.html.twig' with {action: sd_urls.report, with_software: true, with_show: false} %}
+
+   {% include '@softwaredeck/partials/report_body.html.twig' %}
+   {% include '@softwaredeck/partials/eol_status.html.twig' %}
+</div>

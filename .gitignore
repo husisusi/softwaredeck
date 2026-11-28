@@ -1,0 +1,14 @@
+# build output
+/release/
+*.zip
+# local tools / editors
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+*.swp
+.DS_Store
+vendor/
+# never commit data of a GLPI installation
+files/
+*.log

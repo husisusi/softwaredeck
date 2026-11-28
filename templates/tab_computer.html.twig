@@ -1,0 +1,87 @@
+{# Tab "Softwaredeck" on a GLPI computer (read only): its programs, the ones that need something first. #}
+{% import '@softwaredeck/partials/macros.html.twig' as sd %}
+{% set k = view.kpi %}
+{% set blink = sd_blink|default(false) %}
+
+{% macro line_row(line, links, report, blink) %}
+   {% import '@softwaredeck/partials/macros.html.twig' as sd %}
+   {% set v = line.v %}
+   <tr>
+      <td><a class="sd-link" href="{{ links[line.software] ?? '#' }}">{{ line.software }}</a>{% if line.raw != line.software %} <span class="sd-muted">({{ line.raw }})</span>{% endif %}</td>
+      <td class="sd-nowrap">{{ line.version }}{% if v.release|default(null) %} <span class="sd-tag sd-tag--distro">{{ v.release }}</span>{% endif %}{% if v.repo|default(null) %} <span class="sd-tag sd-tag--distro">{{ v.repo }}</span>{% endif %}</td>
+      <td>
+         <span class="sd-badge sd-badge--{{ v.color }}" title="{{ sd.why(v, report) }}">{{ sd.status_label(v.status) }}{% if v.reason|default('') == 'early_stable' %} (Early Stable){% endif %}</span>
+         {% if v.cve_risk|default(false) %}{{ sd.exploited(false) }}{% endif %}
+      </td>
+      <td class="sd-nowrap">{% if line.latest and v.status in ['outdated', 'security', 'eol', 'below_min'] %}⬆ {{ line.latest }}{% if v.line_ended|default(false) %} <span class="sd-muted">({{ __('new release line', 'softwaredeck') }})</span>{% endif %}{% elseif v.cve_update_to|default(null) %}⬆ {{ v.cve_update_to }}{% else %}<span class="sd-muted">–</span>{% endif %}</td>
+      <td class="sd-nowrap">
+         {% if v.cve_count|default(0) > 0 %}{{ sd.cvss(v.cve_max, v.cve_sev, blink) }} <span class="sd-muted">{{ v.cve_count }} CVE</span>{% else %}<span class="sd-muted">–</span>{% endif %}
+      </td>
+   </tr>
+{% endmacro %}
+{% import _self as t %}
+
+<div class="sd-page sd-tab">
+   <div class="sd-head">
+      <div>
+         <h2 class="sd-title sd-title--tab"><i class="ti ti-device-desktop-exclamation" aria-hidden="true"></i> Softwaredeck</h2>
+         <div class="sd-subtitle">
+            {{ __('As of', 'softwaredeck') }} {{ generated_at }} · {{ k.total }} {{ __('programs rated', 'softwaredeck') }}{% if os %} · {{ os }}{% endif %}{% if release %} ({{ release }}){% endif %}
+            {% if k.hidden > 0 %} · {{ k.hidden }} {{ __('updates/KBs hidden', 'softwaredeck') }}{% endif %}
+            {% if totals_as_of %} · <span title="{{ __('The totals per software and version are kept for 5 minutes to make the page faster.', 'softwaredeck') }}">{{ __('Inventory totals as of', 'softwaredeck') }} {{ totals_as_of }}</span>{% endif %}
+         </div>
+         {% if apt_missing|default(false) %}
+            <p class="sd-text-warning mb-0"><i class="ti ti-alert-triangle" aria-hidden="true"></i> {{ __('The package lists of this release are not loaded yet: packages without security data cannot be rated (grey) until they are. Status: Softwaredeck settings, Debian / Ubuntu.', 'softwaredeck') }}</p>
+         {% endif %}
+      </div>
+      <div class="sd-head__actions">
+         <a class="btn btn-outline-secondary btn-sm" href="{{ computers_url }}"><i class="ti ti-device-desktop" aria-hidden="true"></i> {{ __('Computer view', 'softwaredeck') }}</a>
+      </div>
+   </div>
+
+   <div class="sd-kpis">
+      {{ sd.kpi(__('To update', 'softwaredeck'), k.problems, k.total > 0 ? k.ok ~ ' ' ~ __('up to date', 'softwaredeck') : null, k.red > 0 ? 'danger' : (k.problems > 0 ? 'warning' : 'success')) }}
+      {{ sd.kpi(__('Action required', 'softwaredeck'), k.red, __('end of life, too old or security update missing', 'softwaredeck'), k.red > 0 ? 'danger' : 'success') }}
+      {{ sd.kpi(__('Exploited vulnerabilities', 'softwaredeck'), k.kev, __('programs, possibly affected (CISA KEV)', 'softwaredeck'), k.kev > 0 ? 'cve' : 'success') }}
+      {{ sd.kpi(__('Critical vulnerabilities', 'softwaredeck'), k.critical, __('programs with CVSS 9.0 or higher', 'softwaredeck'), k.critical > 0 ? 'critical' : 'success') }}
+   </div>
+
+   <section class="sd-card">
+      <h3 class="sd-card__title">{{ __('Programs that need something', 'softwaredeck') }} <span class="sd-muted">({{ k.problems }})</span></h3>
+      {% if view.problems is empty %}
+         <p class="sd-text-success"><strong>{{ __('Nothing to update on this computer.', 'softwaredeck') }}</strong>{% if k.unknown > 0 %} <span class="sd-muted">{{ __('Some programs cannot be rated (grey), see below.', 'softwaredeck') }}</span>{% endif %}</p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm sd-table">
+               <thead><tr>
+                  <th>{{ __('Software', 'softwaredeck') }}</th><th>{{ __('Version', 'softwaredeck') }}</th><th>{{ __('Status', 'softwaredeck') }}</th>
+                  <th>{{ __('Update to', 'softwaredeck') }}</th><th>CVSS</th>
+               </tr></thead>
+               <tbody>
+                  {% for line in view.problems %}{{ t.line_row(line, links, report, blink) }}{% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </section>
+
+   {% for group in [{'lines': view.ok, 'title': __('Up to date', 'softwaredeck')}, {'lines': view.unknown, 'title': __('Not rated (no reliable source)', 'softwaredeck')}] %}
+      {% if group.lines is not empty %}
+         <details class="sd-card sd-details">
+            <summary class="sd-card__title">{{ group.title }} <span class="sd-muted">({{ group.lines|length }})</span></summary>
+            <div class="table-responsive">
+               <table class="table table-sm sd-table">
+                  <thead><tr>
+                     <th>{{ __('Software', 'softwaredeck') }}</th><th>{{ __('Version', 'softwaredeck') }}</th><th>{{ __('Status', 'softwaredeck') }}</th>
+                     <th>{{ __('Update to', 'softwaredeck') }}</th><th>CVSS</th>
+                  </tr></thead>
+                  <tbody>
+                     {% for line in group.lines %}{{ t.line_row(line, links, report, blink) }}{% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         </details>
+      {% endif %}
+   {% endfor %}
+   {% if nvd_status|default(null) %}<p class="sd-footnote sd-nvd-notice">This product uses the NVD API but is not endorsed or certified by the NVD.</p>{% endif %}
+</div>

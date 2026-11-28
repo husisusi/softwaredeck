@@ -1,0 +1,1674 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "\"Fix announced\": the fix is listed in the security data, but the package lists of the release do not offer it yet."
+msgstr "„Fix angekündigt“: Der Fix steht in den Sicherheitsdaten, aber die Paketlisten des Releases bieten ihn noch nicht an."
+
+msgid "%1$d–%2$d of %3$d"
+msgstr "%1$d–%2$d von %3$d"
+
+msgid "%d affected installations"
+msgstr "%d betroffene Installationen"
+
+msgid "%d entries loaded."
+msgstr "%d Einträge geladen."
+
+msgid "%d fix(es) announced by the distribution are not yet in the package lists of the release (no \"update missing\" until they are published)."
+msgstr "%d von der Distribution angekündigte(r) Fix(es) ist/sind noch nicht in den Paketlisten des Releases (kein „Update fehlt“, bis sie veröffentlicht sind)."
+
+msgid "%s gets no free security updates any more (since %s)."
+msgstr "%s bekommt keine kostenlosen Sicherheitsupdates mehr (seit %s)."
+
+msgid "%s has fixes that are not installed here: update to %s."
+msgstr "%s hat Fixes, die hier fehlen: Update auf %s."
+
+msgid "(all)"
+msgstr "(alle)"
+
+msgid "+ sub-entities"
+msgstr "+ Unter-Entitäten"
+
+msgid "A CVE number, or words of the description or the software name (all must match, -word excludes)."
+msgstr "Eine CVE-Nummer oder Wörter aus der Beschreibung oder dem Softwarenamen (alle müssen passen, -wort schließt aus)."
+
+msgid "A newer version has been available for %d days."
+msgstr "Eine neuere Version gibt es seit %d Tagen."
+
+msgid "Accept risk"
+msgstr "Risiko akzeptieren"
+
+msgid "Accept risk…"
+msgstr "Risiko akzeptieren…"
+
+msgid "Accepted (exception)"
+msgstr "Akzeptiert (Ausnahme)"
+
+msgid "Accepted by an administrator until %s."
+msgstr "Von einem Administrator akzeptiert bis %s."
+
+msgid "Accepted risks (exceptions)"
+msgstr "Akzeptierte Risiken (Ausnahmen)"
+
+msgid "accepted until"
+msgstr "akzeptiert bis"
+
+msgid "action required"
+msgstr "Handlungsbedarf"
+
+msgid "Action required"
+msgstr "Handlungsbedarf"
+
+msgid "Action required (installations)"
+msgstr "Handlungsbedarf (Installationen)"
+
+msgid "active"
+msgstr "aktiv"
+
+msgid "actively exploited"
+msgstr "aktiv ausgenutzt"
+
+msgid "Actively exploited"
+msgstr "Aktiv ausgenutzt"
+
+msgid "actively exploited (CISA KEV)"
+msgstr "aktiv ausgenutzt (CISA KEV)"
+
+msgid "Actively exploited (CISA KEV)"
+msgstr "Aktiv ausgenutzt (CISA KEV)"
+
+msgid "Actively exploited (CISA KEV), but the NVD has no version data: possibly affected."
+msgstr "Aktiv ausgenutzt (CISA KEV), aber die NVD hat keine Versionsdaten: möglicherweise betroffen."
+
+msgid "Actively exploited (installations)"
+msgstr "Aktiv ausgenutzt (Installationen)"
+
+msgid "Actively exploited according to CISA KEV, but the NVD has no version data for them. The check by version is therefore not possible: installations that are not on the newest version count as possibly affected. Please check the vendor advisory."
+msgstr "Laut CISA KEV aktiv ausgenutzt, aber die NVD hat dazu keine Versionsdaten. Eine Prüfung nach Version ist deshalb nicht möglich: Installationen, die nicht auf der neuesten Version sind, gelten als möglicherweise betroffen. Bitte den Herstellerhinweis prüfen."
+
+msgid "Actively exploited only"
+msgstr "Nur aktiv ausgenutzte"
+
+msgid "actively exploited vulnerabilities (CISA KEV)"
+msgstr "aktiv ausgenutzte Lücken (CISA KEV)"
+
+msgid "Actively exploited vulnerabilities (CISA KEV)"
+msgstr "Aktiv ausgenutzte Sicherheitslücken (CISA KEV)"
+
+msgid "actively exploited vulnerability (CISA KEV) affects this version"
+msgstr "aktiv ausgenutzte Sicherheitslücke (CISA KEV) betrifft diese Version"
+
+msgid "Actively exploited vulnerability known for this product (CISA KEV), version is not the newest"
+msgstr "Für dieses Produkt ist eine aktiv ausgenutzte Lücke bekannt (CISA KEV), Version ist nicht die neueste"
+
+msgid "Added"
+msgstr "Aufgenommen"
+
+msgid "Affected computers"
+msgstr "Betroffene Computer"
+
+msgid "Affected software"
+msgstr "Betroffene Software"
+
+msgid "Affected versions"
+msgstr "Betroffene Versionen"
+
+msgid "All %d with something to do"
+msgstr "Alle %d mit Handlungsbedarf"
+
+msgid "all fixes"
+msgstr "alle Fixes"
+
+msgid "All installations are on the newest version, they are probably patched."
+msgstr "Alle Installationen sind auf der neuesten Version, vermutlich gepatcht."
+
+msgid "All known security fixes of %s are installed."
+msgstr "Alle bekannten Sicherheitsfixes von %s sind installiert."
+
+msgid "All known security fixes of the distribution are installed"
+msgstr "Alle bekannten Sicherheitsfixes der Distribution sind installiert"
+
+msgid "All known security fixes of the distribution are installed."
+msgstr "Alle bekannten Sicherheitsfixes der Distribution sind installiert."
+
+msgid "All software"
+msgstr "Alle Software"
+
+msgid "all versions"
+msgstr "alle Versionen"
+
+msgid "Allow downloads of public data (endoflife.date, NVD, EPSS, CISA, Google, Microsoft)"
+msgstr "Download öffentlicher Daten erlauben (endoflife.date, NVD, EPSS, CISA, Google, Microsoft)"
+
+msgid "An actively exploited vulnerability has no fix of the distribution yet."
+msgstr "Für eine aktiv ausgenutzte Sicherheitslücke gibt es noch keinen Fix der Distribution."
+
+msgid "Ansible inventory"
+msgstr "Ansible-Inventar"
+
+msgid "Ansible inventory (INI) of these computers: groups by priority (sd_kev, sd_critical, sd_red, sd_open, sd_outdated) and per software (sd_sw_...). Also usable as node source in Rundeck. Only names that are valid host names."
+msgstr "Ansible-Inventar (INI) dieser Rechner: Gruppen nach Dringlichkeit (sd_kev, sd_critical, sd_red, sd_open, sd_outdated) und je Software (sd_sw_...). Auch als Knotenquelle in Rundeck nutzbar. Nur Namen, die gültige Hostnamen sind."
+
+msgid "Apply"
+msgstr "Anwenden"
+
+msgid "as of"
+msgstr "Stand"
+
+msgid "As of"
+msgstr "Stand"
+
+msgid "At most %d exceptions are possible."
+msgstr "Es sind höchstens %d Ausnahmen möglich."
+
+msgid "At most 180 days. Never valid for actively exploited vulnerabilities; void when a more serious vulnerability appears."
+msgstr "Höchstens 180 Tage. Nie gültig bei aktiv ausgenutzten Lücken; erlischt, wenn eine ernstere Lücke auftaucht."
+
+msgid "auto"
+msgstr "auto"
+
+msgid "auto (version check)"
+msgstr "auto (Versionscheck)"
+
+msgid "Below minimum"
+msgstr "Unter Mindestversion"
+
+msgid "Built-in mapping: this package uses the upstream version numbers of this product."
+msgstr "Eingebaute Zuordnung: dieses Paket nutzt die Upstream-Versionsnummern dieses Produkts."
+
+msgid "By"
+msgstr "Von"
+
+msgid "Change since %s"
+msgstr "Veränderung seit %s"
+
+msgid "Channel"
+msgstr "Kanal"
+
+msgid "Check installed versions exactly against the National Vulnerability Database"
+msgstr "Installierte Versionen genau mit der National Vulnerability Database (NVD) abgleichen"
+
+msgid "Check the distribution data now"
+msgstr "Distributionsdaten jetzt prüfen"
+
+msgid "checked"
+msgstr "geprüft"
+
+msgid "Checked for vulnerabilities"
+msgstr "Auf Lücken geprüft"
+
+msgid "Checked: version-exact NVD / vendor data, CISA KEV and the Debian / Ubuntu fix data of the software in the plugin catalogue. Software outside these sources cannot be judged - \"not found\" is not a proof."
+msgstr "Geprüft: versionsgenaue NVD-/Herstellerdaten, CISA KEV und die Debian-/Ubuntu-Fixdaten der Software im Katalog des Plugins. Software außerhalb dieser Quellen kann nicht beurteilt werden – „nicht gefunden“ ist kein Beweis."
+
+msgid "CISA KEV catalogue not loaded yet."
+msgstr "CISA KEV Katalog noch nicht geladen."
+
+msgid "CISA KEV names only the software, not the versions: every version that is not the newest may be affected."
+msgstr "CISA KEV nennt nur die Software, nicht die Versionen: jede Version, die nicht die neueste ist, kann betroffen sein."
+
+msgid "CNA / CISA: versions from the CVE record, because the NVD has not analysed the CVE yet."
+msgstr "CNA / CISA: Versionen aus dem CVE-Eintrag, weil die NVD die CVE noch nicht ausgewertet hat."
+
+msgid "Collapse"
+msgstr "Zuklappen"
+
+msgid "Compare with the package lists of the release (like \"apt list --upgradable\")"
+msgstr "Mit den Paketlisten des Releases vergleichen (wie „apt list --upgradable“)"
+
+msgid "Compared with endoflife.date"
+msgstr "Verglichen mit endoflife.date"
+
+msgid "Compared with the fix version of the release of each computer (Ubuntu CVE tracker, Debian security tracker). Back-ported fixes are recognised: a higher package revision contains the fix even if the upstream version is old."
+msgstr "Verglichen mit der Fix-Version des Releases jedes Rechners (Ubuntu CVE Tracker, Debian Security Tracker). Zurückportierte Fixes werden erkannt: Eine höhere Paket-Revision enthält den Fix, auch wenn die Upstream-Version alt ist."
+
+msgid "Compared with the newest fully rolled out version of the vendor list (the version of Chrome Enterprise, not Early Stable)"
+msgstr "Verglichen mit der neuesten voll ausgerollten Version der Herstellerliste (die Version von Chrome Enterprise, nicht Early Stable)"
+
+msgid "Compared with the official version list of the vendor"
+msgstr "Verglichen mit der offiziellen Versionsliste des Herstellers"
+
+msgid "Compared with the security data of the source package %s."
+msgstr "Verglichen mit den Sicherheitsdaten des Quellpakets %s."
+
+msgid "Computer"
+msgstr "Rechner"
+
+msgid "Computer view"
+msgstr "Rechner-Sicht"
+
+msgid "computers"
+msgstr "Rechner"
+
+msgid "Computers"
+msgstr "Rechner"
+
+msgid "computers (CISA KEV)"
+msgstr "Computer (CISA KEV)"
+
+msgid "computers affected"
+msgstr "Computer betroffen"
+
+msgid "computers possibly affected"
+msgstr "Rechner möglicherweise betroffen"
+
+msgid "Computers that need an update"
+msgstr "Rechner mit Handlungsbedarf"
+
+msgid "Computers to update"
+msgstr "Rechner mit offenen Updates"
+
+msgid "computers with a critical vulnerability"
+msgstr "Computer mit einer kritischen Sicherheitslücke"
+
+msgid "computers with a red version"
+msgstr "Rechner mit einer roten Version"
+
+msgid "computers with an actively exploited vulnerability"
+msgstr "Computer mit einer aktiv ausgenutzten Sicherheitslücke"
+
+msgid "computers with CVSS 9.0 or higher"
+msgstr "Rechner mit CVSS 9,0 oder höher"
+
+msgid "Computers with something to update"
+msgstr "Rechner mit offenen Updates"
+
+msgid "computers, possibly affected (CISA KEV)"
+msgstr "Rechner, möglicherweise betroffen (CISA KEV)"
+
+msgid "Considered: the %d most urgent software products of the overview (with the same filters). Up-to-date versions, accepted risks and versions within the grace period count as no or low priority."
+msgstr "Berücksichtigt: die %d dringendsten Software-Produkte der Übersicht (mit denselben Filtern). Aktuelle Versionen, akzeptierte Risiken und Versionen in der Karenzzeit zählen nicht oder nur gering."
+
+msgid "created by"
+msgstr "erstellt von"
+
+msgid "Created in the report of a software (\"Accept risk…\"). At most 180 days; never valid for actively exploited vulnerabilities; void when a more serious vulnerability appears. Expired exceptions have no effect and are removed after 90 days."
+msgstr "Angelegt im Report einer Software („Risiko akzeptieren…“). Höchstens 180 Tage; nie gültig bei aktiv ausgenutzten Lücken; erlischt, wenn eine ernstere Lücke auftaucht. Abgelaufene Ausnahmen wirken nicht mehr und werden nach 90 Tagen entfernt."
+
+msgid "critical"
+msgstr "kritisch"
+
+msgid "Critical"
+msgstr "Kritisch"
+
+msgid "Critical only"
+msgstr "Nur kritische"
+
+msgid "Critical scores are always shown as black badges with the word \"Critical\". The pulsing is slow (no flashing), is switched off automatically for people who chose \"reduce motion\" in their system, and is never used in print or PDF."
+msgstr "Kritische Werte werden immer als schwarzes Badge mit dem Wort „Kritisch“ angezeigt. Das Pulsieren ist langsam (kein Blitzen), wird automatisch abgeschaltet, wenn im System „Bewegung reduzieren“ gewählt ist, und kommt nie im Druck oder PDF vor."
+
+msgid "Critical vulnerabilities"
+msgstr "Kritische Sicherheitslücken"
+
+msgid "Critical vulnerabilities (CVSS 9.0–10.0) pulse gently"
+msgstr "Kritische Sicherheitslücken (CVSS 9,0–10,0) pulsieren sanft"
+
+msgid "Critical vulnerability (installations)"
+msgstr "Kritische Lücke (Installationen)"
+
+msgid "CSV export"
+msgstr "CSV-Export"
+
+msgid "Currently hidden software"
+msgstr "Aktuell ausgeblendete Software"
+
+msgid "CVE (CISA KEV)"
+msgstr "CVE (CISA KEV)"
+
+msgid "CVE check"
+msgstr "CVE-Prüfung"
+
+msgid "CVE view"
+msgstr "CVE-Ansicht"
+
+msgid "CVE-2026-1234, openssh, remote code execution …"
+msgstr "CVE-2026-1234, openssh, remote code execution …"
+
+msgid "CVEs"
+msgstr "CVEs"
+
+msgid "CVEs in the inventory"
+msgstr "CVEs im Bestand"
+
+msgid "CVEs known (CISA KEV)"
+msgstr "CVEs bekannt (CISA KEV)"
+
+msgid "CVSS 7.0 to 8.9"
+msgstr "CVSS 7,0 bis 8,9"
+
+msgid "CVSS 9.0 or higher"
+msgstr "CVSS 9,0 oder höher"
+
+msgid "CVSS = base score of the NVD (critical 9.0–10.0, high 7.0–8.9, medium 4.0–6.9, low below 4.0). \"Exploited\" = listed in the CISA KEV catalogue. EPSS shows only values of 1 % or more. The list covers the last years only (see settings)."
+msgstr "CVSS = Basiswert der NVD (kritisch 9,0–10,0, hoch 7,0–8,9, mittel 4,0–6,9, niedrig unter 4,0). „Ausgenutzt“ = im CISA-KEV-Katalog gelistet. EPSS zeigt nur Werte ab 1 %. Die Liste umfasst nur die letzten Jahre (siehe Einstellungen)."
+
+msgid "CVSS max"
+msgstr "CVSS max."
+
+msgid "Data: endoflife.date (MIT licence), CISA KEV (CC0), EPSS by FIRST (see www.first.org/epss), CVE records of the CVE Program (CVE® is a registered trademark of The MITRE Corporation), OSV, Debian, Ubuntu, Google, Microsoft. Licences and notices: THIRD-PARTY-NOTICES.md in the plugin folder."
+msgstr "Daten: endoflife.date (MIT-Lizenz), CISA KEV (CC0), EPSS von FIRST (siehe www.first.org/epss), CVE-Einträge des CVE-Programms (CVE® ist eine eingetragene Marke der MITRE Corporation), OSV, Debian, Ubuntu, Google, Microsoft. Lizenzen und Hinweise: THIRD-PARTY-NOTICES.md im Plugin-Ordner."
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "days"
+msgstr "Tage"
+
+msgid "Debian / Ubuntu data is being downloaded in the background."
+msgstr "Debian-/Ubuntu-Daten werden im Hintergrund geladen."
+
+msgid "Debian / Ubuntu data not loaded yet."
+msgstr "Debian-/Ubuntu-Daten noch nicht geladen."
+
+msgid "Debian / Ubuntu package: can only be checked with distribution data, there is none for it."
+msgstr "Debian-/Ubuntu-Paket: nur mit Distributionsdaten prüfbar, für dieses Paket gibt es keine."
+
+msgid "Debian / Ubuntu package: rated with the fix versions of this release."
+msgstr "Debian-/Ubuntu-Paket: bewertet mit den Fix-Versionen dieses Releases."
+
+msgid "Debian / Ubuntu package: the reference is the fix version of each release (see the versions)."
+msgstr "Debian-/Ubuntu-Paket: Referenz ist die Fix-Version des jeweiligen Releases (siehe Versionen)."
+
+msgid "Debian / Ubuntu packages (distribution data)"
+msgstr "Debian-/Ubuntu-Pakete (Distributionsdaten)"
+
+msgid "Debian and Ubuntu fix security problems by back-porting the patch into the old version (\"1:8.9p1-3ubuntu0.18\" is OpenSSH 8.9p1 with all fixes). Such packages are therefore never compared with upstream versions, endoflife.date or NVD version ranges, but only with the fix versions of the distribution itself (Ubuntu CVE tracker, Debian security tracker, via api.osv.dev), per release of each computer. Linux Mint uses the data of its Ubuntu base."
+msgstr "Debian und Ubuntu beheben Sicherheitslücken, indem sie den Patch in die alte Version zurückportieren („1:8.9p1-3ubuntu0.18“ ist OpenSSH 8.9p1 mit allen Fixes). Solche Pakete werden daher nie mit Upstream-Versionen, endoflife.date oder NVD-Versionsbereichen verglichen, sondern nur mit den Fix-Versionen der Distribution selbst (Ubuntu CVE Tracker, Debian Security Tracker, über api.osv.dev), je Release des Rechners. Linux Mint nutzt die Daten seiner Ubuntu-Basis."
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Details in the CVE view"
+msgstr "Details in der CVE-Ansicht"
+
+msgid "Display of critical vulnerabilities"
+msgstr "Darstellung kritischer Sicherheitslücken"
+
+msgid "Distribution"
+msgstr "Distribution"
+
+msgid "distribution (Debian/Ubuntu)"
+msgstr "Distribution (Debian/Ubuntu)"
+
+msgid "distribution fixes"
+msgstr "Fixes der Distribution"
+
+msgid "Distribution package: the fix may be back-ported without a new version number."
+msgstr "Distributionspaket: Der Fix kann ohne neue Versionsnummer zurückportiert sein."
+
+msgid "distro data only"
+msgstr "nur mit Distro-Daten"
+
+msgid "Download EPSS data now"
+msgstr "EPSS-Daten jetzt laden"
+
+msgid "Download failed"
+msgstr "Download fehlgeschlagen"
+
+msgid "Download failed: %s"
+msgstr "Download fehlgeschlagen: %s"
+
+msgid "Download interrupted, it will be retried."
+msgstr "Download unterbrochen, er wird erneut versucht."
+
+msgid "Download KEV catalogue now"
+msgstr "KEV Katalog jetzt laden"
+
+msgid "Download lifecycle data now"
+msgstr "Lebenszyklus-Daten jetzt laden"
+
+msgid "Download paused, it continues the next time a page is opened."
+msgstr "Download pausiert, er geht beim nächsten Öffnen einer Seite weiter."
+
+msgid "Download running in the background."
+msgstr "Download läuft im Hintergrund."
+
+msgid "Download vendor version lists now"
+msgstr "Versionslisten der Hersteller jetzt laden"
+
+msgid "Downloaded"
+msgstr "Geladen"
+
+msgid "Due date of CISA for this actively exploited vulnerability (US federal agencies must fix it by then, BOD 22-01). A good deadline for everybody."
+msgstr "Frist der CISA für diese aktiv ausgenutzte Sicherheitslücke (US-Bundesbehörden müssen sie bis dahin beheben, BOD 22-01). Eine gute Frist für alle."
+
+msgid "e.g. java -runtime, php*-fpm, CVE-2026-1234"
+msgstr "z. B. java -runtime, php*-fpm, CVE-2026-1234"
+
+msgid "e.g. linux, windows 11, ubuntu 22.04 -mint"
+msgstr "z. B. linux, windows 11, ubuntu 22.04 -mint"
+
+msgid "end of life"
+msgstr "End of Life"
+
+msgid "End of life"
+msgstr "End of Life"
+
+msgid "End of life / too old"
+msgstr "End of Life / zu alt"
+
+msgid "end of life, too old or security update missing"
+msgstr "End of Life, zu alt oder Sicherheitsupdate fehlt"
+
+msgid "Entity"
+msgstr "Entität"
+
+msgid "entries"
+msgstr "Einträge"
+
+msgid "EPSS (FIRST.org) estimates how likely a vulnerability is exploited in the next 30 days. The public daily file is downloaded once a day."
+msgstr "EPSS (FIRST.org) schätzt, wie wahrscheinlich eine Sicherheitslücke in den nächsten 30 Tagen ausgenutzt wird. Die öffentliche Tagesdatei wird einmal am Tag geladen."
+
+msgid "EPSS exploit probability not loaded yet."
+msgstr "EPSS-Ausnutzungswahrscheinlichkeit noch nicht geladen."
+
+msgid "EPSS: probability that this vulnerability is exploited in the next 30 days"
+msgstr "EPSS: Wahrscheinlichkeit, dass diese Sicherheitslücke in den nächsten 30 Tagen ausgenutzt wird"
+
+msgid "Every computer is counted once, however many affected packages it has."
+msgstr "Jeder Computer zählt einmal, egal wie viele betroffene Pakete er hat."
+
+msgid "Every CVE the plugin found in your inventory, worst first. Search a CVE number to see which software and how many computers it affects."
+msgstr "Jede CVE, die das Plugin in deinem Bestand gefunden hat, die schlimmsten zuerst. Suche eine CVE-Nummer, um zu sehen, welche Software und wie viele Computer betroffen sind."
+
+msgid "Every newer version of this product ships security fixes: an outdated installation becomes a missing security update when the grace period is over."
+msgstr "Jede neuere Version dieses Produkts bringt Sicherheitskorrekturen: Eine veraltete Installation gilt nach Ablauf der Karenzzeit als fehlendes Sicherheitsupdate."
+
+msgid "Every severity"
+msgstr "Jeder Schweregrad"
+
+msgid "every version that is not the newest (CISA KEV has no versions)"
+msgstr "jede Version, die nicht die neueste ist (CISA KEV hat keine Versionen)"
+
+msgid "exact (NVD)"
+msgstr "genau (NVD)"
+
+msgid "Exception not valid: actively exploited"
+msgstr "Ausnahme ungültig: aktiv ausgenutzt"
+
+msgid "Exception not valid: new serious vulnerability"
+msgstr "Ausnahme ungültig: neue ernste Lücke"
+
+msgid "Exception removed."
+msgstr "Ausnahme entfernt."
+
+msgid "Exception saved."
+msgstr "Ausnahme gespeichert."
+
+msgid "Exclude updates, KBs and noise"
+msgstr "Updates, KBs und Rauschen ausschließen"
+
+msgid "Expand"
+msgstr "Aufklappen"
+
+msgid "expired"
+msgstr "abgelaufen"
+
+msgid "Exploit probability (EPSS)"
+msgstr "Ausnutzungswahrscheinlichkeit (EPSS)"
+
+msgid "Exploited"
+msgstr "Ausgenutzt"
+
+msgid "Exploited (installations)"
+msgstr "Ausgenutzt (Installationen)"
+
+msgid "Exploited vulnerabilities"
+msgstr "Ausgenutzte Lücken"
+
+msgid "Exploited vulnerabilities from the CISA KEV catalogue"
+msgstr "Ausgenutzte Lücken aus dem CISA KEV Katalog"
+
+msgid "Filters"
+msgstr "Filter"
+
+msgid "Filters are kept until you click Reset."
+msgstr "Filter bleiben gespeichert, bis Sie auf Zurücksetzen klicken."
+
+msgid "fix announced"
+msgstr "Fix angekündigt"
+
+msgid "fix by"
+msgstr "beheben bis"
+
+msgid "Fix only with Ubuntu Pro (ESM)"
+msgstr "Fix nur mit Ubuntu Pro (ESM)"
+
+msgid "Fix versions of Debian and Ubuntu (api.osv.dev)"
+msgstr "Fix-Versionen von Debian und Ubuntu (api.osv.dev)"
+
+msgid "fix versions of the distribution (per release)"
+msgstr "Fix-Versionen der Distribution (je Release)"
+
+msgid "Fixed in"
+msgstr "Behoben in"
+
+msgid "fixed in"
+msgstr "behoben in"
+
+msgid "Fixes of the distribution missing"
+msgstr "Fixes der Distribution fehlen"
+
+msgid "Fixes of the distribution that are not installed"
+msgstr "Fixes der Distribution, die nicht installiert sind"
+
+msgid "For products of the built-in list the installed version is compared exactly with the NVD data; the badge shows the highest CVSS score (critical = black, high = red, medium = orange, low = grey). The flame marks actively exploited vulnerabilities (CISA KEV). For all other software only the CISA KEV hint by product name is shown: KEV has no version data, so installations that are not on the newest version are marked as possibly affected. \"?\" means the product name match is uncertain. Please verify."
+msgstr "Bei Produkten der eingebauten Liste wird die installierte Version genau mit den NVD-Daten verglichen; das Badge zeigt den höchsten CVSS-Wert (kritisch = schwarz, hoch = rot, mittel = orange, niedrig = grau). Die Flamme steht für aktiv ausgenutzte Sicherheitslücken (CISA KEV). Für alle andere Software gibt es nur den CISA-KEV-Hinweis über den Produktnamen: KEV enthält keine Versionen, daher gelten Installationen, die nicht auf der neuesten Version sind, als möglicherweise betroffen. „?“ heißt: Zuordnung über den Namen ist unsicher. Bitte prüfen."
+
+msgid "For some installed versions the version number is not precise enough for an exact check (marked \"?\")."
+msgstr "Bei manchen installierten Versionen ist die Versionsnummer für eine genaue Prüfung nicht genau genug (mit „?“ markiert)."
+
+msgid "for the rated installations"
+msgstr "für die bewerteten Installationen"
+
+msgid "For these products every newer version ships security fixes. An outdated installation turns red (\"security update missing\") when the newer version comes from a reliable source (vendor list or endoflife.date) and the grace period is over. One regular expression per line."
+msgstr "Bei diesen Produkten bringt jede neuere Version Sicherheitskorrekturen. Eine veraltete Installation wird rot („Sicherheitsupdate fehlt“), wenn die neuere Version aus einer verlässlichen Quelle stammt (Herstellerliste oder endoflife.date) und die Karenzzeit abgelaufen ist. Ein regulärer Ausdruck pro Zeile."
+
+msgid "from Sury"
+msgstr "von Sury"
+
+msgid "Full report"
+msgstr "Ganzer Bericht"
+
+msgid "Grace period for updates (days)"
+msgstr "Karenzzeit für Updates (Tage)"
+
+msgid "hidden"
+msgstr "ausgeblendet"
+
+msgid "high"
+msgstr "hoch"
+
+msgid "High"
+msgstr "Hoch"
+
+msgid "High or worse"
+msgstr "Hoch oder schlimmer"
+
+msgid "hint (CISA KEV)"
+msgstr "Hinweis (CISA KEV)"
+
+msgid "History"
+msgstr "Verlauf"
+
+msgid "incl. possibly affected"
+msgstr "inkl. möglicherweise betroffen"
+
+msgid "Include sub-entities"
+msgstr "Unter-Entitäten einbeziehen"
+
+msgid "Includes"
+msgstr "Enthält"
+
+msgid "incomplete"
+msgstr "unvollständig"
+
+msgid "install the security updates of the distribution on %d installations"
+msgstr "Sicherheitsupdates der Distribution auf %d Installationen einspielen"
+
+msgid "Installations"
+msgstr "Installationen"
+
+msgid "installations"
+msgstr "Installationen"
+
+msgid "installations affected"
+msgstr "Installationen betroffen"
+
+msgid "Installations in grace period"
+msgstr "Installationen in der Karenzzeit"
+
+msgid "installations with a critical CVE"
+msgstr "Installationen mit kritischer CVE"
+
+msgid "Installations with a newer version that is younger than the grace period of %d days: they stay yellow."
+msgstr "Installationen, deren neuere Version jünger als die Karenzzeit von %d Tagen ist: sie bleiben gelb."
+
+msgid "installations with a time-limited exception"
+msgstr "Installationen mit befristeter Ausnahme"
+
+msgid "installations with an actively exploited vulnerability"
+msgstr "Installationen mit aktiv ausgenutzter Sicherheitslücke"
+
+msgid "Installations with critical CVE"
+msgstr "Installationen mit kritischer CVE"
+
+msgid "Installations with CVE"
+msgstr "Installationen mit CVE"
+
+msgid "installations without a fix of the distribution"
+msgstr "Installationen ohne Fix der Distribution"
+
+msgid "Installed"
+msgstr "Installiert"
+
+msgid "installed"
+msgstr "installiert"
+
+msgid "Invalid endoflife.date product: %s"
+msgstr "Ungültiges endoflife.date Produkt: %s"
+
+msgid "Invalid KEV product name: %s"
+msgstr "Ungültiger KEV Produktname: %s"
+
+msgid "Invalid NVD product name: %s"
+msgstr "Ungültiger NVD-Produktname: %s"
+
+msgid "Invalid pattern: %s"
+msgstr "Ungültiges Muster: %s"
+
+msgid "Inventory is \"too old\" after (days)"
+msgstr "Inventar gilt als \"zu alt\" nach (Tagen)"
+
+msgid "Inventory too old"
+msgstr "Inventar alt"
+
+msgid "Inventory totals as of"
+msgstr "Inventar-Summen vom"
+
+msgid "It comes from the security updates."
+msgstr "Es kommt aus den Sicherheitsupdates."
+
+msgid "It gets no security updates from this release: check whether it is still needed (apt autoremove / apt purge) or replace it."
+msgstr "Es bekommt von diesem Release keine Sicherheitsupdates: Prüfe, ob es noch gebraucht wird (apt autoremove / apt purge), oder ersetze es."
+
+msgid "Java: the NVD names the last affected update, the fix is in the next newer one. Only the first three numbers count (21.0.13.1 equals 21.0.13)."
+msgstr "Java: Die NVD nennt das letzte betroffene Update, der Fix steckt im nächsten neueren. Es zählen nur die ersten drei Zahlen (21.0.13.1 entspricht 21.0.13)."
+
+msgid "Keep the inventory totals for 5 minutes (faster pages)"
+msgstr "Inventar-Summen 5 Minuten aufheben (schnellere Seiten)"
+
+msgid "KEV (name only)"
+msgstr "KEV (nur Name)"
+
+msgid "KEV lists products, not versions: please check the vendor advisory."
+msgstr "KEV nennt Produkte, keine Versionen: bitte Hinweis des Herstellers prüfen."
+
+msgid "known"
+msgstr "bekannt"
+
+msgid "Known vulnerabilities"
+msgstr "Bekannte Sicherheitslücken"
+
+msgid "Known vulnerabilities (CVE)"
+msgstr "Bekannte Sicherheitslücken (CVE)"
+
+msgid "Last download failed:"
+msgstr "Letzter Download fehlgeschlagen:"
+
+msgid "Last inventory"
+msgstr "Letztes Inventar"
+
+msgid "Latest"
+msgstr "Neueste"
+
+msgid "latest"
+msgstr "neueste"
+
+msgid "Lifecycle data and inventory"
+msgstr "Lebenszyklus-Daten und Inventar"
+
+msgid "Lifecycle data from endoflife.date"
+msgstr "Lebenszyklus-Daten von endoflife.date"
+
+msgid "Lifecycle data URL:"
+msgstr "Adresse der Lebenszyklus-Daten:"
+
+msgid "Linux distribution package: compared by upstream version. The distribution may have back-ported security fixes."
+msgstr "Linux-Distributionspaket: verglichen über die Upstream-Version. Die Distribution kann Sicherheitsfixes zurückportiert haben."
+
+msgid "Linux distribution packages: the list compares upstream version numbers. Distributions often fix vulnerabilities without a new upstream version (back-port), so entries marked \"Distro\" may already be fixed. Please check the distribution security tracker."
+msgstr "Linux-Distributionspakete: Die Liste vergleicht Upstream-Versionsnummern. Distributionen beheben Sicherheitslücken oft ohne neue Upstream-Version (Back-Port), daher können mit „Distro“ markierte Einträge schon behoben sein. Bitte den Security-Tracker der Distribution prüfen."
+
+msgid "lists"
+msgstr "Listen"
+
+msgid "lists could not be loaded (see settings)."
+msgstr "Listen konnten nicht geladen werden (siehe Einstellungen)."
+
+msgid "Lists whose newest release is older than 45 days are not used (the vendor data would be out of date)."
+msgstr "Listen, deren neueste Version älter als 45 Tage ist, werden nicht benutzt (die Herstellerdaten wären veraltet)."
+
+msgid "loading"
+msgstr "wird geladen"
+
+msgid "loading…"
+msgstr "wird geladen…"
+
+msgid "Low"
+msgstr "Niedrig"
+
+msgid "manual mapping"
+msgstr "manuelle Zuordnung"
+
+msgid "Manual mappings, one per line: regular expression => KEV product name. Example:"
+msgstr "Manuelle Zuordnung, eine pro Zeile: regulärer Ausdruck => KEV Produktname. Beispiel:"
+
+msgid "Manual mappings, one per line: regular expression => product. They win over the automatic match. Example:"
+msgstr "Manuelle Zuordnung, eine pro Zeile: regulärer Ausdruck => Produkt. Sie hat Vorrang vor der automatischen Zuordnung. Beispiel:"
+
+msgid "Mark software with actively exploited vulnerabilities (CVE)"
+msgstr "Software mit aktiv ausgenutzten Sicherheitslücken (CVE) markieren"
+
+msgid "Match automatically by name"
+msgstr "Automatisch über den Namen zuordnen"
+
+msgid "Match software to endoflife.date"
+msgstr "Software zu endoflife.date zuordnen"
+
+msgid "Medium"
+msgstr "Mittel"
+
+msgid "Medium or worse"
+msgstr "Mittel oder schlimmer"
+
+msgid "minimum"
+msgstr "Minimum"
+
+msgid "Minimum version"
+msgstr "Mindestversion"
+
+msgid "more"
+msgstr "weitere"
+
+msgid "name match uncertain"
+msgstr "Zuordnung unsicher"
+
+msgid "new release line"
+msgstr "neue Release-Linie"
+
+msgid "Newer Early Stable %s is being rolled out to %s %% of the users; it counts once all users get it."
+msgstr "Neuere Early Stable %s wird an %s %% der Nutzer verteilt; sie zählt erst, wenn alle sie bekommen."
+
+msgid "Newer than the stable version (beta or dev channel)."
+msgstr "Neuer als die stabile Version (Beta- oder Dev-Kanal)."
+
+msgid "Newer version %s is being rolled out in steps (%s %% of the users so far); it counts once all users get it."
+msgstr "Neuere Version %s wird schrittweise verteilt (bisher %s %% der Nutzer); sie zählt erst, wenn alle sie bekommen."
+
+msgid "newest added"
+msgstr "neueste aufgenommen"
+
+msgid "Newest version"
+msgstr "Neueste Version"
+
+msgid "newest version in GLPI"
+msgstr "neueste Version in GLPI"
+
+msgid "Newest version in the package lists of %s (no security data for this package)."
+msgstr "Neueste Version in den Paketlisten von %s (keine Sicherheitsdaten für dieses Paket)."
+
+msgid "Newest version in the PHP repository of Ondřej Surý for %s."
+msgstr "Neueste Version im PHP-Repository von Ondřej Surý für %s."
+
+msgid "Newest version known to the plugin, but a serious known vulnerability (CVSS 7.0 or higher, or actively exploited) still affects it."
+msgstr "Neueste dem Plugin bekannte Version, aber eine ernste bekannte Sicherheitslücke (CVSS 7,0 oder höher, oder aktiv ausgenutzt) betrifft sie noch."
+
+msgid "newest version, but a serious vulnerability is still open"
+msgstr "neueste Version, aber eine ernste Sicherheitslücke ist noch offen"
+
+msgid "Next page"
+msgstr "Nächste Seite"
+
+msgid "No computer in the selected entities has an affected version."
+msgstr "Kein Computer in den gewählten Entitäten hat eine betroffene Version."
+
+msgid "No computer needs an update of this software."
+msgstr "Kein Rechner braucht ein Update dieser Software."
+
+msgid "No computer with an open update for these filters."
+msgstr "Für diese Filter hat kein Rechner ein offenes Update."
+
+msgid "No CVE matches."
+msgstr "Keine CVE passt."
+
+msgid "No distribution data loaded yet."
+msgstr "Noch keine Distributionsdaten geladen."
+
+msgid "No exceptions."
+msgstr "Keine Ausnahmen."
+
+msgid "No fix known yet"
+msgstr "Noch kein Fix bekannt"
+
+msgid "no fix yet"
+msgstr "noch kein Fix"
+
+msgid "no fixed version yet: follow the vendor advisory (%d installations)"
+msgstr "noch keine reparierte Version: Herstellerhinweis verfolgen (%d Installationen)"
+
+msgid "No installation found for these filters."
+msgstr "Keine Installation für diese Filter gefunden."
+
+msgid "No installation of this software on a computer you may see."
+msgstr "Keine Installation dieser Software auf einem Rechner, den du sehen darfst."
+
+msgid "No lifecycle data from endoflife.date yet: the newest version found in GLPI is used as reference."
+msgstr "Noch keine Lebenszyklus-Daten von endoflife.date: die neueste Version in GLPI dient als Referenz."
+
+msgid "No software found for these filters."
+msgstr "Keine Software für diese Filter gefunden."
+
+msgid "No software in your inventory is affected by this CVE, as far as the data of the plugin goes."
+msgstr "Keine Software in deinem Bestand ist von dieser CVE betroffen – soweit die Daten des Plugins reichen."
+
+msgid "No verdict without evidence: red only for end of life, below the minimum version, a known serious or actively exploited vulnerability of exactly this version, or a newer version from a reliable source after the grace period. The newest version found in GLPI is only a weak reference (marked *) and never makes anything red."
+msgstr "Kein Urteil ohne Beleg: Rot nur bei Supportende (End of Life), unter der Mindestversion, bei einer bekannten ernsten oder aktiv ausgenutzten Lücke genau dieser Version oder bei einer neueren Version aus verlässlicher Quelle nach Ablauf der Karenzzeit. Die neueste in GLPI gefundene Version ist nur ein schwacher Vergleich (mit * markiert) und macht nie etwas rot."
+
+msgid "No verdict: Linux package without data of the distribution. A newer version elsewhere in GLPI may belong to another release and never reach this one."
+msgstr "Kein Urteil: Linux-Paket ohne Daten der Distribution. Eine neuere Version anderswo in GLPI kann zu einem anderen Release gehören und hier nie ankommen."
+
+msgid "No verdict: no distribution data is downloaded for this release."
+msgstr "Kein Urteil: Für dieses Release werden keine Distributionsdaten geladen."
+
+msgid "No verdict: the check with distribution data is switched off in the settings."
+msgstr "Kein Urteil: Die Prüfung mit Distributionsdaten ist in den Einstellungen ausgeschaltet."
+
+msgid "No verdict: the operating system is unknown or not Debian, Ubuntu or Linux Mint."
+msgstr "Kein Urteil: Das Betriebssystem ist unbekannt oder nicht Debian, Ubuntu oder Linux Mint."
+
+msgid "No verdict: the version %s cannot come from the source package %s (other version line, e.g. an extension of another project with the same name prefix). Its security data does not apply."
+msgstr "Kein Urteil: Die Version %s kann nicht aus dem Quellpaket %s stammen (andere Versionslinie, z. B. eine Erweiterung eines anderen Projekts mit gleichem Namensanfang). Dessen Sicherheitsdaten gelten nicht."
+
+msgid "No verdict: the version does not fit the version line in the package name (e.g. an extension with its own version), so the data of that product does not apply."
+msgstr "Kein Urteil: Die Version passt nicht zur Versionslinie im Paketnamen (z. B. eine Erweiterung mit eigener Version), deshalb gelten die Daten dieses Produkts nicht."
+
+msgid "No verdict: there is no data of the distribution for this package (can only be checked with distribution data)."
+msgstr "Kein Urteil: Für dieses Paket gibt es keine Daten der Distribution (nur mit Distributionsdaten prüfbar)."
+
+msgid "No verdict: this package has an own version number that cannot be compared with the fix version of the source package."
+msgstr "Kein Urteil: Dieses Paket hat eine eigene Versionsnummer, die nicht mit der Fix-Version des Quellpakets vergleichbar ist."
+
+msgid "No vulnerability with version data known in the NVD for the installed versions."
+msgstr "Für die installierten Versionen ist in der NVD keine Lücke mit Versionsdaten bekannt."
+
+msgid "not checked"
+msgstr "nicht geprüft"
+
+msgid "Not checked."
+msgstr "Nicht geprüft."
+
+msgid "Not from the package lists of the release (installed by hand or from another source): compared with the newest version of this software in GLPI."
+msgstr "Nicht aus den Paketlisten des Releases (von Hand installiert oder aus einer anderen Quelle): verglichen mit der neuesten Version dieser Software in GLPI."
+
+msgid "not known"
+msgstr "nicht bekannt"
+
+msgid "not loaded yet"
+msgstr "noch nicht geladen"
+
+msgid "Not loaded yet."
+msgstr "Noch nicht geladen."
+
+msgid "not on the newest version"
+msgstr "nicht auf der neuesten Version"
+
+msgid "Not rated (no reliable source)"
+msgstr "Nicht bewertet (keine verlässliche Quelle)"
+
+msgid "Not rated by the NVD yet"
+msgstr "Von der NVD noch nicht bewertet"
+
+msgid "Not rated:"
+msgstr "Nicht bewertet:"
+
+msgid "Note: since 2026 the NVD adds version data to only part of the new CVEs. A vulnerability without version data cannot be assigned to a version here. \"0 CVE\" therefore does not mean \"safe\": please also follow the vendor security notices."
+msgstr "Hinweis: Die NVD ergänzt seit 2026 nur noch bei einem Teil der neuen CVEs Versionsdaten. Eine Lücke ohne Versionsdaten kann hier keiner Version zugeordnet werden. „0 CVE“ heißt deshalb nicht „sicher“: Bitte zusätzlich die Sicherheitshinweise der Hersteller beachten."
+
+msgid "Nothing to update on this computer."
+msgstr "Auf diesem Rechner ist nichts zu aktualisieren."
+
+msgid "NVD data not loaded yet."
+msgstr "NVD-Daten noch nicht geladen."
+
+msgid "NVD download is switched off."
+msgstr "NVD-Download ist ausgeschaltet."
+
+msgid "NVD update started. It runs in the background while this page is open."
+msgstr "NVD-Update gestartet. Es läuft im Hintergrund, solange diese Seite offen ist."
+
+msgid "NVD vulnerability data is being downloaded in the background."
+msgstr "NVD-Daten zu Sicherheitslücken werden im Hintergrund geladen."
+
+msgid "NVD vulnerability data not loaded yet."
+msgstr "NVD-Daten zu Sicherheitslücken noch nicht geladen."
+
+msgid "of computers"
+msgstr "der Rechner"
+
+msgid "of installations"
+msgstr "der Installationen"
+
+msgid "of which EOL"
+msgstr "davon EOL"
+
+msgid "Official version list of the vendor"
+msgstr "Offizielle Versionsliste des Herstellers"
+
+msgid "Official version lists of Google (Chrome) and Microsoft (Edge)"
+msgstr "Offizielle Versionslisten von Google (Chrome) und Microsoft (Edge)"
+
+msgid "old"
+msgstr "alt"
+
+msgid "older than %d days"
+msgstr "älter als %d Tage"
+
+msgid "One computer can have several affected packages (php, php-cli, php-common ...). Every computer is counted once."
+msgstr "Ein Computer kann mehrere betroffene Pakete haben (php, php-cli, php-common …). Jeder Computer zählt einmal."
+
+msgid "One regular expression per line, case-insensitive, matched against the software name. Lines starting with # are ignored."
+msgstr "Ein regulärer Ausdruck pro Zeile, Groß-/Kleinschreibung egal, wird gegen den Softwarenamen geprüft. Zeilen mit # am Anfang werden ignoriert."
+
+msgid "One value per day for the entities you see, recorded when the overview is opened without filters. Only numbers are stored, in the plugin data folder."
+msgstr "Ein Wert pro Tag für die Entitäten, die du siehst, aufgezeichnet beim Öffnen der Übersicht ohne Filter. Gespeichert werden nur Zahlen, im Datenordner des Plugins."
+
+msgid "Only computers that need something, the most urgent first, at most %d. The full report lists every computer."
+msgstr "Nur Rechner mit Handlungsbedarf, die dringendsten zuerst, höchstens %d. Der ganze Bericht zeigt alle Rechner."
+
+msgid "Only fixed package names of the plugin and fixed release names are sent (no versions, nothing from GLPI). Packages without data stay grey: \"can only be checked with distribution data\"."
+msgstr "Gesendet werden nur feste Paketnamen des Plugins und feste Release-Namen (keine Versionen, nichts aus GLPI). Pakete ohne Daten bleiben grau: „nur mit Distributionsdaten prüfbar“."
+
+msgid "Only not checked exactly for vulnerabilities"
+msgstr "Nur ohne genaue Prüfung auf Sicherheitslücken"
+
+msgid "Only software with %s."
+msgstr "Nur Software mit %s."
+
+msgid "Only the first %d computers are listed."
+msgstr "Nur die ersten %d Computer sind aufgelistet."
+
+msgid "Only these fixed public lists are downloaded, once a day, in the background; nothing from GLPI is sent. They know every build, platform and channel (incl. Extended Stable), so parallel builds such as 158.0.8127.88 and .89 count as the same release."
+msgstr "Es werden nur diese festen öffentlichen Listen geladen, einmal am Tag, im Hintergrund; aus GLPI wird nichts gesendet. Sie kennen jeden Build, jede Plattform und jeden Kanal (auch Extended Stable), daher zählen parallele Builds wie 158.0.8127.88 und .89 als dieselbe Version."
+
+msgid "only this software record"
+msgstr "nur dieser Software-Eintrag"
+
+msgid "Only totals per software, version and operating system are kept, in the protected data folder of the plugin, separately for every set of entities. Pages show their \"as of\" time and a link to read the database again. Saving the settings empties this cache."
+msgstr "Es werden nur Summen je Software, Version und Betriebssystem aufgehoben, im geschützten Datenordner des Plugins, getrennt für jede Gruppe von Entitäten. Die Seiten zeigen den Stand und einen Link, um die Datenbank neu zu lesen. Beim Speichern der Einstellungen wird dieser Zwischenspeicher geleert."
+
+msgid "only version"
+msgstr "nur Version"
+
+msgid "Only vulnerabilities added in the last (days)"
+msgstr "Nur Lücken der letzten (Tage)"
+
+msgid "Only vulnerabilities published in the last (days)"
+msgstr "Nur Sicherheitslücken, die in den letzten (Tage) veröffentlicht wurden"
+
+msgid "Only with critical vulnerabilities (CVSS 9.0+)"
+msgstr "Nur mit kritischen Sicherheitslücken (CVSS 9,0+)"
+
+msgid "Only with end-of-life installations"
+msgstr "Nur mit End-of-Life Installationen"
+
+msgid "Only with known vulnerabilities (CVE)"
+msgstr "Nur mit bekannten Sicherheitslücken (CVE)"
+
+msgid "Only with outdated or vulnerable installations"
+msgstr "Nur mit veralteten oder verwundbaren Installationen"
+
+msgid "Only without endoflife.date data"
+msgstr "Nur ohne endoflife.date Daten"
+
+msgid "Open without a fix of the distribution"
+msgstr "Offen ohne Fix der Distribution"
+
+msgid "Operating system"
+msgstr "Betriebssystem"
+
+msgid "Operating system: %s gets security updates until %s."
+msgstr "Betriebssystem: %s bekommt Sicherheitsupdates bis %s."
+
+msgid "Order: actively exploited > critical > high > action required > vulnerability open > update available, weighted by the number of installations. Installations within the grace period and accepted risks do not count."
+msgstr "Reihenfolge: aktiv ausgenutzt > kritisch > hoch > Handlungsbedarf > Lücke offen > Update verfügbar, gewichtet nach Anzahl der Installationen. Installationen in der Karenzzeit und akzeptierte Risiken zählen nicht."
+
+msgid "OS"
+msgstr "OS"
+
+msgid "Outdated"
+msgstr "Veraltet"
+
+msgid "Overall status"
+msgstr "Gesamtstand"
+
+msgid "overdue since"
+msgstr "überfällig seit"
+
+msgid "Own products, one per line: regular expression => NVD name \"vendor:product\" (as in the CPE name, lower case). Example:"
+msgstr "Eigene Produkte, eines pro Zeile: regulärer Ausdruck => NVD-Name „Hersteller:Produkt“ (wie im CPE-Namen, kleingeschrieben). Beispiel:"
+
+msgid "Package lists of the releases (apt)"
+msgstr "Paketlisten der Releases (apt)"
+
+msgid "packages"
+msgstr "Pakete"
+
+msgid "packages with data"
+msgstr "Pakete mit Daten"
+
+msgid "Pages"
+msgstr "Seiten"
+
+msgid "PDF / print"
+msgstr "PDF / Drucken"
+
+msgid "Per page"
+msgstr "Pro Seite"
+
+msgid "per release"
+msgstr "je Release"
+
+msgid "Platform"
+msgstr "Plattform"
+
+msgid "Please give a reason (at least 5 characters)."
+msgstr "Bitte einen Grund angeben (mindestens 5 Zeichen)."
+
+msgid "Possibly a correct Extended Stable installation: the vendor list has no data for that channel, so this is never red because of its age."
+msgstr "Möglicherweise eine korrekte Extended-Stable-Installation: Die Herstellerliste hat für diesen Kanal keine Daten, daher wird sie wegen ihres Alters nie rot."
+
+msgid "possibly affected"
+msgstr "möglicherweise betroffen"
+
+msgid "possibly affected by an actively exploited vulnerability"
+msgstr "möglicherweise von einer aktiv ausgenutzten Lücke betroffen"
+
+msgid "Previous page"
+msgstr "Vorherige Seite"
+
+msgid "Priority"
+msgstr "Priorität"
+
+msgid "Priority of the distribution"
+msgstr "Priorität der Distribution"
+
+msgid "Product"
+msgstr "Produkt"
+
+msgid "Product (KEV)"
+msgstr "Produkt (KEV)"
+
+msgid "products"
+msgstr "Produkte"
+
+msgid "Products"
+msgstr "Produkte"
+
+msgid "Products checked by default"
+msgstr "Standardmäßig geprüfte Produkte"
+
+msgid "products checked exactly"
+msgstr "Produkte genau geprüft"
+
+msgid "products with an exact check by version; for the others only the CISA KEV hint exists (filter: not checked)"
+msgstr "Produkte mit genauer Prüfung nach Version; für die übrigen gibt es nur den CISA-KEV-Hinweis (Filter: nicht geprüft)"
+
+msgid "products, installations possibly affected"
+msgstr "Produkte, Installationen möglicherweise betroffen"
+
+msgid "programs rated"
+msgstr "Programme bewertet"
+
+msgid "Programs that need something"
+msgstr "Programme mit Handlungsbedarf"
+
+msgid "programs with CVSS 9.0 or higher"
+msgstr "Programme mit CVSS 9,0 oder höher"
+
+msgid "programs, possibly affected (CISA KEV)"
+msgstr "Programme, möglicherweise betroffen (CISA KEV)"
+
+msgid "Published"
+msgstr "Veröffentlicht"
+
+msgid "Quick filter…"
+msgstr "Schnellfilter…"
+
+msgid "Ransomware"
+msgstr "Ransomware"
+
+msgid "ransomware"
+msgstr "Ransomware"
+
+msgid "Rate Debian / Ubuntu packages with the fix versions of the distribution"
+msgstr "Debian-/Ubuntu-Pakete mit den Fix-Versionen der Distribution bewerten"
+
+msgid "Rating rules and vendor version lists"
+msgstr "Bewertungsregeln und Versionslisten der Hersteller"
+
+msgid "read again"
+msgstr "neu lesen"
+
+msgid "Read only. On a software: rating of its versions and the computers that need an update. On a computer: its programs that need an update. Same rights as the report (Software: read; computer names only with Computer: read)."
+msgstr "Nur lesen. Bei einer Software: Bewertung ihrer Versionen und die Rechner mit Handlungsbedarf. Bei einem Rechner: seine Programme mit Handlungsbedarf. Gleiche Rechte wie der Bericht (Software: Lesen; Rechnernamen nur mit Computer: Lesen)."
+
+msgid "Read-only report: no data is changed in GLPI and no inventory data leaves the server."
+msgstr "Nur-Lese-Bericht: in GLPI wird nichts geändert und keine Inventardaten verlassen den Server."
+
+msgid "Reason"
+msgstr "Grund"
+
+msgid "Reason (shown to everybody)"
+msgstr "Grund (für alle sichtbar)"
+
+msgid "Red because of a known serious or actively exploited vulnerability of this version."
+msgstr "Rot wegen einer bekannten ernsten oder aktiv ausgenutzten Lücke genau dieser Version."
+
+msgid "Red only with evidence: end of life, below the minimum version, a known serious or actively exploited vulnerability, or a newer version from a reliable source after the grace period of %d days (↻ = still within the grace period)."
+msgstr "Rot nur mit Beleg: Supportende, unter der Mindestversion, bekannte ernste oder aktiv ausgenutzte Lücke oder neuere Version aus verlässlicher Quelle nach der Karenzzeit von %d Tagen (↻ = noch in der Karenzzeit)."
+
+msgid "Red: a fix of the distribution with high or critical severity, or for an actively exploited vulnerability, is missing."
+msgstr "Rot: Es fehlt ein Fix der Distribution mit hoher oder kritischer Schwere oder für eine aktiv ausgenutzte Sicherheitslücke."
+
+msgid "Red: security relevant product and the grace period is over."
+msgstr "Rot: sicherheitsrelevantes Produkt und die Karenzzeit ist abgelaufen."
+
+msgid "Red: the operating system release is out of support."
+msgstr "Rot: Dieses Release des Betriebssystems hat keinen Support mehr."
+
+msgid "Red: the release line gets no more updates (end of life)."
+msgstr "Rot: Diese Release-Linie bekommt keine Updates mehr (End of Life)."
+
+msgid "reference"
+msgstr "Referenz"
+
+msgid "Reference"
+msgstr "Referenz"
+
+msgid "Reference released"
+msgstr "Vergleichsversion veröffentlicht"
+
+msgid "Reference version and its source"
+msgstr "Vergleichsversion und ihre Quelle"
+
+msgid "Release"
+msgstr "Release"
+
+msgid "Release line"
+msgstr "Release-Linie"
+
+msgid "release line still supported"
+msgstr "Release-Linie noch unterstützt"
+
+msgid "release unknown"
+msgstr "Release unbekannt"
+
+msgid "Released"
+msgstr "Veröffentlicht"
+
+msgid "released"
+msgstr "veröffentlicht"
+
+msgid "Releases"
+msgstr "Releases"
+
+msgid "Reload page"
+msgstr "Seite neu laden"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Remove exception"
+msgstr "Ausnahme entfernen"
+
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+msgid "Restore defaults"
+msgstr "Standard wiederherstellen"
+
+msgid "Result"
+msgstr "Ergebnis"
+
+msgid "rolled out to all users on"
+msgstr "an alle Nutzer verteilt am"
+
+msgid "rollout"
+msgstr "wird verteilt"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Save as PDF / print"
+msgstr "Als PDF speichern / drucken"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Search CVE"
+msgstr "CVE suchen"
+
+msgid "Search software"
+msgstr "Software suchen"
+
+msgid "Searches name and version of the operating system. linux = every Linux distribution (also Ubuntu, Debian, Rocky ...), windows, macos, bsd. -word excludes."
+msgstr "Sucht in Name und Version des Betriebssystems. linux = jede Linux-Distribution (auch Ubuntu, Debian, Rocky …), windows, macos, bsd. -wort schließt aus."
+
+msgid "security relevant"
+msgstr "sicherheitskritisch"
+
+msgid "Security relevant software"
+msgstr "Sicherheitskritische Software"
+
+msgid "Security update missing"
+msgstr "Sicherheitsupdate fehlt"
+
+msgid "security update missing"
+msgstr "Sicherheitsupdate fehlt"
+
+msgid "Security updates of the distribution (Debian / Ubuntu)"
+msgstr "Sicherheitsupdates der Distribution (Debian / Ubuntu)"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+msgid "Several words: all must match. -word: must not match. \"two words\": exactly this text. *: any text. A CVE number shows the software with this CVE."
+msgstr "Mehrere Wörter: alle müssen passen. -wort: darf nicht passen. \"zwei Wörter\": genau dieser Text. *: beliebiger Text. Eine CVE-Nummer zeigt die Software mit dieser CVE."
+
+msgid "Severity"
+msgstr "Schweregrad"
+
+msgid "Show"
+msgstr "Anzeigen"
+
+msgid "Show as table"
+msgstr "Als Tabelle anzeigen"
+
+msgid "Show the exploit probability (EPSS)"
+msgstr "Ausnutzungswahrscheinlichkeit (EPSS) anzeigen"
+
+msgid "Show the tab \"Softwaredeck\" on software and computers"
+msgstr "Reiter „Softwaredeck“ bei Software und Computern zeigen"
+
+msgid "shown"
+msgstr "angezeigt"
+
+msgid "since"
+msgstr "seit"
+
+msgid "Since 2026 the NVD adds no version data to many new CVEs. For the products below the plugin then reads the affected versions from the CVE record of the publisher (CVE program, github.com/CVEProject/cvelistV5). Requests: NVD keyword search with the fixed product word and the CVE record by its CVE id - never anything from your inventory. As soon as the NVD has version data for a CVE, only the NVD counts."
+msgstr "Seit 2026 ergänzt die NVD bei vielen neuen CVEs keine Versionsdaten mehr. Für die Produkte unten liest das Plugin dann die betroffenen Versionen aus dem CVE-Eintrag des Herausgebers (CVE-Programm, github.com/CVEProject/cvelistV5). Abfragen: NVD-Stichwortsuche mit dem festen Produktwort und der CVE-Eintrag über seine CVE-Nummer – nie etwas aus deinem Inventar. Sobald die NVD Versionsdaten zu einer CVE hat, zählt nur die NVD."
+
+msgid "skipped"
+msgstr "übersprungen"
+
+msgid "Skipped (unknown to the NVD):"
+msgstr "Übersprungen (der NVD unbekannt):"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "Software or version missing."
+msgstr "Software oder Version fehlt."
+
+msgid "software products"
+msgstr "Softwareprodukte"
+
+msgid "Software report"
+msgstr "Software-Report"
+
+msgid "Software report: %s"
+msgstr "Software-Report: %s"
+
+msgid "Software versions"
+msgstr "Softwareversionen"
+
+msgid "Software versions settings"
+msgstr "Softwareversionen Einstellungen"
+
+msgid "Some programs cannot be rated (grey), see below."
+msgstr "Manche Programme können nicht bewertet werden (grau), siehe unten."
+
+msgid "Some versions are Linux distribution packages (Debian, Ubuntu, ...). They are compared by their upstream version. Distributions sometimes back-port security fixes without a new upstream version, so please check the distribution security tracker for red entries."
+msgstr "Einige Versionen sind Linux-Distributionspakete (Debian, Ubuntu, ...). Sie werden über die Upstream-Version verglichen. Distributionen portieren Sicherheitsfixes manchmal zurück, ohne neue Upstream-Version. Bitte rote Einträge im Security-Tracker der Distribution prüfen."
+
+msgid "Some versions are not packages of the release of their computer (left over after an upgrade or from another source). The fix versions of that release do not apply to them, so no CVE is reported for them. Check whether they are still needed (apt autoremove / apt purge)."
+msgstr "Einige Versionen sind keine Pakete des Releases ihres Rechners (Rest nach einem Upgrade oder aus einer anderen Quelle). Die Fix-Versionen dieses Releases gelten für sie nicht, deshalb wird für sie keine CVE gemeldet. Prüfe, ob sie noch gebraucht werden (apt autoremove / apt purge)."
+
+msgid "Some versions have no verdict (grey). Why: see the \"?\" of the version."
+msgstr "Manche Versionen haben kein Urteil (grau). Warum: siehe das „?“ der Version."
+
+msgid "Source"
+msgstr "Quelle"
+
+msgid "source packages"
+msgstr "Quellpakete"
+
+msgid "Source: api.osv.dev (Ubuntu CVE tracker, Debian security tracker). Severity: priority of the distribution and CVSS 3, the worse of both. Red = a fix with high/critical severity or an actively exploited one is missing; yellow = only fixes with lower severity are missing."
+msgstr "Quelle: api.osv.dev (Ubuntu CVE Tracker, Debian Security Tracker). Schwere: Priorität der Distribution und CVSS 3, der schlechtere Wert zählt. Rot = es fehlt ein Fix mit hoher/kritischer Schwere oder für eine aktiv ausgenutzte Lücke; gelb = es fehlen nur Fixes mit geringerer Schwere."
+
+msgid "staged rollout"
+msgstr "schrittweise Verteilung"
+
+msgid "State"
+msgstr "Status (GLPI)"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status according to version check"
+msgstr "Stand laut Versionscheck"
+
+msgid "step %1$d of %2$d"
+msgstr "Schritt %1$d von %2$d"
+
+msgid "Still within the grace period of %d days: yellow."
+msgstr "Noch in der Karenzzeit von %d Tagen: gelb."
+
+msgid "Stored in the plugin data folder, not in the GLPI database."
+msgstr "Gespeichert im Datenordner des Plugins, nicht in der GLPI Datenbank."
+
+msgid "Tabs and speed"
+msgstr "Reiter und Geschwindigkeit"
+
+msgid "the check with distribution data is switched off in the settings. Debian / Ubuntu packages are not compared with upstream versions, because back-ported fixes would make that wrong."
+msgstr "Die Prüfung mit Distributionsdaten ist in den Einstellungen ausgeschaltet. Debian-/Ubuntu-Pakete werden nicht mit Upstream-Versionen verglichen, weil zurückportierte Fixes das falsch machen würden."
+
+msgid "The complete public catalogue is downloaded once a day, no inventory data is sent:"
+msgstr "Der komplette öffentliche Katalog wird einmal am Tag geladen, es werden keine Inventardaten gesendet:"
+
+msgid "The computer list needs the right to read computers in GLPI."
+msgstr "Die Rechnerliste braucht in GLPI das Recht, Computer zu lesen."
+
+msgid "The computers with the most urgent updates first: actively exploited > critical > high > action required > vulnerability open > update available."
+msgstr "Die Rechner mit den dringendsten Updates zuerst: aktiv ausgenutzt > kritisch > hoch > Handlungsbedarf > Lücke offen > Update verfügbar."
+
+msgid "The data is being downloaded in the background while a page of the plugin is open."
+msgstr "Die Daten werden im Hintergrund geladen, solange eine Seite des Plugins offen ist."
+
+msgid "The data of the distribution for this package is still being downloaded (background download while a page of the plugin is open)."
+msgstr "Die Daten der Distribution für dieses Paket werden noch geladen (Download im Hintergrund, solange eine Seite des Plugins offen ist)."
+
+msgid "The data of the distribution for this package is still being downloaded."
+msgstr "Die Daten der Distribution für dieses Paket werden noch geladen."
+
+msgid "The distribution has announced a fix, but the package lists of the release do not have it yet. apt cannot install it yet."
+msgstr "Die Distribution hat einen Fix angekündigt, aber die Paketlisten des Releases haben ihn noch nicht. apt kann ihn noch nicht installieren."
+
+msgid "The distribution may have back-ported the fix."
+msgstr "Die Distribution kann den Fix zurückportiert haben."
+
+msgid "The end date must be between today and %d days from now."
+msgstr "Das Enddatum muss zwischen heute und in %d Tagen liegen."
+
+msgid "The exact data for this product is still being downloaded."
+msgstr "Die genauen Daten zu diesem Produkt werden noch geladen."
+
+msgid "The exception list is locked, please try again."
+msgstr "Die Ausnahmeliste ist gesperrt, bitte erneut versuchen."
+
+msgid "The fix versions of this release do not apply to it, so no CVE verdict."
+msgstr "Die Fix-Versionen dieses Releases gelten dafür nicht, daher keine CVE-Bewertung."
+
+msgid "The history starts now: one value per day is recorded when the overview is opened without filters. The charts appear from the second day on."
+msgstr "Der Verlauf beginnt jetzt: Pro Tag wird ein Wert aufgezeichnet, wenn die Übersicht ohne Filter geöffnet wird. Die Diagramme erscheinen ab dem zweiten Tag."
+
+msgid "The NVD does not know this product name, it cannot be checked exactly."
+msgstr "Die NVD kennt diesen Produktnamen, er kann nicht genau geprüft werden."
+
+msgid "The NVD has no version data for many new CVEs, so this is no guarantee."
+msgstr "Die NVD hat zu vielen neuen CVEs keine Versionsdaten, das ist daher keine Garantie."
+
+msgid "The NVD has no version data for the actively exploited vulnerabilities listed below."
+msgstr "Die NVD hat zu den unten genannten, aktiv ausgenutzten Lücken keine Versionsdaten."
+
+msgid "The NVD has no version data for this CVE yet. The affected versions come from the CVE record of the publisher (CNA) or of CISA."
+msgstr "Die NVD hat zu dieser CVE noch keine Versionsdaten. Die betroffenen Versionen stammen aus dem CVE-Eintrag des Herausgebers (CNA) oder der CISA."
+
+msgid "The package lists of %s have a newer version: update to %s."
+msgstr "Die Paketlisten von %s haben eine neuere Version: Update auf %s."
+
+msgid "The package lists of this release are not loaded yet: packages without security data cannot be rated (grey) until they are. Status: Softwaredeck settings, Debian / Ubuntu."
+msgstr "Die Paketlisten dieses Releases sind noch nicht geladen: Pakete ohne Sicherheitsdaten können bis dahin nicht bewertet werden (grau). Stand: Softwaredeck-Einstellungen, Debian / Ubuntu."
+
+msgid "The PHP repository of Ondřej Surý for %s has a newer version: update to %s."
+msgstr "Das PHP-Repository von Ondřej Surý für %s hat eine neuere Version: Update auf %s."
+
+msgid "The plugin contacts ONLY these servers (fixed list in the code), over HTTPS, and sends no inventory data. If you use a firewall, allow:"
+msgstr "Das Plugin kontaktiert NUR diese Server (feste Liste im Code), per HTTPS, und sendet keine Inventardaten. Wenn Sie eine Firewall nutzen, erlauben Sie:"
+
+msgid "The plugin downloads the same package lists a server gets with \"apt update\" (release, updates and security, amd64; Ubuntu main and universe, Debian main; PHP by Ondřej Surý). Then \"security update missing\" is only shown when the archive of the release really offers the fixed version, packages from another release are recognised exactly, and packages without security data are compared with the newest version of their release. Nothing from GLPI is sent: only fixed files are requested. The lists are checked with the SHA-256 values of the InRelease file (HTTPS); the PGP signature itself is not checked."
+msgstr "Das Plugin lädt dieselben Paketlisten, die ein Server mit „apt update“ bekommt (Release, Updates und Security, amd64; Ubuntu main und universe, Debian main; PHP von Ondřej Surý). Dann kommt „Sicherheitsupdate fehlt“ nur, wenn das Archiv des Releases die Version mit dem Fix wirklich anbietet, Pakete aus einem anderen Release werden genau erkannt, und Pakete ohne Sicherheitsdaten werden mit der neuesten Version ihres Releases verglichen. Aus GLPI wird nichts gesendet: Es werden nur feste Dateien abgerufen. Die Listen werden mit den SHA-256-Werten der InRelease-Datei geprüft (HTTPS); die PGP-Signatur selbst wird nicht geprüft."
+
+msgid "The public data of the products below is downloaded step by step in the background while a plugin page is open (first time about 20–30 minutes, then daily only the changes). Only product names of this list are requested, never anything from your inventory. Matching happens on your server."
+msgstr "Die öffentlichen Daten der unten genannten Produkte werden Schritt für Schritt im Hintergrund geladen, solange eine Plugin-Seite offen ist (beim ersten Mal etwa 20–30 Minuten, danach täglich nur die Änderungen). Angefragt werden nur Produktnamen aus dieser Liste, nie etwas aus Ihrem Inventar. Der Abgleich passiert auf Ihrem Server."
+
+msgid "The Softwaredeck tab could not be built. Details are in the GLPI log."
+msgstr "Der Softwaredeck-Reiter konnte nicht erstellt werden. Details stehen im GLPI-Log."
+
+msgid "The source has no release date, so it counts as old (safe side)."
+msgstr "Die Quelle nennt kein Veröffentlichungsdatum, daher gilt sie als alt (sichere Seite)."
+
+msgid "The totals per software and version are kept for 5 minutes to make the page faster."
+msgstr "Die Summen je Software und Version werden 5 Minuten aufgehoben, damit die Seite schneller lädt."
+
+msgid "The version number cannot be read."
+msgstr "Die Versionsnummer ist nicht lesbar."
+
+msgid "The version number is not precise enough for the vendor list."
+msgstr "Die Versionsnummer ist für die Herstellerliste nicht genau genug."
+
+msgid "The vulnerability data for this product is still being downloaded."
+msgstr "Die Daten zu Sicherheitslücken dieses Produkts werden noch geladen."
+
+msgid "These CVEs affect the installed version, but the distribution has no fix yet (often low priority or still being analysed). An update cannot help; they are shown for information and are only orange when actively exploited."
+msgstr "Diese CVEs betreffen die installierte Version, aber die Distribution hat noch keinen Fix (oft niedrige Priorität oder noch in Prüfung). Ein Update hilft hier nicht; sie werden zur Information gezeigt und sind nur orange, wenn sie aktiv ausgenutzt werden."
+
+msgid "Third-party repository: ships the upstream version, so it is compared like the upstream software, not with the fixes of Debian / Ubuntu."
+msgstr "Fremd-Repository: liefert die Original-Version (Upstream), wird daher wie die Original-Software verglichen, nicht mit den Fixes von Debian / Ubuntu."
+
+msgid "This package comes from %s and is not in the package lists of %s."
+msgstr "Dieses Paket stammt aus %s und steht nicht in den Paketlisten von %s."
+
+msgid "This package comes from %s, not from %s (left over after an upgrade or from another source)."
+msgstr "Dieses Paket stammt aus %s, nicht aus %s (Rest nach einem Upgrade oder aus einer anderen Quelle)."
+
+msgid "This package is not a package of %s (other version line or binary package; left over after an upgrade or from another source)."
+msgstr "Dieses Paket gehört nicht zu %s (andere Versionslinie oder anderes Binärpaket; Rest nach einem Upgrade oder aus einer anderen Quelle)."
+
+msgid "This package is not in the package lists of %s (Ubuntu: main and universe are checked). It comes from another source, another release or a component that is not checked."
+msgstr "Dieses Paket steht nicht in den Paketlisten von %s (bei Ubuntu werden main und universe geprüft). Es stammt aus einer anderen Quelle, einem anderen Release oder einer Komponente, die nicht geprüft wird."
+
+msgid "This product is not part of the version-exact check."
+msgstr "Dieses Produkt gehört nicht zur versionsgenauen Prüfung."
+
+msgid "This product is not part of the version-exact vulnerability check (only the products of the built-in list and your own entries are checked). The CISA KEV catalogue has no entry for this name."
+msgstr "Dieses Produkt gehört nicht zur versionsgenauen Prüfung auf Sicherheitslücken (geprüft werden nur die Produkte der eingebauten Liste und Ihre eigenen Einträge). Der CISA-KEV-Katalog hat keinen Eintrag zu diesem Namen."
+
+msgid "This release line gets no more updates (newest version of the line: %s). An update means changing to a newer line."
+msgstr "Diese Release-Linie bekommt keine Updates mehr (neueste Version der Linie: %s). Ein Update bedeutet den Wechsel auf eine neuere Linie."
+
+msgid "This software matches an exclusion pattern (update/KB). It is hidden in the overview."
+msgstr "Diese Software passt auf ein Ausschluss-Muster (Update/KB). In der Übersicht ist sie ausgeblendet."
+
+msgid "This software version was not found in the inventory."
+msgstr "Diese Softwareversion wurde im Inventar nicht gefunden."
+
+msgid "This version is an Early Stable: the vendor gives it to a small share of the users first. Up to date."
+msgstr "Diese Version ist eine Early Stable: Der Hersteller gibt sie zuerst nur einem kleinen Teil der Nutzer. Aktuell."
+
+msgid "This version is still being rolled out in steps by the vendor. Up to date."
+msgstr "Diese Version wird vom Hersteller noch schrittweise verteilt. Aktuell."
+
+msgid "This version number is not precise enough for an exact vulnerability check."
+msgstr "Diese Versionsnummer ist für eine genaue Prüfung auf Sicherheitslücken nicht genau genug."
+
+msgid "Tip: choose \"Save as PDF\" as printer."
+msgstr "Tipp: als Drucker \"Als PDF speichern\" wählen."
+
+msgid "To update"
+msgstr "Zu aktualisieren"
+
+msgid "Too much software for an exact count: installations are shown (one computer with several affected packages counts several times)."
+msgstr "Zu viel Software für eine genaue Zählung: angezeigt werden Installationen (ein Computer mit mehreren betroffenen Paketen zählt mehrfach)."
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Ubuntu Pro (ESM) package on a release without standard support: these fixes are not checked by the plugin."
+msgstr "Ubuntu-Pro-(ESM)-Paket auf einem Release ohne Standard-Support: Diese Fixes prüft das Plugin nicht."
+
+msgid "Unable to create the plugin data folder."
+msgstr "Datenordner des Plugins kann nicht angelegt werden."
+
+msgid "Unable to start the NVD update."
+msgstr "Das NVD-Update konnte nicht gestartet werden."
+
+msgid "Unable to start the update of the Debian / Ubuntu data."
+msgstr "Das Update der Debian-/Ubuntu-Daten konnte nicht gestartet werden."
+
+msgid "Unable to write the exception list."
+msgstr "Die Ausnahmeliste kann nicht geschrieben werden."
+
+msgid "Unable to write the settings file."
+msgstr "Einstellungsdatei kann nicht geschrieben werden."
+
+msgid "Unknown"
+msgstr "Unbekannt"
+
+msgid "Unknown exception."
+msgstr "Unbekannte Ausnahme."
+
+msgid "up to date"
+msgstr "up-to-date"
+
+msgid "Up to date"
+msgstr "Up-to-date"
+
+msgid "Up to date %"
+msgstr "Up-to-date %"
+
+msgid "Up to date, vulnerability open"
+msgstr "Up-to-date, aber Lücke offen"
+
+msgid "update %d installations to %s"
+msgstr "%d Installationen auf %s aktualisieren"
+
+msgid "Update available"
+msgstr "Update verfügbar"
+
+msgid "update available"
+msgstr "Update verfügbar"
+
+msgid "Update NVD data now"
+msgstr "NVD-Daten jetzt aktualisieren"
+
+msgid "Update of the Debian / Ubuntu data started. It runs in the background while this page is open."
+msgstr "Update der Debian-/Ubuntu-Daten gestartet. Es läuft im Hintergrund, solange diese Seite offen ist."
+
+msgid "Update to"
+msgstr "Update auf"
+
+msgid "Updates need some days to reach every computer. During this time an outdated installation stays yellow (\"rollout\"). A known serious vulnerability of the installed version makes it red at once."
+msgstr "Updates brauchen einige Tage, bis sie auf jedem Rechner sind. In dieser Zeit bleibt eine veraltete Installation gelb („wird verteilt“). Eine bekannte ernste Lücke der installierten Version macht sie sofort rot."
+
+msgid "updates/KBs hidden"
+msgstr "Updates/KBs ausgeblendet"
+
+msgid "Use the official version lists of Google (Chrome) and Microsoft (Edge)"
+msgstr "Offizielle Versionslisten von Google (Chrome) und Microsoft (Edge) verwenden"
+
+msgid "Use the versions of the CVE record (CNA / CISA) when the NVD has none"
+msgstr "Versionen aus dem CVE-Eintrag (CNA / CISA) nutzen, wenn die NVD keine hat"
+
+msgid "used by ransomware"
+msgstr "wird von Ransomware genutzt"
+
+msgid "User"
+msgstr "Benutzer"
+
+msgid "Valid until"
+msgstr "Gültig bis"
+
+msgid "Vendor version lists loaded."
+msgstr "Versionslisten der Hersteller geladen."
+
+msgid "Vendor version lists not loaded yet."
+msgstr "Versionslisten der Hersteller noch nicht geladen."
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Version check"
+msgstr "Versionscheck"
+
+msgid "Version distribution"
+msgstr "Versionsverteilung"
+
+msgid "Versions"
+msgstr "Versionen"
+
+msgid "versions"
+msgstr "Versionen"
+
+msgid "Vulnerabilities"
+msgstr "Sicherheitslücken"
+
+msgid "Vulnerabilities (CVE)"
+msgstr "Sicherheitslücken (CVE)"
+
+msgid "Vulnerabilities and CVSS scores from the NVD"
+msgstr "Sicherheitslücken und CVSS-Werte aus der NVD"
+
+msgid "Vulnerabilities with CVSS score (NVD)"
+msgstr "Sicherheitslücken mit CVSS-Wert (NVD)"
+
+msgid "Vulnerability"
+msgstr "Sicherheitslücke"
+
+msgid "Vulnerability data is being downloaded in the background. Please keep this page open."
+msgstr "Daten zu Sicherheitslücken werden im Hintergrund geladen. Bitte diese Seite geöffnet lassen."
+
+msgid "Vulnerability data is still being downloaded. Open the full report to continue the download."
+msgstr "Die Daten zu Sicherheitslücken werden noch geladen. Öffne den ganzen Bericht, damit der Download weiterläuft."
+
+msgid "Vulnerability data is up to date."
+msgstr "Daten zu Sicherheitslücken sind auf dem neuesten Stand."
+
+msgid "vulnerability open"
+msgstr "Lücke offen"
+
+msgid "Weak reference: compared with the newest version found in GLPI only. Never red for this reason."
+msgstr "Schwacher Vergleich: nur mit der neuesten in GLPI gefundenen Version verglichen. Deshalb nie rot."
+
+msgid "Weak reference: the newest version found in GLPI (no exact version from the vendor or endoflife.date). It never makes anything red."
+msgstr "Schwacher Vergleich: die neueste in GLPI gefundene Version (keine genaue Version vom Hersteller oder von endoflife.date). Er macht nie etwas rot."
+
+msgid "Weak reference: the newest version found in GLPI. It never makes anything red."
+msgstr "Schwacher Vergleich: die neueste in GLPI gefundene Version. Er macht nie etwas rot."
+
+msgid "What to do first?"
+msgstr "Was zuerst tun?"
+
+msgid "Where else in the inventory? (CVE view)"
+msgstr "Wo noch im Bestand? (CVE-Ansicht)"
+
+msgid "with endoflife.date data"
+msgstr "mit endoflife.date Daten"
+
+msgid "with sub-entities"
+msgstr "mit Unter-Entitäten"
+
+msgid "with versions of the CVE record"
+msgstr "mit Versionen aus dem CVE-Eintrag"
+
+msgid "without NVD versions"
+msgstr "ohne NVD-Versionen"
+
+msgid "without sub-entities"
+msgstr "ohne Unter-Entitäten"
+
+msgid "Without the exception"
+msgstr "Ohne Ausnahme"
+
+msgid "Yellow, not red: there is no security data for this package."
+msgstr "Gelb, nicht rot: Für dieses Paket gibt es keine Sicherheitsdaten."
+
+msgid "yes (CISA KEV)"
+msgstr "ja (CISA KEV)"
+

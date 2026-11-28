@@ -1,0 +1,26 @@
+/* Print / PDF view: always light, colours forced so bars appear in the PDF. */
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; background: #ffffff; color: #1d273b; font: 14px/1.45 "Inter", "Segoe UI", Roboto, Arial, sans-serif; }
+.sd-print .sd-page {
+   --sd-surface: #ffffff; --sd-border: #dfe2e6; --sd-text: #1d273b; --sd-muted: #5f6b7a;
+   --sd-track: #eef0f3; --sd-success: #2f9e44; --sd-warning: #e67700; --sd-danger: #d63939; --sd-secondary: #9aa0ac;
+   max-width: 1100px; margin: 0 auto; padding: 1.5rem;
+}
+.sd-toolbar { background: #1d273b; color: #fff; padding: 0.6rem 1.5rem; display: flex; gap: 1rem; align-items: center; }
+.sd-toolbar button { background: #206bc4; color: #fff; border: 0; border-radius: 6px; padding: 0.45rem 1rem; font-weight: 600; cursor: pointer; }
+.sd-print table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.sd-print th, .sd-print td { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid #e6e7e9; }
+.sd-print .text-end { text-align: right; }
+.sd-print .sd-card, .sd-print .sd-kpi { break-inside: avoid; }
+.sd-print .sd-machines { break-inside: auto; }
+.sd-print .sd-versions__row { break-inside: avoid; }
+@page { size: A4; margin: 12mm; }
+@media print {
+   .sd-noprint { display: none !important; }
+   .sd-print .sd-page { padding: 0; max-width: none; }
+   .sd-print .sd-kpi__value { font-size: 1.6rem; }
+   .sd-print thead { display: table-header-group; }
+}
+.sd-print .sd-kpis { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.5rem; }
+.sd-print .sd-kpi { padding: 0.6rem 0.75rem; }
+.sd-print .sd-kpi__value { font-size: 1.5rem; }

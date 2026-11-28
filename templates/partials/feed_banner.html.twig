@@ -1,0 +1,18 @@
+{#
+   Background download of the vulnerability data (see public/js/softwaredeck.js).
+   Shown only while data is missing or outdated. Expects: sd_feed {url, pending, status}.
+   The texts are given as data attributes; the script writes them with textContent only.
+#}
+{% if sd_feed is defined and sd_feed.pending|default(false) and not print_mode|default(false) %}
+   <div id="sd-feed" class="sd-feed sd-noprint" role="status" aria-live="polite"
+        data-url="{{ sd_feed.url }}"
+        data-text-working="{{ __('Vulnerability data is being downloaded in the background. Please keep this page open.', 'softwaredeck') }}"
+        data-text-progress="{{ __('step %1$d of %2$d', 'softwaredeck') }}"
+        data-text-paused="{{ __('Download paused, it continues the next time a page is opened.', 'softwaredeck') }}"
+        data-text-done="{{ __('Vulnerability data is up to date.', 'softwaredeck') }}"
+        data-text-error="{{ __('Download interrupted, it will be retried.', 'softwaredeck') }}">
+      <i class="ti ti-cloud-download" aria-hidden="true"></i>
+      <span class="sd-feed__text">{{ __('Vulnerability data is being downloaded in the background. Please keep this page open.', 'softwaredeck') }}</span>
+      <a href="#" class="sd-feed__reload" hidden>{{ __('Reload page', 'softwaredeck') }}</a>
+   </div>
+{% endif %}

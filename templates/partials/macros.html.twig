@@ -1,0 +1,404 @@
+{# Softwaredeck - shared building blocks. Only sd-* classes so they also work on the print page. #}
+
+{% macro status_label(status) %}
+   {%- if status == 'current' -%}{{ __('Up to date', 'softwaredeck') }}
+   {%- elseif status == 'current_vuln' -%}{{ __('Up to date, vulnerability open', 'softwaredeck') }}
+   {%- elseif status == 'outdated' -%}{{ __('Update available', 'softwaredeck') }}
+   {%- elseif status == 'eol' -%}{{ __('End of life', 'softwaredeck') }}
+   {%- elseif status == 'below_min' -%}{{ __('Below minimum', 'softwaredeck') }}
+   {%- elseif status == 'critical' -%}{{ __('Action required', 'softwaredeck') }}
+   {%- elseif status == 'security' -%}{{ __('Security update missing', 'softwaredeck') }}
+   {%- elseif status == 'accepted' -%}{{ __('Accepted (exception)', 'softwaredeck') }}
+   {%- else -%}{{ __('Unknown', 'softwaredeck') }}{%- endif -%}
+{% endmacro %}
+
+{# CVSS severity word (never colour only) #}
+{% macro sev_label(severity) %}
+   {%- if severity == 'critical' -%}{{ __('Critical', 'softwaredeck') }}
+   {%- elseif severity == 'high' -%}{{ __('High', 'softwaredeck') }}
+   {%- elseif severity == 'medium' -%}{{ __('Medium', 'softwaredeck') }}
+   {%- elseif severity == 'low' -%}{{ __('Low', 'softwaredeck') }}
+   {%- endif -%}
+{% endmacro %}
+
+{#
+   CVSS badge: score + severity word. Critical (9.0 - 10.0) is black and, when
+   "blink" is true, pulses gently (switched off by the admin setting, by the
+   browser's "reduce motion" option and in print/PDF).
+#}
+{% macro cvss(score, severity, blink) %}
+   {% import _self as m %}
+   {%- if score is not null and severity and severity != 'none' -%}
+      <span class="sd-cvss sd-cvss--{{ severity }}{{ severity == 'critical' and blink ? ' sd-blink' : '' }}"
+            title="CVSS {{ score|number_format(1, '.', '') }} – {{ m.sev_label(severity) }}">
+         <span class="sd-cvss__score">{{ score|number_format(1, '.', '') }}</span>
+         <span class="sd-cvss__label">{{ m.sev_label(severity) }}</span>
+      </span>
+   {%- endif -%}
+{% endmacro %}
+
+{# Flame: actively exploited (CISA KEV) #}
+{% macro exploited(ransomware) %}
+   <span class="sd-flame" title="{{ __('Actively exploited (CISA KEV)', 'softwaredeck') }}{{ ransomware ? ' – ' ~ __('used by ransomware', 'softwaredeck') : '' }}"><i class="ti ti-flame" aria-hidden="true"></i><span class="sd-sr">{{ __('Actively exploited', 'softwaredeck') }}</span></span>
+{% endmacro %}
+
+{# EPSS: probability of exploitation in the next 30 days #}
+{% macro epss(value, known) %}
+   {%- if value is not null -%}
+      <span title="{{ __('EPSS: probability that this vulnerability is exploited in the next 30 days', 'softwaredeck') }}">{{ (value * 100)|round(value >= 0.1 ? 0 : 1) }} %</span>
+   {%- elseif known -%}
+      <span class="sd-muted" title="{{ __('EPSS: probability that this vulnerability is exploited in the next 30 days', 'softwaredeck') }}">&lt; 1 %</span>
+   {%- else -%}
+      <span class="sd-muted">–</span>
+   {%- endif -%}
+{% endmacro %}
+
+{#
+   Collapse button for a card body (see public/js/softwaredeck.js, section 3).
+   Written as "hidden": only the script shows it, so the page also works without JS.
+   target = id of the element to fold (fixed text from the template, never user data).
+#}
+{% macro collapse_button(target, enabled) %}
+   {%- if enabled -%}
+      <button type="button" class="btn btn-sm btn-outline-secondary sd-collapse" hidden
+              data-sd-collapse="{{ target }}" aria-controls="{{ target }}" aria-expanded="true"
+              data-text-collapse="{{ __('Collapse', 'softwaredeck') }}"
+              data-text-expand="{{ __('Expand', 'softwaredeck') }}">
+         <i class="ti ti-chevron-up sd-collapse__icon" aria-hidden="true"></i>
+         <span class="sd-collapse__text">{{ __('Collapse', 'softwaredeck') }}</span>
+      </button>
+   {%- endif -%}
+{% endmacro %}
+
+{% macro kpi(label, value, sub, color) %}
+   {# compact tile; the explanation is shown on hover / keyboard focus of the "i" (and printed) #}
+   <div class="sd-kpi{{ color ? ' sd-kpi--' ~ color : '' }}">
+      <div class="sd-kpi__label">
+         {% if color %}<span class="sd-dot sd-bg-{{ color }}" aria-hidden="true"></span>{% endif %}
+         {{ label }}
+      </div>
+      <div class="sd-kpi__value">{{ value }}</div>
+      {% if sub %}
+         <span class="sd-kpi__info" tabindex="0" role="note" aria-label="{{ sub }}">i</span>
+         <span class="sd-kpi__tip" aria-hidden="true">{{ sub }}</span>
+      {% endif %}
+   </div>
+{% endmacro %}
+
+{% macro compliance_bar(segments, size) %}
+   {% import _self as m %}
+   <div class="sd-bar{{ size == 'small' ? ' sd-bar--small' : '' }}" role="img"
+        aria-label="{% for s in segments %}{{ m.status_label(s.status) }}: {{ s.count }}{{ not loop.last ? ', ' : '' }}{% endfor %}">
+      {% for s in segments %}
+         <span class="sd-bar__seg sd-bg-{{ s.color }}" style="width: {{ s.percent }}%"
+               title="{{ m.status_label(s.status) }}: {{ s.count }} ({{ s.percent }} %)"></span>
+      {% endfor %}
+   </div>
+{% endmacro %}
+
+{% macro legend(segments) %}
+   {% import _self as m %}
+   <div class="sd-legend">
+      {% for s in segments %}
+         <span class="sd-legend__item">
+            <span class="sd-dot sd-bg-{{ s.color }}" aria-hidden="true"></span>
+            {{ m.status_label(s.status) }}: <strong>{{ s.count }}</strong> <span class="sd-muted">({{ s.percent }} %)</span>
+         </span>
+      {% endfor %}
+   </div>
+{% endmacro %}
+
+{% macro version_rows(report, blink, admin) %}
+   {% import _self as m %}
+   {% set nvd = report.cve_mode == 'nvd' or report.distro_rows|default(0) > 0 %}
+   <div class="sd-versions{{ nvd ? ' sd-versions--cve' : '' }}">
+      {% for v in report.versions %}
+         <div class="sd-versions__row">
+            <div class="sd-versions__name" title="{{ v.version }}">
+               <span class="sd-versions__upstream">{{ v.upstream|default(v.version) }}</span>
+               {% if v.suffix|default('') %}<span class="sd-versions__suffix">{{ v.suffix }}</span>{% endif %}
+               {% if v.dpkg|default(false) %}
+                  <span class="sd-tag sd-tag--distro" title="{{ __('Debian / Ubuntu package: rated with the fix versions of this release.', 'softwaredeck') }}{% if v.derivs|default([]) is not empty %} {{ __('Includes', 'softwaredeck') }}: {{ v.derivs|join(', ') }}{% endif %}">{{ v.release ?? __('release unknown', 'softwaredeck') }}{% if v.derivs|default([]) is not empty %} +{% endif %}</span>
+               {% elseif v.distro|default(false) %}<span class="sd-tag sd-tag--distro" title="{{ __('Linux distribution package: compared by upstream version. The distribution may have back-ported security fixes.', 'softwaredeck') }}">Distro</span>{% endif %}
+               {% if v.repo|default(null) %}<span class="sd-tag sd-tag--distro" title="{{ __('Third-party repository: ships the upstream version, so it is compared like the upstream software, not with the fixes of Debian / Ubuntu.', 'softwaredeck') }}">{{ v.repo }}</span>{% endif %}
+            </div>
+            <div class="sd-versions__track">
+               <span class="sd-versions__fill sd-bg-{{ v.color }}" style="width: {{ max(v.width, 0.6) }}%"></span>
+            </div>
+            <div class="sd-versions__count">{{ v.computers }}</div>
+            <div class="sd-versions__pct">{{ v.percent }} %</div>
+            {% if nvd and v.dpkg|default(false) %}
+               <div class="sd-versions__cve">
+                  {% if not v.cve_assessed %}
+                     <span class="sd-muted" title="{{ m.why(v, report) }}">?</span>
+                  {% elseif v.cve_count > 0 %}
+                     {% if v.cve_max is not null %}{{ m.cvss(v.cve_max, v.cve_sev, blink) }}{% else %}<span class="sd-badge sd-badge--secondary">{{ m.sev_label(v.cve_sev) }}</span>{% endif %}
+                     <span class="sd-muted" title="{{ __('Fixes of the distribution that are not installed', 'softwaredeck') }}">{{ v.cve_count }} CVE</span>
+                     {% if v.cve_kev > 0 %}{{ m.exploited(false) }}{% endif %}
+                     {% if v.cve_update_to %}<div class="sd-versions__fix">{{ __('Fixed in', 'softwaredeck') }} {{ v.cve_update_to }}</div>{% endif %}
+                  {% else %}
+                     <span class="sd-muted" title="{{ __('All known security fixes of the distribution are installed.', 'softwaredeck') }}{% if v.cve_open|default(0) > 0 %} {{ __('Open without a fix of the distribution', 'softwaredeck') }}: {{ v.cve_open }}.{% endif %}">✓ {{ __('all fixes', 'softwaredeck') }}</span>
+                     {% if v.cve_kev > 0 %}{{ m.exploited(false) }}{% endif %}
+                  {% endif %}
+               </div>
+            {% elseif nvd %}
+               <div class="sd-versions__cve">
+                  {% if not v.cve_assessed %}
+                     <span class="sd-muted" title="{{ __('This version number is not precise enough for an exact vulnerability check.', 'softwaredeck') }}">?</span>
+                  {% elseif v.cve_count > 0 %}
+                     {{ m.cvss(v.cve_max, v.cve_sev, blink) }}
+                     <span class="sd-muted">{{ v.cve_count }} CVE</span>
+                     {% if v.cve_kev > 0 %}{{ m.exploited(false) }}{% endif %}
+                     {% if v.cve_update_to %}
+                        <div class="sd-versions__fix"{% if report.cve_java|default(false) %} title="{{ __('Java: the NVD names the last affected update, the fix is in the next newer one. Only the first three numbers count (21.0.13.1 equals 21.0.13).', 'softwaredeck') }}"{% endif %}>{{ __('Fixed in', 'softwaredeck') }} {{ v.cve_update_to }}</div>
+                     {% elseif v.status == 'current_vuln' %}
+                        <div class="sd-versions__fix">{{ __('No fix known yet', 'softwaredeck') }}</div>
+                     {% endif %}
+                  {% elseif not v.cve_hint|default(false) %}
+                     <span class="sd-muted" title="{{ __('No vulnerability with version data known in the NVD for the installed versions.', 'softwaredeck') }} {{ __('The NVD has no version data for many new CVEs, so this is no guarantee.', 'softwaredeck') }}">0 CVE</span>
+                  {% endif %}
+                  {% if v.cve_hint|default(false) %}
+                     <span class="sd-badge sd-badge--cve" title="{{ __('Actively exploited (CISA KEV), but the NVD has no version data: possibly affected.', 'softwaredeck') }}">⚠ KEV ?</span>
+                  {% endif %}
+               </div>
+            {% endif %}
+            <div class="sd-versions__badge">
+               {% if not nvd and not v.dpkg|default(false) and v.cve_risk|default(false) %}<span class="sd-badge sd-badge--cve" title="{{ __('Actively exploited vulnerability known for this product (CISA KEV), version is not the newest', 'softwaredeck') }}">CVE</span>{% endif %}
+               {% set why = m.why(v, report) %}
+               {% if v.status == 'current' %}
+                  <span class="sd-badge sd-badge--success" title="{{ why }}">✓ {{ __('up to date', 'softwaredeck') }}{% if v.vendor.channel|default('') == 'extended' %} (Extended Stable){% endif %}{% if v.reason|default('') == 'early_stable' %} (Early Stable){% elseif v.reason|default('') == 'staged' %} ({{ __('staged rollout', 'softwaredeck') }}){% endif %}{% if v.weak|default(false) %} *{% endif %}</span>
+                  {% if v.vendor.staged|default(null) %}<span class="sd-badge sd-badge--secondary" title="{{ why }}">ⓘ {{ v.vendor.staged.version }}{{ v.vendor.staged.early ? ' Early Stable' : '' }} · {{ v.vendor.staged.percent }} %</span>{% endif %}
+               {% elseif v.status == 'current_vuln' and v.dpkg|default(false) %}
+                  <span class="sd-badge sd-badge--orange" title="{{ why }}">⚠ {{ __('vulnerability open', 'softwaredeck') }}</span>
+               {% elseif v.status == 'current_vuln' %}
+                  <span class="sd-badge sd-badge--orange" title="{{ __('Newest version known to the plugin, but a serious known vulnerability (CVSS 7.0 or higher, or actively exploited) still affects it.', 'softwaredeck') }}{{ v.distro|default(false) ? ' ' ~ __('The distribution may have back-ported the fix.', 'softwaredeck') : '' }}">⚠ {{ __('vulnerability open', 'softwaredeck') }}</span>
+               {% elseif v.status == 'eol' %}
+                  <span class="sd-badge sd-badge--danger" title="{{ v.cycle ? __('Release line', 'softwaredeck') ~ ' ' ~ v.cycle ~ '. ' : '' }}{{ why }}">
+                     ✗ EOL{% if v.eol_from %} {{ __('since', 'softwaredeck') }} {{ v.eol_from }}{% endif %}
+                  </span>
+               {% elseif v.status == 'accepted' %}
+                  <span class="sd-badge sd-badge--info" title="{{ v.exception.reason }} · {{ v.exception.user }} · {{ v.exception.created }}. {{ __('Without the exception', 'softwaredeck') }}: {{ m.status_label(v.accepted_from|default('')) }}. {{ why }}">✓ {{ __('accepted until', 'softwaredeck') }} {{ v.exception.until }}</span>
+               {% elseif v.status == 'below_min' %}
+                  <span class="sd-badge sd-badge--danger" title="{{ why }}">✗ &lt; {{ __('minimum', 'softwaredeck') }}</span>
+               {% elseif v.status == 'security' %}
+                  <span class="sd-badge sd-badge--danger" title="{{ __('Security update missing', 'softwaredeck') }}. {{ why }}">⚠ ⬆ {{ v.cycle_latest ?? v.latest }}{% if v.age_days|default(null) is not null %} · {{ v.age_days }} {{ __('days', 'softwaredeck') }}{% endif %}</span>
+               {% elseif v.status == 'outdated' %}
+                  <span class="sd-badge sd-badge--warning" title="{{ why }}">⬆ {{ v.cycle_latest ?? v.latest }}{% if v.weak|default(false) %} *{% endif %}{% if v.rollout|default(false) %} · {{ __('rollout', 'softwaredeck') }} {{ v.age_days }}/{{ report.grace_days|default(7) }} {{ __('days', 'softwaredeck') }}{% endif %}</span>
+               {% else %}
+                  <span class="sd-badge sd-badge--secondary" title="{{ why }}">?</span>
+               {% endif %}
+               {% if v.exception_void|default(null) %}
+                  <span class="sd-badge sd-badge--warning" title="{{ v.exception.reason }} · {{ v.exception.user }}">{{ v.exception_void == 'kev' ? __('Exception not valid: actively exploited', 'softwaredeck') : __('Exception not valid: new serious vulnerability', 'softwaredeck') }}</span>
+               {% endif %}
+               {{ m.exception_form(report, v, admin) }}
+            </div>
+         </div>
+      {% endfor %}
+   </div>
+{% endmacro %}
+
+{# Vulnerability cell of the overview table #}
+{% macro cve_cell(item, blink) %}
+   {% import _self as m %}
+   {%- if item.cve_mode == 'nvd' -%}
+      {%- if item.cve_total > 0 -%}
+         {{ m.cvss(item.cve_max, item.cve_max_sev, blink) }}
+         <span class="sd-muted" title="{{ item.cve_affected }} {{ __('installations affected', 'softwaredeck') }}">{{ item.cve_total }} CVE</span>
+         {%- if item.cve_risk > 0 %} {{ m.exploited(false) }}{% endif -%}
+      {%- else -%}
+         <span class="sd-muted" title="{{ __('No vulnerability with version data known in the NVD for the installed versions.', 'softwaredeck') }} {{ __('The NVD has no version data for many new CVEs, so this is no guarantee.', 'softwaredeck') }}">0 CVE</span>
+      {%- endif -%}
+      {%- if item.kev_extra_count|default(0) > 0 %}
+         <span class="sd-badge sd-badge--cve" title="{{ __('Actively exploited (CISA KEV), but the NVD has no version data: possibly affected.', 'softwaredeck') }}">{{ item.cve_risk > 0 ? '⚠ ' : '' }}{{ item.kev_extra_count }} KEV ?</span>
+      {%- endif -%}
+   {%- elseif item.cve_mode == 'distro' -%}
+      {%- if item.distro_total > 0 -%}
+         {% if item.cve_max is not null %}{{ m.cvss(item.cve_max, item.cve_max_sev, blink) }}{% else %}<span class="sd-badge sd-badge--secondary">{{ m.sev_label(item.cve_max_sev) }}</span>{% endif %}
+         <span class="sd-muted" title="{{ item.cve_affected }} {{ __('installations without a fix of the distribution', 'softwaredeck') }}">{{ item.distro_total }} CVE</span>
+      {%- else -%}
+         <span class="sd-muted" title="{{ __('All known security fixes of the distribution are installed.', 'softwaredeck') }}">✓ {{ __('distribution fixes', 'softwaredeck') }}</span>
+      {%- endif -%}
+      {%- if item.cve_risk > 0 %} {{ m.exploited(false) }}{% endif -%}
+   {%- elseif item.distro_only|default(false) -%}
+      <span class="sd-muted" title="{{ item.distro_pending ? __('The data of the distribution for this package is still being downloaded.', 'softwaredeck') : __('Debian / Ubuntu package: can only be checked with distribution data, there is none for it.', 'softwaredeck') }}">{{ item.distro_pending ? __('loading…', 'softwaredeck') : __('distro data only', 'softwaredeck') }}</span>
+   {%- elseif item.cve_mode == 'kev' -%}
+      {{ m.kev_badge(item) }}
+      {% if item.cve_max is not null and item.cve_risk > 0 %}{{ m.cvss(item.cve_max, item.cve_max_sev, false) }}{% endif %}
+   {%- else -%}
+      <span class="sd-muted" title="{{ item.cve_skipped|default(false) ? __('The NVD does not know this product name, it cannot be checked exactly.', 'softwaredeck') : (item.cve_product is not null ? __('The vulnerability data for this product is still being downloaded.', 'softwaredeck') : __('This product is not part of the version-exact check.', 'softwaredeck')) }}">{{ __('not checked', 'softwaredeck') }}</span>
+   {%- endif -%}
+{% endmacro %}
+
+{% macro kev_badge(item) %}
+   {%- if item.kev_count|default(0) > 0 -%}
+      {%- set uncertain = item.kev_confidence == 'similar' -%}
+      <span class="sd-badge {{ item.cve_risk > 0 ? 'sd-badge--cve' : 'sd-badge--secondary' }}"
+            title="{{ item.kev_count }} {{ __('actively exploited vulnerabilities (CISA KEV)', 'softwaredeck') }}{{ item.kev_latest ? ', ' ~ __('newest added', 'softwaredeck') ~ ' ' ~ item.kev_latest : '' }}{{ uncertain ? ' – ' ~ __('name match uncertain', 'softwaredeck') : '' }}">
+         {{ item.cve_risk > 0 ? '⚠ ' : '' }}{{ item.kev_count }} CVE{{ uncertain ? ' ?' : '' }}
+      </span>
+   {%- endif -%}
+{% endmacro %}
+
+{# Accept / remove an exception (administrators only, never on the print page) #}
+{% macro exception_form(report, v, admin) %}
+   {%- if admin and admin.can|default(false) -%}
+      {%- if v.exception|default(null) -%}
+         <form method="post" action="{{ admin.delete_url }}" class="sd-except sd-noprint">
+            {% if admin.csrf %}<input type="hidden" name="_glpi_csrf_token" value="{{ admin.csrf }}">{% endif %}
+            <input type="hidden" name="id" value="{{ v.exception.id }}">
+            <input type="hidden" name="software" value="{{ report.name }}">
+            <input type="hidden" name="back" value="report">
+            <button type="submit" class="btn btn-link btn-sm p-0">{{ __('Remove exception', 'softwaredeck') }}</button>
+         </form>
+      {%- elseif v.status not in ['current'] -%}
+         <details class="sd-except sd-noprint">
+            <summary>{{ __('Accept risk…', 'softwaredeck') }}</summary>
+            <form method="post" action="{{ admin.add_url }}" class="sd-except__form">
+               {% if admin.csrf %}<input type="hidden" name="_glpi_csrf_token" value="{{ admin.csrf }}">{% endif %}
+               <input type="hidden" name="software" value="{{ report.name }}">
+               <input type="hidden" name="version" value="{{ v.version }}">
+               <label class="sd-field">
+                  <span>{{ __('Reason (shown to everybody)', 'softwaredeck') }}</span>
+                  <input type="text" class="form-control form-control-sm" name="reason" required minlength="5" maxlength="300">
+               </label>
+               <div class="sd-except__row">
+                  <label class="sd-field">
+                     <span>{{ __('Valid until', 'softwaredeck') }}</span>
+                     <input type="date" class="form-control form-control-sm" name="until" required min="{{ admin.today }}" max="{{ admin.max_date }}" value="{{ admin.default_date }}">
+                  </label>
+                  <label class="form-check">
+                     <input class="form-check-input" type="radio" name="scope" value="version" checked>
+                     <span class="form-check-label">{{ __('only version', 'softwaredeck') }} {{ v.version }}</span>
+                  </label>
+                  <label class="form-check">
+                     <input class="form-check-input" type="radio" name="scope" value="all">
+                     <span class="form-check-label">{{ __('all versions', 'softwaredeck') }}</span>
+                  </label>
+               </div>
+               <p class="sd-muted mb-0">{{ __('At most 180 days. Never valid for actively exploited vulnerabilities; void when a more serious vulnerability appears.', 'softwaredeck') }}</p>
+               <div><button type="submit" class="btn btn-primary btn-sm">{{ __('Accept risk', 'softwaredeck') }}</button></div>
+            </form>
+         </details>
+      {%- endif -%}
+   {%- endif -%}
+{% endmacro %}
+
+{# "Why?" text of a rated version (plain text, used in title attributes) #}
+{% macro why(v, report) %}
+   {%- if v.source|default('') == 'vendor' and v.vendor|default(null) and v.vendor.full_rollout|default(false) -%}
+      {{ __('Compared with the newest fully rolled out version of the vendor list (the version of Chrome Enterprise, not Early Stable)', 'softwaredeck') }}: {{ v.vendor.latest }} ({{ v.vendor.platform }}, {{ v.vendor.channel }}, {{ __('rolled out to all users on', 'softwaredeck') }} {{ v.vendor.latest_date }}).
+      {%- if v.reason|default('') == 'early_stable' %} {{ __('This version is an Early Stable: the vendor gives it to a small share of the users first. Up to date.', 'softwaredeck') }}
+      {%- elseif v.reason|default('') == 'staged' %} {{ __('This version is still being rolled out in steps by the vendor. Up to date.', 'softwaredeck') }}{% endif -%}
+      {%- if v.vendor.staged|default(null) %} {{ (v.vendor.staged.early ? __('Newer Early Stable %s is being rolled out to %s %% of the users; it counts once all users get it.', 'softwaredeck') : __('Newer version %s is being rolled out in steps (%s %% of the users so far); it counts once all users get it.', 'softwaredeck'))|format(v.vendor.staged.version, v.vendor.staged.percent) }}{% endif -%}
+   {%- elseif v.source|default('') == 'vendor' and v.vendor|default(null) -%}
+      {{ __('Compared with the official version list of the vendor', 'softwaredeck') }}: {{ v.vendor.latest }} ({{ v.vendor.platform }}, {{ v.vendor.channel }}, {{ __('released', 'softwaredeck') }} {{ v.vendor.latest_date }}).
+   {%- elseif v.weak|default(false) -%}
+      {{ __('Weak reference: compared with the newest version found in GLPI only. Never red for this reason.', 'softwaredeck') }}
+   {%- elseif v.source|default('') == 'endoflife' -%}
+      {{ __('Compared with endoflife.date', 'softwaredeck') }}: {{ v.cycle_latest ?? v.latest }}{% if v.ref_date|default(null) %} ({{ __('released', 'softwaredeck') }} {{ v.ref_date }}){% endif %}.
+   {%- endif -%}
+   {%- if v.age_days|default(null) is not null and v.status in ['outdated', 'security', 'eol'] %} {{ __('A newer version has been available for %d days.', 'softwaredeck')|format(v.age_days) }}{% endif -%}
+   {%- if v.rollout|default(false) %} {{ __('Still within the grace period of %d days: yellow.', 'softwaredeck')|format(report.grace_days|default(7)) }}{% endif -%}
+   {%- if v.evidence|default(null) == 'cve' %} {{ __('Red because of a known serious or actively exploited vulnerability of this version.', 'softwaredeck') }}
+   {%- elseif v.evidence|default(null) == 'age' %} {{ __('Red: security relevant product and the grace period is over.', 'softwaredeck') }}{% if v.age_days|default(null) is null %} {{ __('The source has no release date, so it counts as old (safe side).', 'softwaredeck') }}{% endif %}
+   {%- elseif v.evidence|default(null) == 'eol' %} {{ __('Red: the release line gets no more updates (end of life).', 'softwaredeck') }}{% endif -%}
+   {%- if v.no_red|default(false) %} {{ __('Possibly a correct Extended Stable installation: the vendor list has no data for that channel, so this is never red because of its age.', 'softwaredeck') }}{% endif -%}
+   {%- if v.reason|default('') == 'not_precise' %} {{ __('The version number is not precise enough for the vendor list.', 'softwaredeck') }}{% endif -%}
+   {%- if v.line_ended|default(false) %} {{ __('This release line gets no more updates (newest version of the line: %s). An update means changing to a newer line.', 'softwaredeck')|format(v.line_latest ?? '–') }}{% endif -%}
+   {%- if v.reason|default('') == 'pkg_no_data' %} {{ __('No verdict: Linux package without data of the distribution. A newer version elsewhere in GLPI may belong to another release and never reach this one.', 'softwaredeck') }}{% endif -%}
+   {%- if v.reason|default('') == 'name_line' %} {{ __('No verdict: the version does not fit the version line in the package name (e.g. an extension with its own version), so the data of that product does not apply.', 'softwaredeck') }}{% endif -%}
+   {%- if v.reason|default('') == 'os_release' %} {{ v.status == 'eol' ? __('%s gets no free security updates any more (since %s).', 'softwaredeck')|format(v.release ?? '', v.eol_from ?? '') : __('Operating system: %s gets security updates until %s.', 'softwaredeck')|format(v.release ?? '', v.eol_from ?? '') }}{% endif -%}
+   {%- if v.source|default('') == 'repo' and v.reason|default('') == 'repo_current' %} {{ __('Newest version in the package lists of %s (no security data for this package).', 'softwaredeck')|format(v.release ?? '') }}{% endif -%}
+   {%- if v.source|default('') == 'repo' and v.reason|default('') == 'repo_update' %} {{ __('The package lists of %s have a newer version: update to %s.', 'softwaredeck')|format(v.release ?? '', v.repo_newest ?? '') }} {{ __('Yellow, not red: there is no security data for this package.', 'softwaredeck') }}{% endif -%}
+   {%- if v.outside|default(false) %} {{ __('Not from the package lists of the release (installed by hand or from another source): compared with the newest version of this software in GLPI.', 'softwaredeck') }}{% endif -%}
+   {%- if v.reason|default('') == 'sury_current' %} {{ __('Newest version in the PHP repository of Ondřej Surý for %s.', 'softwaredeck')|format(v.sury_release ?? '') }}{% endif -%}
+   {%- if v.reason|default('') == 'sury_update' %} {{ __('The PHP repository of Ondřej Surý for %s has a newer version: update to %s.', 'softwaredeck')|format(v.sury_release ?? '', v.latest ?? '') }}{% endif -%}
+   {%- if v.reason|default('') == 'unreadable' %} {{ __('The version number cannot be read.', 'softwaredeck') }}{% endif -%}
+   {%- if v.exception|default(null) and v.status == 'accepted' %} {{ __('Accepted by an administrator until %s.', 'softwaredeck')|format(v.exception.until) }}{% endif -%}
+   {%- if v.reason|default('') == 'newer_than_stable' %} {{ __('Newer than the stable version (beta or dev channel).', 'softwaredeck') }}{% endif -%}
+   {%- if v.source|default('') == 'distro' -%}
+      {%- set st = v.distro_state|default('') -%}
+      {%- if st == 'ok' %} {{ __('All known security fixes of %s are installed.', 'softwaredeck')|format(v.release ?? '') }}{% if v.cve_open|default(0) > 0 %} {{ __('Open without a fix of the distribution', 'softwaredeck') }}: {{ v.cve_open }}.{% endif %}
+      {%- elseif st == 'missing' %} {{ __('%s has fixes that are not installed here: update to %s.', 'softwaredeck')|format(v.release ?? '', v.cve_update_to ?? '') }}
+      {%- elseif st == 'eol' %} {{ __('%s gets no free security updates any more (since %s).', 'softwaredeck')|format(v.release ?? '', v.eol_from ?? '') }}
+      {%- elseif st == 'pending' %} {{ __('The data of the distribution for this package is still being downloaded.', 'softwaredeck') }}
+      {%- elseif st == 'nodata' %} {{ __('No verdict: there is no data of the distribution for this package (can only be checked with distribution data).', 'softwaredeck') }}
+      {%- elseif st == 'release' %} {{ __('No verdict: no distribution data is downloaded for this release.', 'softwaredeck') }}
+      {%- elseif st == 'os' %} {{ __('No verdict: the operating system is unknown or not Debian, Ubuntu or Linux Mint.', 'softwaredeck') }}
+      {%- elseif st == 'esm' %} {{ __('Ubuntu Pro (ESM) package on a release without standard support: these fixes are not checked by the plugin.', 'softwaredeck') }}
+      {%- elseif st == 'repo_current' %} {{ __('Newest version in the package lists of %s (no security data for this package).', 'softwaredeck')|format(v.release ?? '') }}
+      {%- elseif st == 'repo_update' %} {{ __('The package lists of %s have a newer version: update to %s.', 'softwaredeck')|format(v.release ?? '', v.repo_newest ?? '') }}{% if v.repo_pocket|default('') == 's' %} {{ __('It comes from the security updates.', 'softwaredeck') }}{% endif %} {{ __('Yellow, not red: there is no security data for this package.', 'softwaredeck') }}
+      {%- elseif st == 'foreign' and v.distro_foreign|default('') == 'repo' %} {{ v.distro_from|default(null) ? __('This package comes from %s and is not in the package lists of %s.', 'softwaredeck')|format(v.distro_from, v.release ?? '') : __('This package is not in the package lists of %s (Ubuntu: main and universe are checked). It comes from another source, another release or a component that is not checked.', 'softwaredeck')|format(v.release ?? '') }} {{ __('The fix versions of this release do not apply to it, so no CVE verdict.', 'softwaredeck') }}{% if v.status == 'outdated' %} {{ __('It gets no security updates from this release: check whether it is still needed (apt autoremove / apt purge) or replace it.', 'softwaredeck') }}{% endif %}
+      {%- elseif st == 'foreign' %} {{ v.distro_from|default(null) ? __('This package comes from %s, not from %s (left over after an upgrade or from another source).', 'softwaredeck')|format(v.distro_from, v.release ?? '') : __('This package is not a package of %s (other version line or binary package; left over after an upgrade or from another source).', 'softwaredeck')|format(v.release ?? '') }} {{ __('The fix versions of this release do not apply to it, so no CVE verdict.', 'softwaredeck') }}{% if v.status == 'outdated' %} {{ __('It gets no security updates from this release: check whether it is still needed (apt autoremove / apt purge) or replace it.', 'softwaredeck') }}{% endif %}
+      {%- elseif st == 'nofit' %} {{ __('No verdict: the version %s cannot come from the source package %s (other version line, e.g. an extension of another project with the same name prefix). Its security data does not apply.', 'softwaredeck')|format(v.version ?? '', v.distro_source ?? '') }}
+      {%- elseif st == 'binver' %} {{ __('No verdict: this package has an own version number that cannot be compared with the fix version of the source package.', 'softwaredeck') }}
+      {%- elseif st == 'unreadable' %} {{ __('The version number cannot be read.', 'softwaredeck') }}
+      {%- elseif st == 'off' %} {{ __('No verdict: the check with distribution data is switched off in the settings.', 'softwaredeck') }}
+      {%- endif -%}
+      {%- if v.cve_unpublished|default(0) > 0 %} {{ __('%d fix(es) announced by the distribution are not yet in the package lists of the release (no "update missing" until they are published).', 'softwaredeck')|format(v.cve_unpublished) }}{% endif -%}
+      {%- if v.distro_source|default(null) and st in ['ok', 'missing', 'foreign', 'binver'] %} {{ __('Compared with the security data of the source package %s.', 'softwaredeck')|format(v.distro_source) }}{% endif -%}
+      {%- if v.evidence|default(null) == 'distro' %} {{ __('Red: a fix of the distribution with high or critical severity, or for an actively exploited vulnerability, is missing.', 'softwaredeck') }}
+      {%- elseif v.evidence|default(null) == 'os_eol' %} {{ __('Red: the operating system release is out of support.', 'softwaredeck') }}{% endif -%}
+      {%- if v.status == 'current_vuln' %} {{ __('An actively exploited vulnerability has no fix of the distribution yet.', 'softwaredeck') }}{% endif -%}
+   {%- endif -%}
+{% endmacro %}
+
+{# Source of the reference version of a software (overview "Latest" column, report) #}
+{% macro ref_source(item) %}
+   {%- if item.source == 'vendor' -%}
+      <span class="sd-tag sd-tag--vendor" title="{{ __('Official version list of the vendor', 'softwaredeck') }}: {{ item.ref_vendor }}, {{ item.ref_platform }}, {{ item.ref_full|default(false) ? __('rolled out to all users on', 'softwaredeck') : __('released', 'softwaredeck') }} {{ item.ref_date }}">{{ item.ref_vendor }}</span>
+   {%- elseif item.source == 'distro' -%}
+      <span class="sd-tag sd-tag--distro" title="{{ __('Debian / Ubuntu package: the reference is the fix version of each release (see the versions).', 'softwaredeck') }}">{{ __('per release', 'softwaredeck') }}</span>
+   {%- elseif item.source == 'inventory' -%}
+      <span class="sd-muted" title="{{ __('Weak reference: the newest version found in GLPI. It never makes anything red.', 'softwaredeck') }}">*</span>
+   {%- elseif item.ref_date|default(null) -%}
+      <span class="sd-muted" title="endoflife.date, {{ __('released', 'softwaredeck') }} {{ item.ref_date }}">ⓘ</span>
+   {%- endif -%}
+   {%- if item.rollout|default(0) > 0 %} <span class="sd-tag" title="{{ __('Installations with a newer version that is younger than the grace period of %d days: they stay yellow.', 'softwaredeck')|format(item.grace_days|default(7)) }}">↻ {{ item.rollout }}</span>{% endif -%}
+{% endmacro %}
+
+{% macro reference_note(report) %}
+   {%- import _self as m -%}
+   <span class="sd-tag" title="{{ __('Reference version and its source', 'softwaredeck') }}">{{ __('Reference', 'softwaredeck') }}: {{ report.latest ?? '–' }}</span> {{ m.ref_source(report) }}
+   {%- if report.product_source == 'builtin' -%}
+      <span class="sd-tag" title="{{ __('Built-in mapping: this package uses the upstream version numbers of this product.', 'softwaredeck') }}">{{ __('reference', 'softwaredeck') }}: {{ report.product_label }}</span>
+   {%- endif -%}
+   {%- if report.security_relevant -%}
+      <span class="sd-tag sd-tag--security" title="{{ __('Every newer version of this product ships security fixes: an outdated installation becomes a missing security update when the grace period is over.', 'softwaredeck') }}">{{ __('security relevant', 'softwaredeck') }}</span>
+   {%- endif -%}
+{% endmacro %}
+
+{% macro filter_chips(filters, options, report) %}
+   <div class="sd-chips">
+      <span class="sd-chip">{{ __('Software', 'softwaredeck') }}: <strong>{{ filters.software ?: __('(all)', 'softwaredeck') }}</strong></span>
+      <span class="sd-chip">{{ __('Status', 'softwaredeck') }}: <strong>{{ options.states[filters.stateId] ?? __('(all)', 'softwaredeck') }}</strong></span>
+      <span class="sd-chip">{{ __('Entity', 'softwaredeck') }}: <strong>{{ filters.entityId is null ? __('(all)', 'softwaredeck') : (options.entities[filters.entityId] ?? ('#' ~ filters.entityId)) }}</strong>{% if filters.entityId is not null %} <span class="sd-muted">({{ filters.withSubEntities ? __('with sub-entities', 'softwaredeck') : __('without sub-entities', 'softwaredeck') }})</span>{% endif %}</span>
+      <span class="sd-chip">{{ __('OS', 'softwaredeck') }}: <strong>{{ filters.os ?: (options.os[filters.osId] ?? __('(all)', 'softwaredeck')) }}</strong></span>
+      {% if filters.search|default('') %}<span class="sd-chip">{{ __('Search software', 'softwaredeck') }}: <strong>{{ filters.search }}</strong></span>{% endif %}
+      <span class="sd-chip">{{ __('Type', 'softwaredeck') }}: <strong>{{ options.types[filters.typeId] ?? __('(all)', 'softwaredeck') }}</strong></span>
+      <span class="sd-chip">{{ __('Minimum version', 'softwaredeck') }}: <strong>{{ filters.minVersion ?? __('auto (version check)', 'softwaredeck') }}</strong></span>
+      {% if report is not null %}
+         <span class="sd-chip">{{ __('Version check', 'softwaredeck') }}:
+            <strong>
+               {% if report.source|default('') == 'distro' %}{{ __('fix versions of the distribution (per release)', 'softwaredeck') }}{% elseif report.product %}endoflife.date/{{ report.product }}{% else %}{{ __('newest version in GLPI', 'softwaredeck') }}{% endif %}
+               {% if report.latest %} → {{ report.latest }}{% endif %}
+            </strong>
+         </span>
+      {% endif %}
+   </div>
+{% endmacro %}
+
+{# "as of" of the cached inventory totals #}
+{% macro totals_note(totals) %}
+   {%- if totals and totals.cached|default(false) -%}
+      · <span title="{{ __('The totals per software and version are kept for 5 minutes to make the page faster.', 'softwaredeck') }}">{{ __('Inventory totals as of', 'softwaredeck') }} {{ totals.as_of }}</span>
+      <a class="sd-link sd-noprint" href="{{ totals.refresh_url }}"><i class="ti ti-refresh" aria-hidden="true"></i> {{ __('read again', 'softwaredeck') }}</a>
+   {%- endif -%}
+{% endmacro %}
+
+{# CISA due date of an actively exploited CVE, red when it has passed #}
+{% macro kev_due(date, today) %}
+   {%- if date -%}
+      <div class="sd-kevdue{{ today and date < today ? ' sd-kevdue--over' : '' }}" title="{{ __('Due date of CISA for this actively exploited vulnerability (US federal agencies must fix it by then, BOD 22-01). A good deadline for everybody.', 'softwaredeck') }}">{{ today and date < today ? __('overdue since', 'softwaredeck') : __('fix by', 'softwaredeck') }} {{ date }}</div>
+   {%- endif -%}
+{% endmacro %}

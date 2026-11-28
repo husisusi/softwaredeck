@@ -1,0 +1,31 @@
+{% import '@softwaredeck/partials/macros.html.twig' as sd %}
+<!DOCTYPE html>
+<html lang="{{ lang|default('en') }}">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="robots" content="noindex, nofollow">
+   <title>{{ __('Software report', 'softwaredeck') }}: {{ report.name }}</title>
+   <link rel="stylesheet" href="{{ css_url }}">
+   <style>
+      {{ source('@softwaredeck/partials/print.css')|raw }}
+   </style>
+</head>
+<body class="sd-print">
+   <div class="sd-toolbar sd-noprint">
+      <button type="button" id="sd-print-btn">{{ __('Save as PDF / print', 'softwaredeck') }}</button>
+      <span>{{ __('Tip: choose "Save as PDF" as printer.', 'softwaredeck') }}</span>
+   </div>
+   <div class="sd-page">
+      <h1 class="sd-title">{{ __('Software report', 'softwaredeck') }}: {{ report.name }}</h1>
+      <div class="sd-subtitle">
+         {{ __('As of', 'softwaredeck') }} {{ generated_at }} · {{ report.computers }} {{ __('computers', 'softwaredeck') }} · {{ report.installations }} {{ __('installations', 'softwaredeck') }}
+         {% if user %} · {{ __('created by', 'softwaredeck') }} {{ user }}{% endif %}
+      </div>
+      {{ sd.filter_chips(filters, options, report) }}
+      {% include '@softwaredeck/partials/report_body.html.twig' with {print_mode: true} %}
+      {% include '@softwaredeck/partials/eol_status.html.twig' %}
+   </div>
+   <script src="{{ js_url }}"></script>
+</body>
+</html>

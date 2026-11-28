@@ -1,0 +1,369 @@
+<div class="sd-page sd-config">
+   {% include '@softwaredeck/partials/feed_banner.html.twig' %}
+
+   <div class="sd-head">
+      <div>
+         <a class="sd-back" href="{{ sd_urls.overview }}"><i class="ti ti-arrow-left" aria-hidden="true"></i> {{ __('Software versions', 'softwaredeck') }}</a>
+         <h1 class="sd-title"><i class="ti ti-settings" aria-hidden="true"></i> {{ __('Settings', 'softwaredeck') }}</h1>
+         <div class="sd-subtitle">{{ __('Stored in the plugin data folder, not in the GLPI database.', 'softwaredeck') }}</div>
+      </div>
+   </div>
+
+   <form method="post" action="{{ sd_urls.config }}">
+      {% if csrf_value|default(null) %}<input type="hidden" name="_glpi_csrf_token" value="{{ csrf_value }}">{% endif %}
+      <div class="sd-config-grid">
+         <section class="sd-card">
+            <h2 class="sd-card__title">{{ __('Vulnerabilities with CVSS score (NVD)', 'softwaredeck') }}</h2>
+            <label class="form-check">
+               <input class="form-check-input" type="checkbox" name="nvd_check" value="1" {{ settings.nvd_check ? 'checked' : '' }}>
+               <span class="form-check-label">{{ __('Check installed versions exactly against the National Vulnerability Database', 'softwaredeck') }}</span>
+            </label>
+            <p class="sd-muted">
+               {{ __('The public data of the products below is downloaded step by step in the background while a plugin page is open (first time about 20–30 minutes, then daily only the changes). Only product names of this list are requested, never anything from your inventory. Matching happens on your server.', 'softwaredeck') }}
+            </p>
+            <details class="mb-2">
+               <summary>{{ __('Products checked by default', 'softwaredeck') }} ({{ nvd_catalog|length }})</summary>
+               <p class="sd-muted">{{ nvd_catalog|join(', ') }}</p>
+            </details>
+            <label class="sd-field">
+               <span>{{ __('Only vulnerabilities published in the last (days)', 'softwaredeck') }}</span>
+               <input type="number" class="form-control" name="nvd_window_days" min="30" max="3650" value="{{ settings.nvd_window_days }}">
+            </label>
+            <p class="sd-muted mt-2">
+               {{ __('Own products, one per line: regular expression => NVD name "vendor:product" (as in the CPE name, lower case). Example:', 'softwaredeck') }}
+               <code>^Foo Bar =&gt; foo:foo_bar</code> · <code>^Notepad\+\+ =&gt; notepad-plus-plus:notepad++</code>
+            </p>
+            <textarea class="form-control" name="nvd_products" rows="4" spellcheck="false">{% for m in settings.nvd_products %}{{ m.pattern }} => {{ m.cpe }}{{ not loop.last ? "\n" : '' }}{% endfor %}</textarea>
+            <p class="sd-footnote">
+               {% if nvd_status.fetched_at > 0 %}
+                  {{ nvd_status.records }} CVE, {{ nvd_status.loaded }} / {{ nvd_status.required }} {{ __('products', 'softwaredeck') }}, {{ __('as of', 'softwaredeck') }} {{ nvd_status.fetched_at|date('Y-m-d H:i') }}.
+               {% elseif nvd_status.pending %}
+                  {{ __('Download running in the background.', 'softwaredeck') }}
+                  {% if nvd_status.jobs_total > 0 %}({{ nvd_status.jobs_done }} / {{ nvd_status.jobs_total }}){% endif %}
+               {% else %}
+                  {{ __('NVD data not loaded yet.', 'softwaredeck') }}
+               {% endif %}
+               {% if nvd_status.skipped %}<br>{{ __('Skipped (unknown to the NVD):', 'softwaredeck') }} {{ nvd_status.skipped|join(', ') }}{% endif %}
+               {% if nvd_status.last_error %}<br><span class="sd-text-danger">{{ __('Last download failed:', 'softwaredeck') }} {{ nvd_status.last_error }}</span>{% endif %}
+            </p>
+            <button type="submit" name="refresh_nvd" value="1" class="btn btn-outline-secondary btn-sm mt-2" formnovalidate>
+               <i class="ti ti-refresh" aria-hidden="true"></i> {{ __('Update NVD data now', 'softwaredeck') }}
+            </button>
+            <p class="sd-footnote sd-nvd-notice">This product uses the NVD API but is not endorsed or certified by the NVD.</p>
+            <hr>
+            <label class="form-check" id="sd-cna">
+               <input class="form-check-input" type="checkbox" name="cna_check" value="1" {{ settings.cna_check ? 'checked' : '' }}>
+               <span class="form-check-label">{{ __('Use the versions of the CVE record (CNA / CISA) when the NVD has none', 'softwaredeck') }}</span>
+            </label>
+            <p class="sd-muted">
+               {{ __('Since 2026 the NVD adds no version data to many new CVEs. For the products below the plugin then reads the affected versions from the CVE record of the publisher (CVE program, github.com/CVEProject/cvelistV5). Requests: NVD keyword search with the fixed product word and the CVE record by its CVE id - never anything from your inventory. As soon as the NVD has version data for a CVE, only the NVD counts.', 'softwaredeck') }}
+            </p>
+            <p class="sd-muted"><strong>{{ __('Products', 'softwaredeck') }}:</strong> {{ cna_products|join(', ') }}</p>
+            <p class="sd-footnote">
+               {% if cna_status.discovered_at > 0 %}
+                  {{ cna_status.cves }} CVE {{ __('without NVD versions', 'softwaredeck') }}, {{ cna_status.usable }} {{ __('with versions of the CVE record', 'softwaredeck') }}, {{ __('as of', 'softwaredeck') }} {{ cna_status.discovered_at|date('Y-m-d H:i') }}.
+               {% elseif cna_status.pending %}
+                  {{ __('Download running in the background.', 'softwaredeck') }}{% if cna_status.total > 0 %} ({{ cna_status.done }} / {{ cna_status.total }}){% endif %}
+               {% else %}
+                  {{ __('Not loaded yet.', 'softwaredeck') }}
+               {% endif %}
+               {% if cna_status.last_error %}<br><span class="sd-text-danger">{{ __('Last download failed:', 'softwaredeck') }} {{ cna_status.last_error }}</span>{% endif %}
+               <br>{% for u in cna_urls %}<code>{{ u }}</code>{{ not loop.last ? ' · ' : '' }}{% endfor %}
+            </p>
+         </section>
+
+         <section class="sd-card">
+            <h2 class="sd-card__title">{{ __('Display of critical vulnerabilities', 'softwaredeck') }}</h2>
+            <label class="form-check">
+               <input class="form-check-input" type="checkbox" name="cve_blink" value="1" {{ settings.cve_blink ? 'checked' : '' }}>
+               <span class="form-check-label">{{ __('Critical vulnerabilities (CVSS 9.0–10.0) pulse gently', 'softwaredeck') }}</span>
+            </label>
+            <p class="sd-muted">
+               {{ __('Critical scores are always shown as black badges with the word "Critical". The pulsing is slow (no flashing), is switched off automatically for people who chose "reduce motion" in their system, and is never used in print or PDF.', 'softwaredeck') }}
+            </p>
+            <label class="form-check mt-2">
+               <input class="form-check-input" type="checkbox" name="epss_check" value="1" {{ settings.epss_check ? 'checked' : '' }}>
+               <span class="form-check-label">{{ __('Show the exploit probability (EPSS)', 'softwaredeck') }}</span>
+            </label>
+            <p class="sd-muted">
+               {{ __('EPSS (FIRST.org) estimates how likely a vulnerability is exploited in the next 30 days. The public daily file is downloaded once a day.', 'softwaredeck') }}
+            </p>
+            <p class="sd-footnote">
+               {% if epss_status.fetched_at > 0 %}
+                  {{ epss_status.count }} CVE ≥ 1 %, {{ __('as of', 'softwaredeck') }} {{ epss_status.fetched_at|date('Y-m-d H:i') }}.
+               {% else %}
+                  {{ __('EPSS exploit probability not loaded yet.', 'softwaredeck') }}
+               {% endif %}
+               {% if epss_status.last_error %}<span class="sd-text-danger">{{ __('Last download failed:', 'softwaredeck') }} {{ epss_status.last_error }}</span>{% endif %}
+            </p>
+            <button type="submit" name="refresh_epss" value="1" class="btn btn-outline-secondary btn-sm mt-2" formnovalidate>
+               <i class="ti ti-refresh" aria-hidden="true"></i> {{ __('Download EPSS data now', 'softwaredeck') }}
+            </button>
+         </section>
+
+         <section class="sd-card">
+            <h2 class="sd-card__title">{{ __('Exclude updates, KBs and noise', 'softwaredeck') }}</h2>
+            <p class="sd-muted">
+               {{ __('One regular expression per line, case-insensitive, matched against the software name. Lines starting with # are ignored.', 'softwaredeck') }}
+            </p>
+            <textarea class="form-control" name="exclude_patterns" rows="14" spellcheck="false">{{ settings.exclude_patterns|join("\n") }}</textarea>
+            <div class="mt-2 d-flex gap-2">
+               <button type="submit" name="reset_patterns" value="1" class="btn btn-ghost-secondary btn-sm">{{ __('Restore defaults', 'softwaredeck') }}</button>
+            </div>
+         </section>
+
+         <section class="sd-card">
+            <h2 class="sd-card__title">{{ __('Security relevant software', 'softwaredeck') }}</h2>
+            <p class="sd-muted">
+               {{ __('For these products every newer version ships security fixes. An outdated installation turns red ("security update missing") when the newer version comes from a reliable source (vendor list or endoflife.date) and the grace period is over. One regular expression per line.', 'softwaredeck') }}
+            </p>
+            <textarea class="form-control" name="security_patterns" rows="8" spellcheck="false">{{ settings.security_patterns|join("\n") }}</textarea>
+         </section>
+
+         <section class="sd-card sd-card--wide">
+            <h2 class="sd-card__title">{{ __('Rating rules and vendor version lists', 'softwaredeck') }}</h2>
+            <p class="sd-muted">
+               {{ __('No verdict without evidence: red only for end of life, below the minimum version, a known serious or actively exploited vulnerability of exactly this version, or a newer version from a reliable source after the grace period. The newest version found in GLPI is only a weak reference (marked *) and never makes anything red.', 'softwaredeck') }}
+            </p>
+            <label class="sd-field">
+               <span>{{ __('Grace period for updates (days)', 'softwaredeck') }}</span>
+               <input type="number" class="form-control" name="grace_days" min="0" max="60" value="{{ settings.grace_days }}">
+            </label>
+            <p class="sd-muted">{{ __('Updates need some days to reach every computer. During this time an outdated installation stays yellow ("rollout"). A known serious vulnerability of the installed version makes it red at once.', 'softwaredeck') }}</p>
+            <label class="form-check">
+               <input class="form-check-input" type="checkbox" name="vendor_check" value="1" {{ settings.vendor_check ? 'checked' : '' }}>
+               <span class="form-check-label">{{ __('Use the official version lists of Google (Chrome) and Microsoft (Edge)', 'softwaredeck') }}</span>
+            </label>
+            <p class="sd-muted">
+               {{ __('Only these fixed public lists are downloaded, once a day, in the background; nothing from GLPI is sent. They know every build, platform and channel (incl. Extended Stable), so parallel builds such as 158.0.8127.88 and .89 count as the same release.', 'softwaredeck') }}
+            </p>
+            <div class="table-responsive">
+               <table class="table table-sm sd-table">
+                  <thead>
+                     <tr>
+                        <th>{{ __('Product', 'softwaredeck') }}</th>
+                        <th>{{ __('Platform', 'softwaredeck') }}</th>
+                        <th>{{ __('Channel', 'softwaredeck') }}</th>
+                        <th>{{ __('Newest version', 'softwaredeck') }}</th>
+                        <th>{{ __('Released', 'softwaredeck') }}</th>
+                        <th>{{ __('Downloaded', 'softwaredeck') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for l in vendor_lists %}
+                        <tr>
+                           <td title="{{ l.url }}">{{ l.product }}</td>
+                           <td>{{ l.platform }}</td>
+                           <td>{{ l.channel }}</td>
+                           <td>{{ l.version ?? '–' }}</td>
+                           <td>{{ l.date ?? '–' }}</td>
+                           <td>
+                              {{ l.fetched_at > 0 ? l.fetched_at|date('Y-m-d H:i') : '–' }}
+                              {% if l.last_error %}<span class="sd-text-danger">{{ l.last_error }}</span>{% endif %}
+                           </td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            <p class="sd-footnote">
+               {{ __('Lists whose newest release is older than 45 days are not used (the vendor data would be out of date).', 'softwaredeck') }}
+               {% for u in vendor_urls %}<br><code>{{ u }}</code>{% endfor %}
+            </p>
+            <button type="submit" name="refresh_vendor" value="1" class="btn btn-outline-secondary btn-sm mt-2" formnovalidate>
+               <i class="ti ti-refresh" aria-hidden="true"></i> {{ __('Download vendor version lists now', 'softwaredeck') }}
+            </button>
+         </section>
+
+         <section class="sd-card sd-card--wide" id="sd-distro">
+            <h2 class="sd-card__title">{{ __('Debian / Ubuntu packages (distribution data)', 'softwaredeck') }}</h2>
+            <p class="sd-muted">
+               {{ __('Debian and Ubuntu fix security problems by back-porting the patch into the old version ("1:8.9p1-3ubuntu0.18" is OpenSSH 8.9p1 with all fixes). Such packages are therefore never compared with upstream versions, endoflife.date or NVD version ranges, but only with the fix versions of the distribution itself (Ubuntu CVE tracker, Debian security tracker, via api.osv.dev), per release of each computer. Linux Mint uses the data of its Ubuntu base.', 'softwaredeck') }}
+            </p>
+            <label class="form-check">
+               <input class="form-check-input" type="checkbox" name="distro_check" value="1" {{ settings.distro_check ? 'checked' : '' }}>
+               <span class="form-check-label">{{ __('Rate Debian / Ubuntu packages with the fix versions of the distribution', 'softwaredeck') }}</span>
+            </label>
+            <p class="sd-muted">
+               {{ __('Only fixed package names of the plugin and fixed release names are sent (no versions, nothing from GLPI). Packages without data stay grey: "can only be checked with distribution data".', 'softwaredeck') }}
+            </p>
+            <p>
+               <strong>{{ __('Releases', 'softwaredeck') }}:</strong> {{ distro_releases|join(', ') }}
+               · {{ distro_sources }} {{ __('source packages', 'softwaredeck') }}
+            </p>
+            {% if osv_status.fetched_at > 0 %}
+               <p>
+                  {{ __('As of', 'softwaredeck') }} {{ osv_status.fetched_at|date('Y-m-d H:i') }}:
+                  {{ osv_status.pairs }} {{ __('packages with data', 'softwaredeck') }}, {{ osv_status.cves }} CVE,
+                  {{ osv_status.checked }} / {{ osv_status.pairs_total }} {{ __('checked', 'softwaredeck') }}{% if osv_status.skipped > 0 %}, {{ osv_status.skipped }} {{ __('skipped', 'softwaredeck') }}{% endif %}.
+               </p>
+            {% elseif osv_status.pending %}
+               <p>{{ __('The data is being downloaded in the background while a page of the plugin is open.', 'softwaredeck') }}{% if osv_status.total > 0 %} ({{ osv_status.done }} / {{ osv_status.total }}){% endif %}</p>
+            {% else %}
+               <p class="sd-muted">{{ __('No distribution data loaded yet.', 'softwaredeck') }}</p>
+            {% endif %}
+            {% if osv_status.last_error %}<p class="sd-text-danger">{{ __('Last download failed:', 'softwaredeck') }} {{ osv_status.last_error }}</p>{% endif %}
+            <p class="sd-footnote">{% for u in osv_urls %}<code>{{ u }}</code>{{ not loop.last ? ' · ' : '' }}{% endfor %}</p>
+
+            <h3 class="h4 mt-3">{{ __('Package lists of the releases (apt)', 'softwaredeck') }}</h3>
+            <label class="form-check">
+               <input class="form-check-input" type="checkbox" name="apt_check" value="1" {{ settings.apt_check ? 'checked' : '' }}>
+               <span class="form-check-label">{{ __('Compare with the package lists of the release (like "apt list --upgradable")', 'softwaredeck') }}</span>
+            </label>
+            <p class="sd-muted">
+               {{ __('The plugin downloads the same package lists a server gets with "apt update" (release, updates and security, amd64; Ubuntu main and universe, Debian main; PHP by Ondřej Surý). Then "security update missing" is only shown when the archive of the release really offers the fixed version, packages from another release are recognised exactly, and packages without security data are compared with the newest version of their release. Nothing from GLPI is sent: only fixed files are requested. The lists are checked with the SHA-256 values of the InRelease file (HTTPS); the PGP signature itself is not checked.', 'softwaredeck') }}
+            </p>
+            {% if apt_status.enabled %}
+               {% for eco, e in apt_status.ecos %}
+                  {% if loop.first %}<ul class="mb-2">{% endif %}
+                  <li>{{ eco|replace({':LTS': ' LTS', ':': ' '}) }}:
+                     {% if e.at > 0 %}{{ e.packages }} {{ __('packages', 'softwaredeck') }}{% if e.sury > 0 %}, {{ e.sury }} {{ __('from Sury', 'softwaredeck') }}{% endif %}{% if not e.complete %} <span class="sd-text-warning">({{ __('incomplete', 'softwaredeck') }})</span>{% endif %}{% else %}<span class="sd-muted">{{ __('not loaded yet', 'softwaredeck') }}</span>{% endif %}
+                  </li>
+                  {% if loop.last %}</ul>{% endif %}
+               {% endfor %}
+               <p>
+                  {% if apt_status.fetched_at > 0 %}{{ __('As of', 'softwaredeck') }} {{ apt_status.fetched_at|date('Y-m-d H:i') }} · {% endif %}
+                  {{ apt_status.lists }} {{ __('lists', 'softwaredeck') }}, {{ (apt_status.disk / 1048576)|round(1) }} MB
+                  {% if apt_status.pending and apt_status.total > 0 %} · {{ __('loading', 'softwaredeck') }} ({{ apt_status.done }} / {{ apt_status.total }}){% endif %}
+               </p>
+               {% if apt_status.last_error %}<p class="sd-text-danger">{{ __('Last download failed:', 'softwaredeck') }} {{ apt_status.last_error }}</p>{% endif %}
+            {% endif %}
+            <p class="sd-footnote">{% for h in apt_hosts %}<code>{{ h }}</code>{{ not loop.last ? ' · ' : '' }}{% endfor %}</p>
+            <button type="submit" name="refresh_distro" value="1" class="btn btn-outline-secondary btn-sm mt-2" formnovalidate>
+               <i class="ti ti-refresh" aria-hidden="true"></i> {{ __('Check the distribution data now', 'softwaredeck') }}
+            </button>
+         </section>
+
+         <section class="sd-card" id="sd-tabs">
+            <h2 class="sd-card__title">{{ __('Tabs and speed', 'softwaredeck') }}</h2>
+            <label class="form-check">
+               <input class="form-check-input" type="checkbox" name="item_tabs" value="1" {{ settings.item_tabs ? 'checked' : '' }}>
+               <span class="form-check-label">{{ __('Show the tab "Softwaredeck" on software and computers', 'softwaredeck') }}</span>
+            </label>
+            <p class="sd-muted">{{ __('Read only. On a software: rating of its versions and the computers that need an update. On a computer: its programs that need an update. Same rights as the report (Software: read; computer names only with Computer: read).', 'softwaredeck') }}</p>
+            <label class="form-check">
+               <input class="form-check-input" type="checkbox" name="inventory_cache" value="1" {{ settings.inventory_cache ? 'checked' : '' }}>
+               <span class="form-check-label">{{ __('Keep the inventory totals for 5 minutes (faster pages)', 'softwaredeck') }}</span>
+            </label>
+            <p class="sd-muted">{{ __('Only totals per software, version and operating system are kept, in the protected data folder of the plugin, separately for every set of entities. Pages show their "as of" time and a link to read the database again. Saving the settings empties this cache.', 'softwaredeck') }}</p>
+         </section>
+
+         <section class="sd-card">
+            <h2 class="sd-card__title">{{ __('Currently hidden software', 'softwaredeck') }}</h2>
+            <p class="sd-muted">{{ excluded_total }} {{ __('hidden', 'softwaredeck') }} · {{ kept_total }} {{ __('shown', 'softwaredeck') }}</p>
+            <ul class="sd-list">
+               {% for name in excluded %}<li>{{ name }}</li>{% endfor %}
+            </ul>
+            {% if excluded_total > excluded|length %}<p class="sd-footnote">… {{ excluded_total - excluded|length }} {{ __('more', 'softwaredeck') }}</p>{% endif %}
+         </section>
+
+         <section class="sd-card">
+            <h2 class="sd-card__title">{{ __('Match software to endoflife.date', 'softwaredeck') }}</h2>
+            <label class="form-check">
+               <input class="form-check-input" type="checkbox" name="auto_match_products" value="1" {{ settings.auto_match_products ? 'checked' : '' }}>
+               <span class="form-check-label">{{ __('Match automatically by name', 'softwaredeck') }}</span>
+            </label>
+            <p class="sd-muted">{{ __('Manual mappings, one per line: regular expression => product. They win over the automatic match. Example:', 'softwaredeck') }}
+               <code>^Mozilla Firefox.*ESR =&gt; firefox</code></p>
+            <textarea class="form-control" name="product_mappings" rows="8" spellcheck="false">{% for m in settings.product_mappings %}{{ m.pattern }} => {{ m.product }}{{ not loop.last ? "\n" : '' }}{% endfor %}</textarea>
+         </section>
+
+         <section class="sd-card">
+            <h2 class="sd-card__title">{{ __('Lifecycle data and inventory', 'softwaredeck') }}</h2>
+            <label class="form-check">
+               <input class="form-check-input" type="checkbox" name="online_lookup" value="1" {{ settings.online_lookup ? 'checked' : '' }}>
+               <span class="form-check-label">{{ __('Allow downloads of public data (endoflife.date, NVD, EPSS, CISA, Google, Microsoft)', 'softwaredeck') }}</span>
+            </label>
+            <p class="sd-muted">
+               {{ __('The plugin contacts ONLY these servers (fixed list in the code), over HTTPS, and sends no inventory data. If you use a firewall, allow:', 'softwaredeck') }}
+               {% for h in nvd_hosts %}<code>{{ h }}</code>{{ not loop.last ? ', ' : '' }}{% endfor %}.
+               {{ __('Lifecycle data URL:', 'softwaredeck') }} <code>{{ api_url }}</code>
+            </p>
+            <label class="sd-field">
+               <span>{{ __('Inventory is "too old" after (days)', 'softwaredeck') }}</span>
+               <input type="number" class="form-control" name="inventory_max_age_days" min="1" max="3650" value="{{ settings.inventory_max_age_days }}">
+            </label>
+            {% include '@softwaredeck/partials/eol_status.html.twig' with {nvd_status: null, epss_status: null, kev_status: null, vendor_status: null} %}
+            <button type="submit" name="refresh_eol" value="1" class="btn btn-outline-secondary btn-sm mt-2" formnovalidate>
+               <i class="ti ti-refresh" aria-hidden="true"></i> {{ __('Download lifecycle data now', 'softwaredeck') }}
+            </button>
+         </section>
+
+         <section class="sd-card">
+            <h2 class="sd-card__title">{{ __('Actively exploited vulnerabilities (CISA KEV)', 'softwaredeck') }}</h2>
+            <label class="form-check">
+               <input class="form-check-input" type="checkbox" name="cve_check" value="1" {{ settings.cve_check ? 'checked' : '' }}>
+               <span class="form-check-label">{{ __('Mark software with actively exploited vulnerabilities (CVE)', 'softwaredeck') }}</span>
+            </label>
+            <p class="sd-muted">
+               {{ __('The complete public catalogue is downloaded once a day, no inventory data is sent:', 'softwaredeck') }}
+               {% for u in kev_urls %}<br><code>{{ u }}</code>{% endfor %}
+            </p>
+            <label class="sd-field">
+               <span>{{ __('Only vulnerabilities added in the last (days)', 'softwaredeck') }}</span>
+               <input type="number" class="form-control" name="cve_window_days" min="30" max="3650" value="{{ settings.cve_window_days }}">
+            </label>
+            <p class="sd-muted mt-2">{{ __('Manual mappings, one per line: regular expression => KEV product name. Example:', 'softwaredeck') }}
+               <code>^Java \d+ Update =&gt; Java SE</code></p>
+            <textarea class="form-control" name="cve_mappings" rows="4" spellcheck="false">{% for m in settings.cve_mappings %}{{ m.pattern }} => {{ m.product }}{{ not loop.last ? "\n" : '' }}{% endfor %}</textarea>
+            <p class="sd-footnote">
+               {% if kev_status.fetched_at > 0 %}
+                  {{ kev_status.count }} {{ __('entries', 'softwaredeck') }}, {{ __('as of', 'softwaredeck') }} {{ kev_status.fetched_at|date('Y-m-d H:i') }}.
+               {% else %}
+                  {{ __('CISA KEV catalogue not loaded yet.', 'softwaredeck') }}
+               {% endif %}
+               {% if kev_status.last_error %}<span class="sd-text-danger">{{ __('Last download failed:', 'softwaredeck') }} {{ kev_status.last_error }}</span>{% endif %}
+            </p>
+            <button type="submit" name="refresh_kev" value="1" class="btn btn-outline-secondary btn-sm mt-2" formnovalidate>
+               <i class="ti ti-refresh" aria-hidden="true"></i> {{ __('Download KEV catalogue now', 'softwaredeck') }}
+            </button>
+         </section>
+      </div>
+
+      <div class="mt-3">
+         <button type="submit" name="save" value="1" class="btn btn-primary"><i class="ti ti-device-floppy" aria-hidden="true"></i> {{ __('Save', 'softwaredeck') }}</button>
+      </div>
+   </form>
+
+   <section class="sd-card">
+      <h2 class="sd-card__title">{{ __('Accepted risks (exceptions)', 'softwaredeck') }} <span class="sd-muted">({{ exceptions|length }})</span></h2>
+      <p class="sd-muted">{{ __('Created in the report of a software ("Accept risk…"). At most 180 days; never valid for actively exploited vulnerabilities; void when a more serious vulnerability appears. Expired exceptions have no effect and are removed after 90 days.', 'softwaredeck') }}</p>
+      {% if exceptions is empty %}
+         <p class="sd-muted">{{ __('No exceptions.', 'softwaredeck') }}</p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm sd-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Software', 'softwaredeck') }}</th>
+                     <th>{{ __('Version', 'softwaredeck') }}</th>
+                     <th>{{ __('Reason', 'softwaredeck') }}</th>
+                     <th>{{ __('Valid until', 'softwaredeck') }}</th>
+                     <th>{{ __('By', 'softwaredeck') }}</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for e in exceptions %}
+                     <tr>
+                        <td>{{ e.software }}</td>
+                        <td>{{ e.version == '*' ? __('all versions', 'softwaredeck') : e.version }}</td>
+                        <td>{{ e.reason }}</td>
+                        <td class="sd-nowrap">{{ e.until }}{% if e.until < today %} <span class="sd-badge sd-badge--secondary">{{ __('expired', 'softwaredeck') }}</span>{% endif %}</td>
+                        <td>{{ e.user }} <span class="sd-muted">{{ e.created }}</span></td>
+                        <td>
+                           <form method="post" action="{{ sd_urls.exception_delete }}">
+                              {% if csrf_value|default(null) %}<input type="hidden" name="_glpi_csrf_token" value="{{ csrf_value }}">{% endif %}
+                              <input type="hidden" name="id" value="{{ e.id }}">
+                              <input type="hidden" name="back" value="config">
+                              <button type="submit" class="btn btn-outline-danger btn-sm">{{ __('Remove', 'softwaredeck') }}</button>
+                           </form>
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </section>
+</div>

@@ -1,0 +1,193 @@
+{# CVE view: every CVE found in the inventory, search one CVE or words. #}
+{% import '@softwaredeck/partials/macros.html.twig' as sd %}
+{% set blink = sd_blink|default(false) %}
+{% set kinds = {
+   'nvd': 'NVD',
+   'cna': 'CNA',
+   'adp': 'CISA',
+   'distro': __('Distribution', 'softwaredeck'),
+   'hint': __('KEV (name only)', 'softwaredeck'),
+} %}
+
+<div class="sd-page">
+   {% include '@softwaredeck/partials/feed_banner.html.twig' %}
+
+   <div class="sd-head">
+      <div>
+         <a class="sd-back" href="{{ sd_urls.overview }}"><i class="ti ti-arrow-left" aria-hidden="true"></i> {{ __('All software', 'softwaredeck') }}</a>
+         <h1 class="sd-title"><i class="ti ti-shield-search" aria-hidden="true"></i> {{ __('Vulnerabilities (CVE)', 'softwaredeck') }}</h1>
+         <div class="sd-subtitle">{{ __('Every CVE the plugin found in your inventory, worst first. Search a CVE number to see which software and how many computers it affects.', 'softwaredeck') }} {{ sd.totals_note(totals|default(null)) }}</div>
+      </div>
+   </div>
+
+   {# CVE search: own small form; the filters (entity, OS ...) are kept as hidden fields #}
+   <form method="get" action="{{ sd_urls.cves }}" class="sd-card sd-cvesearch" role="search">
+      {% for k, v in filter_query %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+      <label class="sd-cvesearch__q">
+         <span class="sd-sr">{{ __('Search CVE', 'softwaredeck') }}</span>
+         <i class="ti ti-search" aria-hidden="true"></i>
+         <input type="search" class="form-control form-control-lg" name="q" value="{{ q }}" maxlength="100" autofocus
+                placeholder="{{ __('CVE-2026-1234, openssh, remote code execution …', 'softwaredeck') }}"
+                title="{{ __('A CVE number, or words of the description or the software name (all must match, -word excludes).', 'softwaredeck') }}">
+      </label>
+      <select class="form-select" name="sev" aria-label="{{ __('Severity', 'softwaredeck') }}">
+         <option value="">{{ __('Every severity', 'softwaredeck') }}</option>
+         {% for s, label in {'critical': __('Critical only', 'softwaredeck'), 'high': __('High or worse', 'softwaredeck'), 'medium': __('Medium or worse', 'softwaredeck')} %}
+            <option value="{{ s }}" {{ sev == s ? 'selected' : '' }}>{{ label }}</option>
+         {% endfor %}
+      </select>
+      <label class="form-check sd-cvesearch__kev">
+         <input class="form-check-input" type="checkbox" name="kev" value="1" {{ kev ? 'checked' : '' }}>
+         <span class="form-check-label">{{ __('Actively exploited only', 'softwaredeck') }}</span>
+      </label>
+      <button type="submit" class="btn btn-primary"><i class="ti ti-search" aria-hidden="true"></i> {{ __('Search', 'softwaredeck') }}</button>
+   </form>
+
+   <div class="sd-kpis">
+      {{ sd.kpi(__('CVEs in the inventory', 'softwaredeck'), counts.all, null, null) }}
+      {{ sd.kpi(__('Exploited vulnerabilities', 'softwaredeck'), counts.kev, __('actively exploited (CISA KEV)', 'softwaredeck'), counts.kev > 0 ? 'cve' : 'success') }}
+      {{ sd.kpi(__('Critical vulnerabilities', 'softwaredeck'), counts.critical, __('CVSS 9.0 or higher', 'softwaredeck'), counts.critical > 0 ? 'critical' : 'success') }}
+      {{ sd.kpi(__('High', 'softwaredeck'), counts.high, __('CVSS 7.0 to 8.9', 'softwaredeck'), counts.high > 0 ? 'danger' : 'success') }}
+   </div>
+
+   {% if cve_query %}
+      {# one CVE: details #}
+      <section class="sd-card sd-cvedetail">
+         <div class="sd-card__titlebar">
+            <h2 class="sd-card__title">{{ cve_query }}</h2>
+            <span class="sd-cvedetail__links">
+               <a class="sd-link" href="https://nvd.nist.gov/vuln/detail/{{ cve_query|url_encode }}" target="_blank" rel="noopener noreferrer">NVD <i class="ti ti-external-link" aria-hidden="true"></i></a>
+               <a class="sd-link" href="https://ubuntu.com/security/{{ cve_query|url_encode }}" target="_blank" rel="noopener noreferrer">Ubuntu <i class="ti ti-external-link" aria-hidden="true"></i></a>
+               <a class="sd-link" href="https://security-tracker.debian.org/tracker/{{ cve_query|url_encode }}" target="_blank" rel="noopener noreferrer">Debian <i class="ti ti-external-link" aria-hidden="true"></i></a>
+            </span>
+         </div>
+         {% if detail is null %}
+            <p class="sd-text-success"><strong>{{ __('No software in your inventory is affected by this CVE, as far as the data of the plugin goes.', 'softwaredeck') }}</strong></p>
+            <p class="sd-muted">{{ __('Checked: version-exact NVD / vendor data, CISA KEV and the Debian / Ubuntu fix data of the software in the plugin catalogue. Software outside these sources cannot be judged - "not found" is not a proof.', 'softwaredeck') }}</p>
+         {% else %}
+            <div class="sd-cvedetail__facts">
+               <div><span class="sd-muted">{{ __('Severity', 'softwaredeck') }}</span> {% if detail.score is not null %}{{ sd.cvss(detail.score, detail.severity, blink) }}{% elseif detail.severity %}{{ sd.sev_label(detail.severity) }}{% else %}–{% endif %}</div>
+               <div><span class="sd-muted">{{ __('Exploited', 'softwaredeck') }}</span> {% if detail.kev %}{{ sd.exploited(detail.ransomware) }} {{ __('yes (CISA KEV)', 'softwaredeck') }}{% if detail.ransomware %} <span class="sd-badge sd-badge--cve">{{ __('ransomware', 'softwaredeck') }}</span>{% endif %}{{ sd.kev_due(detail.kev_due, today) }}{% else %}{{ __('not known', 'softwaredeck') }}{% endif %}</div>
+               <div><span class="sd-muted">EPSS</span> {{ sd.epss(detail.epss, true) }}</div>
+               <div><span class="sd-muted">{{ unique ? __('Computers', 'softwaredeck') : __('Installations', 'softwaredeck') }}</span> <strong>{{ detail.computers }}</strong>{% if unique and detail.installations > detail.computers %} <span class="sd-muted" title="{{ __('One computer can have several affected packages (php, php-cli, php-common ...). Every computer is counted once.', 'softwaredeck') }}">({{ __('%d affected installations', 'softwaredeck')|format(detail.installations) }})</span>{% endif %}</div>
+               {% if detail.published %}<div><span class="sd-muted">{{ __('Published', 'softwaredeck') }}</span> {{ detail.published|slice(0, 10) }}</div>{% endif %}
+            </div>
+            {% if detail.summary %}<p class="sd-cvedetail__summary">{{ detail.summary }}</p>{% endif %}
+            <div class="table-responsive">
+               <table class="table table-sm sd-table">
+                  <thead>
+                     <tr>
+                        <th>{{ __('Software', 'softwaredeck') }}</th>
+                        <th>{{ __('Source', 'softwaredeck') }}</th>
+                        <th>{{ __('Affected versions', 'softwaredeck') }}</th>
+                        <th>{{ __('Fixed in', 'softwaredeck') }}</th>
+                        <th class="text-end">{{ unique ? __('Computers', 'softwaredeck') : __('Installations', 'softwaredeck') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for s in detail.software %}
+                        <tr>
+                           <td><a class="sd-link" href="{{ report_links[s.name] ?? '#' }}">{{ s.name }}</a></td>
+                           <td><span class="sd-tag">{{ kinds[s.kind] ?? s.kind }}</span></td>
+                           <td>
+                              {% if s.rows is not empty %}
+                                 {% for r in s.rows|slice(0, 10) %}<div class="sd-nowrap">{{ r.version }}{% if r.release %} <span class="sd-tag">{{ r.release }}</span>{% endif %}</div>{% endfor %}
+                              {% elseif s.versions is not empty %}{{ s.versions|slice(0, 10)|join(', ') }}{% if s.versions|length > 10 %} <span class="sd-muted">+{{ s.versions|length - 10 }}</span>{% endif %}
+                              {% elseif s.kind == 'hint' %}<span class="sd-muted">{{ __('every version that is not the newest (CISA KEV has no versions)', 'softwaredeck') }}</span>
+                              {% else %}–{% endif %}
+                           </td>
+                           <td>
+                              {% if s.rows is not empty %}
+                                 {% for r in s.rows|slice(0, 10) %}<div class="sd-nowrap">{% if r.fixed %}{{ r.fixed }}{% if r.unpublished|default(false) %} <span class="sd-tag">{{ __('fix announced', 'softwaredeck') }}</span>{% endif %}{% else %}<span class="sd-muted">{{ __('no fix yet', 'softwaredeck') }}</span>{% endif %}</div>{% endfor %}
+                              {% else %}{{ s.fixed ?: '–' }}{% endif %}
+                           </td>
+                           <td class="text-end">{{ s.computers ?: '–' }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+
+            {# every affected computer of this CVE (names only with Computer > Read) #}
+            {% if affected is not null %}
+               <h3 class="sd-cvedetail__pcs" id="sd-affected">{{ __('Affected computers', 'softwaredeck') }} <span class="sd-muted">({{ affected|length }}{{ affected|length >= max_affected ? '+' : '' }})</span></h3>
+               {% if affected is empty %}
+                  <p class="sd-muted">{{ __('No computer in the selected entities has an affected version.', 'softwaredeck') }}</p>
+               {% else %}
+                  <div class="table-responsive">
+                     <table class="table table-sm sd-table" id="sd-affected-table">
+                        <thead>
+                           <tr>
+                              <th>{{ __('Computer', 'softwaredeck') }}</th>
+                              <th>{{ __('Affected software', 'softwaredeck') }}</th>
+                              <th>{{ __('Operating system', 'softwaredeck') }}</th>
+                              <th>{{ __('User', 'softwaredeck') }}</th>
+                              <th>{{ __('Entity', 'softwaredeck') }}</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           {% for c in affected %}
+                              <tr>
+                                 <td class="sd-nowrap"><a class="sd-link" href="{{ computer_url }}{{ c.id }}">{{ c.name ?: ('#' ~ c.id) }}</a>{% if c.possibly %} <span class="sd-tag" title="{{ __('CISA KEV names only the software, not the versions: every version that is not the newest may be affected.', 'softwaredeck') }}">{{ __('possibly affected', 'softwaredeck') }}</span>{% endif %}</td>
+                                 <td>{% for l in c.software|slice(0, 6) %}<div class="sd-nowrap">{{ l }}</div>{% endfor %}{% if c.software|length > 6 %}<span class="sd-muted">+{{ c.software|length - 6 }}</span>{% endif %}</td>
+                                 <td>{{ c.os ?: '–' }}</td>
+                                 <td>{{ c.user ?: '–' }}</td>
+                                 <td>{{ c.entity ?: '–' }}</td>
+                              </tr>
+                           {% endfor %}
+                        </tbody>
+                     </table>
+                  </div>
+                  {% if affected|length >= max_affected %}<p class="sd-muted">{{ __('Only the first %d computers are listed.', 'softwaredeck')|format(max_affected) }}</p>{% endif %}
+               {% endif %}
+            {% endif %}
+         {% endif %}
+      </section>
+   {% endif %}
+
+   <section class="sd-card">
+      <div class="sd-card__titlebar">
+         <h2 class="sd-card__title">{{ cve_query ? __('Result', 'softwaredeck') : __('CVEs in the inventory', 'softwaredeck') }} <span class="sd-muted">({{ cves_total|default(cves|length) }}{{ cves_total|default(cves|length) >= max_rows ? '+' : '' }})</span></h2>
+         <input type="search" class="form-control sd-quickfilter" data-sd-filter="#sd-cves-table"
+                placeholder="{{ __('Quick filter…', 'softwaredeck') }}" aria-label="{{ __('Quick filter…', 'softwaredeck') }}">
+      </div>
+      {% if cves is empty %}
+         <p class="sd-muted">{{ __('No CVE matches.', 'softwaredeck') }}</p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm sd-table" id="sd-cves-table" data-sd-nosort>
+               <thead>
+                  <tr>
+                     {% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: sorts, key: 'cve', label: 'CVE'} only %}
+                     {% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: sorts, key: 'cvss', label: 'CVSS'} only %}
+                     {% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: sorts, key: 'kev', label: __('Exploited', 'softwaredeck')} only %}
+                     {% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: sorts, key: 'epss', label: 'EPSS', title: __('EPSS: probability that this vulnerability is exploited in the next 30 days', 'softwaredeck')} only %}
+                     {% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: sorts, key: 'software', label: __('Software', 'softwaredeck')} only %}
+                     {% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: unique ? sorts : {}, key: 'computers', cls: 'text-end', label: unique ? __('Computers', 'softwaredeck') : __('Installations', 'softwaredeck'), title: unique ? __('Every computer is counted once, however many affected packages it has.', 'softwaredeck') : __('Too much software for an exact count: installations are shown (one computer with several affected packages counts several times).', 'softwaredeck')} only %}
+                     <th>{{ __('Description', 'softwaredeck') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for e in cves %}
+                     <tr>
+                        <td class="sd-nowrap"><a class="sd-link" href="{{ cve_url }}{{ '?' in cve_url ? '&' : '?' }}q={{ e.cve|url_encode }}">{{ e.cve }}</a></td>
+                        <td class="sd-nowrap" data-sort="{{ e.score is not null ? '%04.1f'|format(e.score) : '' }}">{% if e.score is not null %}{{ sd.cvss(e.score, e.severity, blink) }}{% elseif e.severity %}{{ sd.sev_label(e.severity) }}{% else %}<span class="sd-muted">–</span>{% endif %}</td>
+                        <td class="sd-nowrap" data-sort="{{ e.kev ? (e.ransomware ? 2 : 1) : '' }}">{% if e.kev %}{{ sd.exploited(e.ransomware) }}{{ sd.kev_due(e.kev_due, today) }}{% else %}–{% endif %}</td>
+                        <td class="sd-nowrap" data-sort="{{ e.epss is not null ? e.epss : '' }}">{{ sd.epss(e.epss, e.sources|filter(k => k != 'distro' and k != 'hint')|length > 0) }}</td>
+                        <td>
+                           {% for s in e.software|slice(0, 4) %}<a class="sd-link" href="{{ report_links[s.name] ?? '#' }}">{{ s.name }}</a>{{ not loop.last ? ', ' : '' }}{% endfor %}
+                           {% if e.software|length > 4 %} <span class="sd-muted">+{{ e.software|length - 4 }}</span>{% endif %}
+                        </td>
+                        <td class="text-end">{{ e.computers ?: '–' }}</td>
+                        <td class="sd-cvelist__summary">{{ e.summary ? e.summary|slice(0, 140) ~ (e.summary|length > 140 ? '…' : '') : '' }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         {% include '@softwaredeck/partials/pager.html.twig' %}
+      {% endif %}
+   </section>
+
+   {% include '@softwaredeck/partials/filter_form.html.twig' with {action: sd_urls.cves, with_software: false, with_show: false} %}
+</div>
