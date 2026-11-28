@@ -13,7 +13,7 @@ version lists, package lists of the distributions) and compares locally.
 German user guide: [docs/ANLEITUNG.md](docs/ANLEITUNG.md) · Changes: [CHANGELOG.md](CHANGELOG.md) ·
 Data sources and licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 
-##Overview with demo data
+## Overview with demo data
 
 ![Softwaredeck overview (demo data)](docs/softwaredeck-overview-demo.png)
 
