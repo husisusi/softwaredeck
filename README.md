@@ -2,7 +2,7 @@
 
 **Software versions, end-of-life and vulnerabilities for GLPI 11 / 12 – read-only, nothing leaves your server.**
 
-Version **1.0.0** · Author: **Husisusi** · <https://github.com/husisusi/softwaredeck> · License: **GPL-3.0-or-later** ·
+Version **1.0.4** · Author: **Husisusi** · <https://github.com/husisusi/softwaredeck> · License: **GPL-3.0-or-later** ·
 Requires GLPI 11.0 – 12.0.x, PHP 8.2+ with curl
 
 Softwaredeck shows every software product in GLPI with its installed versions and marks what is outdated or
@@ -13,9 +13,9 @@ version lists, package lists of the distributions) and compares locally.
 German user guide: [docs/ANLEITUNG.md](docs/ANLEITUNG.md) · Changes: [CHANGELOG.md](CHANGELOG.md) ·
 Data sources and licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 
-## Overview with demo data
+![Softwaredeck overview (demo data)](docs/screenshot-overview.png)
 
-![Softwaredeck overview (demo data)](docs/softwaredeck-overview-demo.png)
+*Overview with demo data.*
 
 ## Features at a glance
 
@@ -85,6 +85,12 @@ deliberately no GLPI automatic action, because that would write to the database.
 * **Grace period:** updates need some days to reach every computer. During that time an outdated version stays yellow with
   "rollout n/7 days" (overview: ↻ = installations in the grace period).
 * **End of life:** "update to" shows the newest version of the product, marked "new release line".
+* **Comparable versions only:** the newest version found in GLPI is a reference only for versions of the same
+  numbering (Windows system components count from the build, e.g. `1000.26100.x`, `44.22621.x`, `10.0.26100.x`, beside the
+  Store numbering; such versions are compared only with the same build)
+* **Windows app frameworks** installed side by side by apps (UI Xaml, VCLibs, .NET Native, Windows App Runtime) get no
+  verdict: an older version stays while an app needs it, and GLPI often files several of these packages under one name. and of
+  the same line when the name carries one (`Microsoft UI Xaml 2.5` / `2.8`).
 
 ### Google Chrome and Microsoft Edge
 

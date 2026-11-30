@@ -555,8 +555,16 @@ final class ReportBuilder
         $rated  = [];
         $found  = []; // version text => findings
         $isSecurity = $this->security->isNoise($name);
+        // a version in the name that is not the start of the installed version is a product line of
+        // its own ("Microsoft UI Xaml 2.5" 2.52012.2002.0 beside "Microsoft UI Xaml 2.8" 8.2501.31001.0):
+        // a weak comparison only within that line
+        $lines = [];
+        foreach ($upstreamRows as $u) {
+            $lines[self::nameLine((string) ($u['raw'] ?? ''), (string) $u['version'])][] = (string) $u['version'];
+        }
         foreach ($versions as $v) {
-            $r = $evaluator->evaluate($v['version']) + ['age_days' => null, 'rollout' => false, 'no_red' => false,
+            $line = self::nameLine((string) ($v['raw'] ?? ''), (string) $v['version']);
+            $r = $evaluator->evaluate($v['version'], count($lines) > 1 ? ($lines[$line] ?? null) : null) + ['age_days' => null, 'rollout' => false, 'no_red' => false,
                                                          'evidence' => null, 'reason' => '', 'vendor' => null];
             $common = [
                 'version'   => $v['version'],
@@ -597,6 +605,16 @@ final class ReportBuilder
             // PHP by Ondřej Surý - compared with the newest version of his repository for that release
             if ($this->distro !== null && DistroCatalog::thirdPartyName((string) $v['version']) === 'Sury') {
                 $r = $this->applySury($r, (string) ($v['raw'] ?? '') !== '' ? (string) $v['raw'] : $name, (string) $v['version']);
+            }
+            // Windows frameworks installed by apps side by side (UI Xaml, VCLibs, .NET Native, App Runtime):
+            // GLPI often files versions of several of these packages under one name, and an old version
+            // stays on purpose because an app needs it. A newest version in GLPI says nothing here.
+            if (!empty($r['weak']) && in_array($r['status'], [VersionEvaluator::OUTDATED, VersionEvaluator::CURRENT], true)
+                && (self::isWindowsFramework($name) || self::isWindowsFramework((string) ($v['raw'] ?? '')))) {
+                $r['status'] = VersionEvaluator::UNKNOWN;
+                $r['color']  = VersionEvaluator::COLORS[VersionEvaluator::UNKNOWN];
+                $r['reason'] = 'win_framework';
+                $r['latest'] = null;
             }
             // a Linux package version ("2.3.1-1") only compared with the newest version anywhere in
             // GLPI says nothing: 2.3.2 may come from Ubuntu 24.04 and never reach Ubuntu 22.04. Without data
@@ -1465,6 +1483,34 @@ final class ReportBuilder
      * "python3.11-venv" => 3.11, "openjdk-17-jre" => 17, "postgresql-client-15" => 15) must fit the
      * installed version. Names without a line: always true.
      */
+    /**
+     * First two numbers of the version written in the installation name when the installed
+     * version does not start with them ("Microsoft UI Xaml 2.8" with 8.2501.31001.0 -> "2.8"); '' otherwise
+     * ("7-Zip 23.01 (x64)" with 23.01, "PHP 8.2.7" with 8.2.7).
+     */
+    public static function nameLine(string $raw, string $version): string
+    {
+        $inName = SoftwareFamily::versionFromName($raw);
+        $v      = VersionEvaluator::normalize($version);
+        if ($inName === null || $v === null) {
+            return '';
+        }
+        // only the first two numbers count: installers write the same release differently
+        // ("Python 3.12.10" is 3.12.10150.0 as MSI version)
+        $n = array_slice(array_map('intval', explode('.', (string) VersionEvaluator::normalize($inName))), 0, 2);
+        $i = array_map('intval', explode('.', $v));
+        return array_slice($i, 0, count($n)) === $n ? '' : implode('.', $n);
+    }
+
+    /** Windows app frameworks that apps install side by side (no update order between versions). */
+    public const WIN_FRAMEWORKS = '/^(?:Microsoft[ .])?(?:UI[ .]Xaml\\b|VCLibs\\b|Visual C\\+\\+ 20\\d\\d UWP (?:Desktop )?Runtime Package\\b'
+        . '|\\.NET[ .]Native[ .](?:Framework|Runtime)\\b|Windows ?App ?Runtime\\b|WinAppRuntime\\b|Engagement Framework\\b|Services[ .]Store[ .]Engagement\\b)/i';
+
+    public static function isWindowsFramework(string $name): bool
+    {
+        return $name !== '' && preg_match(self::WIN_FRAMEWORKS, trim($name)) === 1;
+    }
+
     public static function fitsNameLine(string $name, string $version): bool
     {
         $name = strtolower(trim($name));

@@ -69,6 +69,9 @@ final class VersionEvaluator
     /** @var list<string> normalized versions installed in GLPI (same family) */
     private array $seen = [];
 
+    /** @var list<string>|null versions of the same product line as the version being rated */
+    private ?array $peers = null;
+
     /** @var list<array<string, mixed>> releases sorted by length of name desc */
     private array $releases = [];
 
@@ -211,9 +214,19 @@ final class VersionEvaluator
      *
      * @return array{status:string, color:string, latest:?string, cycle:?string, cycle_latest:?string, eol_from:?string, source:string, weak:bool, ref_date:?string}
      */
-    public function evaluate(string $installed): array
+    public function evaluate(string $installed, ?array $peers = null): array
     {
         $v      = self::normalize($installed);
+        $this->peers = null;
+        if ($peers !== null) {
+            $this->peers = [];
+            foreach ($peers as $p) {
+                $n = self::normalize((string) $p);
+                if ($n !== null) {
+                    $this->peers[] = $n;
+                }
+            }
+        }
         $result = [
             'status'   => self::UNKNOWN,
             'color'    => self::COLORS[self::UNKNOWN],
@@ -230,6 +243,10 @@ final class VersionEvaluator
         }
 
         $status = $this->rate($v, $result);
+        if (!empty($result['weak']) && in_array($status, [self::CURRENT, self::OUTDATED], true)) {
+            // the update target of a weak comparison is the reference of THIS version (same numbering)
+            $result['latest'] = $this->weakReference($v) ?? $v;
+        }
 
         if ($this->minVersion !== null && version_compare($v, $this->minVersion, '<')) {
             $status = self::BELOW_MIN;
@@ -294,7 +311,8 @@ final class VersionEvaluator
                 $result['weak']     = true;
                 $result['source']   = 'inventory';
                 $result['ref_date'] = null;
-                return $this->newestSeen === null || version_compare($v, $this->newestSeen, '>=') ? self::CURRENT : self::OUTDATED;
+                $ref = $this->weakReference($v);
+                return $ref === null || version_compare($v, $ref, '>=') ? self::CURRENT : self::OUTDATED;
             }
             return self::OUTDATED;
         }
@@ -302,9 +320,72 @@ final class VersionEvaluator
         if ($this->newestSeen !== null) {
             $result['weak']     = true;
             $result['ref_date'] = null;
-            return version_compare($v, $this->newestSeen, '>=') ? self::CURRENT : self::OUTDATED;
+            $ref = $this->weakReference($v);
+            return $ref === null || version_compare($v, $ref, '>=') ? self::CURRENT : self::OUTDATED;
         }
         return self::UNKNOWN;
+    }
+
+    /**
+     * Newest version found in GLPI that can be compared with $v: of the same product line
+     * (peers, see ReportBuilder::nameLine) and of the same numbering. Windows system
+     * components (MSIX / AppX) use a second numbering beside the normal one: the copy that
+     * comes with Windows counts from the build ("1000.26100.7171.0", "8000.800.1936.100"),
+     * the Store copy from its own release ("16.0.20625.20108", "2.8"). Such a version is no
+     * update of the other one.
+     */
+    private function weakReference(string $v): ?string
+    {
+        $best = null;
+        foreach ($this->peers ?? $this->seen as $s) {
+            if (self::otherNumbering($v, $s)) {
+                continue;
+            }
+            if ($best === null || version_compare($s, $best, '>')) {
+                $best = $s;
+            }
+        }
+        return $best;
+    }
+
+    /**
+     * True when $other is in another numbering than $v:
+     *  - a Windows build numbering (10.0.<build>, or a Windows build as second number:
+     *    10.0.26100.8737, 44.19041.1266.0, 1000.26100.7171.0) is comparable only with the same build;
+     *  - otherwise its first number is at least 100 and more than ten times the first number
+     *    of $v (16 -> 1000, 2 -> 8000; but 9 -> 24 or 26288 -> 26304 stay comparable).
+     */
+    public static function otherNumbering(string $v, string $other): bool
+    {
+        $wa = self::windowsBuild($v);
+        $wb = self::windowsBuild($other);
+        if ($wa !== null || $wb !== null) {
+            return $wa !== $wb;
+        }
+        $a = (int) explode('.', $v, 2)[0];
+        $b = (int) explode('.', $other, 2)[0];
+        [$lo, $hi] = $a <= $b ? [$a, $b] : [$b, $a];
+        return $hi >= 100 && $hi > 10 * max(1, $lo);
+    }
+
+    /**
+     * Build key when the version counts from a Windows build (Windows 10 / 11 builds
+     * 10240 - 29999, at least three numbers): 10.0.26100.8737 -> "10.0.26100",
+     * 44.22621.1992.0 -> "44.22621"; null for other versions (Teams 26288.2004 has the build
+     * number first, Xaml 2.52012 is no build).
+     */
+    public static function windowsBuild(string $v): ?string
+    {
+        $p = explode('.', $v);
+        if (count($p) < 3) {
+            return null;
+        }
+        $first = (int) $p[0];
+        $isBuild = static fn (int $n): bool => $n >= 10240 && $n <= 29999;
+        if ($first === 10 && (int) $p[1] === 0 && $isBuild((int) $p[2])) {
+            return '10.0.' . (int) $p[2]; // Windows version itself: 10.0.26100.8737
+        }
+        return $first <= 1000 && $isBuild((int) $p[1]) ? $first . '.' . (int) $p[1] : null;
     }
 
     /** Newest installed version that belongs to the given release line. */

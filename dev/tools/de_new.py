@@ -430,4 +430,5 @@ NEW_DE = [
  ('Only the first %d computers are listed.', 'Nur die ersten %d Computer sind aufgelistet.'),
  ('CISA KEV names only the software, not the versions', 'CISA KEV nennt nur die Software, nicht die Versionen: jede Version, die nicht die neueste ist, kann betroffen sein.'),
  ('Data: endoflife.date (MIT licence), CISA KEV (CC0), EPSS by FIRST', 'Daten: endoflife.date (MIT-Lizenz), CISA KEV (CC0), EPSS von FIRST (siehe www.first.org/epss), CVE-Einträge des CVE-Programms (CVE® ist eine eingetragene Marke der MITRE Corporation), OSV, Debian, Ubuntu, Google, Microsoft. Lizenzen und Hinweise: THIRD-PARTY-NOTICES.md im Plugin-Ordner.'),
+ ('No verdict: Windows framework that apps install side by side.', 'Keine Bewertung: Windows-Framework, das Apps nebeneinander installieren. Eine ältere Version bleibt absichtlich, solange eine App sie braucht, und Windows bzw. der Store aktualisieren sie mit den Apps.'),
 ]

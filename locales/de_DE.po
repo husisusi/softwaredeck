@@ -55,10 +55,10 @@ msgstr "Akzeptierte Risiken (Ausnahmen)"
 msgid "accepted until"
 msgstr "akzeptiert bis"
 
-msgid "action required"
+msgid "Action required"
 msgstr "Handlungsbedarf"
 
-msgid "Action required"
+msgid "action required"
 msgstr "Handlungsbedarf"
 
 msgid "Action required (installations)"
@@ -67,17 +67,17 @@ msgstr "Handlungsbedarf (Installationen)"
 msgid "active"
 msgstr "aktiv"
 
-msgid "actively exploited"
-msgstr "aktiv ausgenutzt"
-
 msgid "Actively exploited"
 msgstr "Aktiv ausgenutzt"
 
-msgid "actively exploited (CISA KEV)"
-msgstr "aktiv ausgenutzt (CISA KEV)"
+msgid "actively exploited"
+msgstr "aktiv ausgenutzt"
 
 msgid "Actively exploited (CISA KEV)"
 msgstr "Aktiv ausgenutzt (CISA KEV)"
+
+msgid "actively exploited (CISA KEV)"
+msgstr "aktiv ausgenutzt (CISA KEV)"
 
 msgid "Actively exploited (CISA KEV), but the NVD has no version data: possibly affected."
 msgstr "Aktiv ausgenutzt (CISA KEV), aber die NVD hat keine Versionsdaten: möglicherweise betroffen."
@@ -154,10 +154,10 @@ msgstr "Ansible-Inventar (INI) dieser Rechner: Gruppen nach Dringlichkeit (sd_ke
 msgid "Apply"
 msgstr "Anwenden"
 
-msgid "as of"
+msgid "As of"
 msgstr "Stand"
 
-msgid "As of"
+msgid "as of"
 msgstr "Stand"
 
 msgid "At most %d exceptions are possible."
@@ -439,10 +439,10 @@ msgstr "z. B. java -runtime, php*-fpm, CVE-2026-1234"
 msgid "e.g. linux, windows 11, ubuntu 22.04 -mint"
 msgstr "z. B. linux, windows 11, ubuntu 22.04 -mint"
 
-msgid "end of life"
+msgid "End of life"
 msgstr "End of Life"
 
-msgid "End of life"
+msgid "end of life"
 msgstr "End of Life"
 
 msgid "End of life / too old"
@@ -541,11 +541,11 @@ msgstr "Fix-Versionen von Debian und Ubuntu (api.osv.dev)"
 msgid "fix versions of the distribution (per release)"
 msgstr "Fix-Versionen der Distribution (je Release)"
 
-msgid "Fixed in"
-msgstr "Behoben in"
-
 msgid "fixed in"
 msgstr "behoben in"
+
+msgid "Fixed in"
+msgstr "Behoben in"
 
 msgid "Fixes of the distribution missing"
 msgstr "Fixes der Distribution fehlen"
@@ -577,11 +577,11 @@ msgstr "Karenzzeit für Updates (Tage)"
 msgid "hidden"
 msgstr "ausgeblendet"
 
-msgid "high"
-msgstr "hoch"
-
 msgid "High"
 msgstr "Hoch"
+
+msgid "high"
+msgstr "hoch"
 
 msgid "High or worse"
 msgstr "Hoch oder schlimmer"
@@ -700,11 +700,11 @@ msgstr "Letzter Download fehlgeschlagen:"
 msgid "Last inventory"
 msgstr "Letztes Inventar"
 
-msgid "Latest"
-msgstr "Neueste"
-
 msgid "latest"
 msgstr "neueste"
+
+msgid "Latest"
+msgstr "Neueste"
 
 msgid "Lifecycle data and inventory"
 msgstr "Lebenszyklus-Daten und Inventar"
@@ -879,6 +879,9 @@ msgstr "Kein Urteil: Für dieses Paket gibt es keine Daten der Distribution (nur
 
 msgid "No verdict: this package has an own version number that cannot be compared with the fix version of the source package."
 msgstr "Kein Urteil: Dieses Paket hat eine eigene Versionsnummer, die nicht mit der Fix-Version des Quellpakets vergleichbar ist."
+
+msgid "No verdict: Windows framework that apps install side by side. An older version stays on purpose as long as an app needs it, and Windows / the Store update it with the apps."
+msgstr "Keine Bewertung: Windows-Framework, das Apps nebeneinander installieren. Eine ältere Version bleibt absichtlich, solange eine App sie braucht, und Windows bzw. der Store aktualisieren sie mit den Apps."
 
 msgid "No vulnerability with version data known in the NVD for the installed versions."
 msgstr "Für die installierten Versionen ist in der NVD keine Lücke mit Versionsdaten bekannt."
@@ -1090,10 +1093,10 @@ msgstr "Produkt"
 msgid "Product (KEV)"
 msgstr "Produkt (KEV)"
 
-msgid "products"
+msgid "Products"
 msgstr "Produkte"
 
-msgid "Products"
+msgid "products"
 msgstr "Produkte"
 
 msgid "Products checked by default"
@@ -1252,10 +1255,10 @@ msgstr "sicherheitskritisch"
 msgid "Security relevant software"
 msgstr "Sicherheitskritische Software"
 
-msgid "Security update missing"
+msgid "security update missing"
 msgstr "Sicherheitsupdate fehlt"
 
-msgid "security update missing"
+msgid "Security update missing"
 msgstr "Sicherheitsupdate fehlt"
 
 msgid "Security updates of the distribution (Debian / Ubuntu)"
@@ -1600,10 +1603,10 @@ msgstr "Versionscheck"
 msgid "Version distribution"
 msgstr "Versionsverteilung"
 
-msgid "Versions"
+msgid "versions"
 msgstr "Versionen"
 
-msgid "versions"
+msgid "Versions"
 msgstr "Versionen"
 
 msgid "Vulnerabilities"

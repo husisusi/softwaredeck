@@ -82,9 +82,11 @@ final class OverviewController extends AbstractPageController
             'compliance' => static fn (array $i): float => (float) $i['compliance'],
         ], ['name' => 'asc', 'latest' => 'asc', 'compliance' => 'asc'], '/Overview', $filters->toQuery());
 
+        // links for the rows of this page AND for "What to do first?" (its software is often on another page)
+        $actions     = array_slice($overview['actions'], 0, 5);
         $reportLinks = [];
-        foreach ($items as $item) {
-            $reportLinks[$item['name']] = self::url('/Report', $filters->toQuery(['software' => $item['name'], 'search' => '', 'show' => '']));
+        foreach (array_merge(array_column($items, 'name'), array_column($actions, 'name')) as $name) {
+            $reportLinks[(string) $name] ??= self::url('/Report', $filters->toQuery(['software' => (string) $name, 'search' => '', 'show' => '']));
         }
 
         return $this->renderPage(__('Software versions', 'softwaredeck'), '@softwaredeck/overview.html.twig', [
@@ -97,7 +99,7 @@ final class OverviewController extends AbstractPageController
             'computers'    => $repo->countComputers($filters),
             'report_links' => $reportLinks,
             'csv_url'      => self::url('/Overview/Csv', $filters->toQuery()),
-            'actions'      => array_slice($overview['actions'], 0, 5),
+            'actions'      => $actions,
             'actions_total' => count($overview['actions']),
             'problems_url' => self::url('/Overview', ['show' => 'problems']),
             'trend'        => $trend,

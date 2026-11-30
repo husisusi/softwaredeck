@@ -165,3 +165,10 @@ T::test('release files: third-party notices, attribution in the page footer, no 
     T::eq($bad, [], 'no 0.x.y version marks');
     T::contains((string) file_get_contents($root . '/CHANGELOG.md'), '## 1.0.0');
 });
+
+T::test('overview: "What to do first?" is linked also when its software is on another page', function () {
+    $c = (string) file_get_contents($GLOBALS['SD_ROOT'] . '/src/Controller/OverviewController.php');
+    T::contains($c, "array_merge(array_column(\$items, 'name'), array_column(\$actions, 'name'))", 'links for page rows and actions');
+    T::contains($c, "\$actions     = array_slice(\$overview['actions'], 0, 5);", 'actions come from the whole list, not from the page');
+    T::contains($c, "'actions'      => \$actions,");
+});

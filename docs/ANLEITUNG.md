@@ -5,7 +5,7 @@ Das Plugin **liest nur**: Es schreibt nichts in die GLPI-Datenbank und schickt n
 Es lädt öffentliche Daten (Support-Enden, Sicherheitslücken, Versionslisten der Hersteller, Paketlisten der
 Distributionen) und vergleicht auf deinem Server.
 
-Version 1.0.0 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
+Version 1.0.4 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
 
 ---
 
@@ -209,6 +209,16 @@ GLPI (gelb, nie rot nur deswegen). Das „?“ sagt es.
 Server). Die PGP-Signatur selbst prüft das Plugin **nicht** (geht in reinem PHP nicht). Es wird nichts aus GLPI gesendet;
 die Softwarenamen aus GLPI filtern nur lokal, was gespeichert wird. Platz: einige MB je Liste (`apt-*.tsv` im Datenordner),
 die Deinstallation löscht sie.
+
+**Windows-Komponenten mit Versionen wie `1000.26100…`, `44.22621…`, `10.0.26100…` oder `8000.800…`?** Windows liefert manche Store-Apps und
+Frameworks (MSIX/AppX) als Systemkomponente mit, die nach dem Windows-Build zählt. Die Store-Kopie desselben Pakets zählt
+anders (`16.0…`, `2.8`). Solche Versionen werden nicht miteinander verglichen (Build-Versionen nur mit demselben Windows-Build), ebenso wenig Frameworks mit eigener Linie
+im Namen (`Microsoft UI Xaml 2.5` neben `2.8`).
+
+**Warum ist „Microsoft UI Xaml“ grau?** Frameworks wie UI Xaml, VCLibs (Visual C++ UWP Runtime), .NET Native und die
+Windows App Runtime installieren Apps nebeneinander; eine alte Version bleibt absichtlich, solange eine App sie braucht.
+GLPI legt zudem oft mehrere solche Pakete unter einem Namen ab (z. B. Xaml 2.5, Xaml 2.6 und VCLibs unter „Microsoft UI
+Xaml 2.5“). Darum gibt es dort keine Bewertung. Das Win32-„Visual C++ Redistributable“ wird weiter bewertet.
 
 **Kann der Verlauf auch gefilterte Ansichten zeigen?** Nein, nur die Ansicht ohne Filter (je Gruppe aktiver Entitäten).
 

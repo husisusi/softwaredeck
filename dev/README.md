@@ -32,6 +32,7 @@ only for quick checks.
 | `test_x15_php_sury.php`, `test_x16_ubuntu_false_alarms.php` | PHP extensions and Sury; name lines, end-of-life targets, OS entries, packages without data |
 | `test_x17_package_lists.php`, `test_x18_release_split.php` | package lists (parser, InRelease, SHA-256, by-hash, xz decoder, fake archive), split by release, console command |
 | `test_x19_search.php` … `test_x22_pages_affected.php` | search terms and OS groups, CVE view, computers per CVE, pages and sorting, affected computers |
+| `test_x23_store_apps.php` | Windows Store / system components: other numbering, lines in the name, side-by-side frameworks |
 
 ## What is real and what is modelled
 

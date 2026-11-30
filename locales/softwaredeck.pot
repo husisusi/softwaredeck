@@ -55,10 +55,10 @@ msgstr ""
 msgid "accepted until"
 msgstr ""
 
-msgid "action required"
+msgid "Action required"
 msgstr ""
 
-msgid "Action required"
+msgid "action required"
 msgstr ""
 
 msgid "Action required (installations)"
@@ -67,16 +67,16 @@ msgstr ""
 msgid "active"
 msgstr ""
 
-msgid "actively exploited"
-msgstr ""
-
 msgid "Actively exploited"
 msgstr ""
 
-msgid "actively exploited (CISA KEV)"
+msgid "actively exploited"
 msgstr ""
 
 msgid "Actively exploited (CISA KEV)"
+msgstr ""
+
+msgid "actively exploited (CISA KEV)"
 msgstr ""
 
 msgid "Actively exploited (CISA KEV), but the NVD has no version data: possibly affected."
@@ -154,10 +154,10 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
-msgid "as of"
+msgid "As of"
 msgstr ""
 
-msgid "As of"
+msgid "as of"
 msgstr ""
 
 msgid "At most %d exceptions are possible."
@@ -439,10 +439,10 @@ msgstr ""
 msgid "e.g. linux, windows 11, ubuntu 22.04 -mint"
 msgstr ""
 
-msgid "end of life"
+msgid "End of life"
 msgstr ""
 
-msgid "End of life"
+msgid "end of life"
 msgstr ""
 
 msgid "End of life / too old"
@@ -541,10 +541,10 @@ msgstr ""
 msgid "fix versions of the distribution (per release)"
 msgstr ""
 
-msgid "Fixed in"
+msgid "fixed in"
 msgstr ""
 
-msgid "fixed in"
+msgid "Fixed in"
 msgstr ""
 
 msgid "Fixes of the distribution missing"
@@ -577,10 +577,10 @@ msgstr ""
 msgid "hidden"
 msgstr ""
 
-msgid "high"
+msgid "High"
 msgstr ""
 
-msgid "High"
+msgid "high"
 msgstr ""
 
 msgid "High or worse"
@@ -700,10 +700,10 @@ msgstr ""
 msgid "Last inventory"
 msgstr ""
 
-msgid "Latest"
+msgid "latest"
 msgstr ""
 
-msgid "latest"
+msgid "Latest"
 msgstr ""
 
 msgid "Lifecycle data and inventory"
@@ -878,6 +878,9 @@ msgid "No verdict: there is no data of the distribution for this package (can on
 msgstr ""
 
 msgid "No verdict: this package has an own version number that cannot be compared with the fix version of the source package."
+msgstr ""
+
+msgid "No verdict: Windows framework that apps install side by side. An older version stays on purpose as long as an app needs it, and Windows / the Store update it with the apps."
 msgstr ""
 
 msgid "No vulnerability with version data known in the NVD for the installed versions."
@@ -1090,10 +1093,10 @@ msgstr ""
 msgid "Product (KEV)"
 msgstr ""
 
-msgid "products"
+msgid "Products"
 msgstr ""
 
-msgid "Products"
+msgid "products"
 msgstr ""
 
 msgid "Products checked by default"
@@ -1252,10 +1255,10 @@ msgstr ""
 msgid "Security relevant software"
 msgstr ""
 
-msgid "Security update missing"
+msgid "security update missing"
 msgstr ""
 
-msgid "security update missing"
+msgid "Security update missing"
 msgstr ""
 
 msgid "Security updates of the distribution (Debian / Ubuntu)"
@@ -1600,10 +1603,10 @@ msgstr ""
 msgid "Version distribution"
 msgstr ""
 
-msgid "Versions"
+msgid "versions"
 msgstr ""
 
-msgid "versions"
+msgid "Versions"
 msgstr ""
 
 msgid "Vulnerabilities"
