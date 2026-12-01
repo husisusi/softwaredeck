@@ -202,6 +202,10 @@ final class VersionEvaluator
     {
         // Debian / RPM epoch "2:8.2.7-1": the part before the colon is not a version
         $version = (string) preg_replace('/^\d+:(?=\d)/', '', $version);
+        // Java "8u511" (endoflife.date, Oracle) is 8.0.511, not 8
+        if (preg_match('/^(?:jdk|jre)?[-_ ]?(\d+)u(\d+)\b/i', trim($version), $m) === 1) {
+            return $m[1] . '.0.' . $m[2];
+        }
         if (preg_match('/\d+(?:\.\d+)*/', $version, $m) !== 1) {
             return null;
         }
@@ -312,7 +316,7 @@ final class VersionEvaluator
                 $result['source']   = 'inventory';
                 $result['ref_date'] = null;
                 $ref = $this->weakReference($v);
-                return $ref === null || version_compare($v, $ref, '>=') ? self::CURRENT : self::OUTDATED;
+                return $ref === null || self::compareTrimmed($v, $ref) >= 0 ? self::CURRENT : self::OUTDATED;
             }
             return self::OUTDATED;
         }
@@ -321,7 +325,7 @@ final class VersionEvaluator
             $result['weak']     = true;
             $result['ref_date'] = null;
             $ref = $this->weakReference($v);
-            return $ref === null || version_compare($v, $ref, '>=') ? self::CURRENT : self::OUTDATED;
+            return $ref === null || self::compareTrimmed($v, $ref) >= 0 ? self::CURRENT : self::OUTDATED;
         }
         return self::UNKNOWN;
     }
@@ -341,11 +345,21 @@ final class VersionEvaluator
             if (self::otherNumbering($v, $s)) {
                 continue;
             }
-            if ($best === null || version_compare($s, $best, '>')) {
+            if ($best === null || self::compareTrimmed($s, $best) > 0) {
                 $best = $s;
             }
         }
         return $best;
+    }
+
+    /**
+     * version_compare without trailing zero parts: the MSI writes "26.06.00.0", the EXE "26.06" -
+     * the same release (version_compare alone calls "26.06" older).
+     */
+    public static function compareTrimmed(string $a, string $b): int
+    {
+        $trim = static fn (string $x): string => (string) preg_replace('/(?:\.0+)+$/', '', $x);
+        return version_compare($trim($a), $trim($b));
     }
 
     /**

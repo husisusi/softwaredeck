@@ -35,8 +35,9 @@ namespace {
         $DB = new DBmysql();
         $inst = static fn (int $id, string $v): array => ['computers_id' => $id, 'computer' => "PC-$id", 'last_inventory_update' => '2026-11-20 10:00:00',
             'version' => $v, 'software' => 'Mystery Tool', 'state' => 'Prod', 'type' => 'Laptop', 'entity' => 'Root', 'os' => 'Windows', 'osversion' => '11'];
-        // software tab: one query (installations of this record)
-        $DB->answer = [[$inst(1, '2.0'), $inst(2, '1.0'), $inst(3, '1.0')]];
+        // software tab: installations of this record, then the inventory totals (other installer variants)
+        $DB->answer = [[$inst(1, '2.0'), $inst(2, '1.0'), $inst(3, '1.0')],
+                       [['software' => 'Mystery Tool', 'version' => '2.0', 'computers' => 1], ['software' => 'Mystery Tool', 'version' => '1.0', 'computers' => 2]]];
         $sw = new Software();
         $sw->fields = ['id' => 7, 'name' => 'Mystery Tool'];
         TemplateRenderer::$shown = [];
@@ -60,6 +61,7 @@ namespace {
         T::eq(TemplateRenderer::$shown[0][1]['can_computer'], false);
 
         // computer tab: own installations, then the cached totals
+        InventoryCache::clear();
         Session::$rights = ['software' => READ, 'computer' => READ];
         $DB->seen = [];
         $DB->answer = [

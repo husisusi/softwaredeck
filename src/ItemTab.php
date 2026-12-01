@@ -111,6 +111,9 @@ final class ItemTab extends CommonGLPI
         $maxAge = (int) Settings::get('inventory_max_age_days');
 
         $rows   = $repo->getInstallations(new ReportFilters(software: $family), [$name], (int) $item->getID());
+        // the other installer variants of the product (EXE / MSI) count for the reference, too
+        [$totals, $osTotals] = AbstractPageController::inventoryTotals($builder, $repo, new ReportFilters());
+        $builder->useInventory($totals, $osTotals);
         $detail = $builder->buildDetail($family, $rows, null, $maxAge);
 
         $canComputer = (bool) Session::haveRight('computer', READ);
@@ -153,11 +156,12 @@ final class ItemTab extends CommonGLPI
         if ($own !== []) {
             $families = [];
             foreach ($own as $row) {
-                $families[SoftwareFamily::of((string) $row['software'])] = true;
+                $families[SoftwareFamily::product(SoftwareFamily::of((string) $row['software']))] = true;
             }
-            // ratings from ALL visible installations of these families (same result as the overview)
+            // ratings from ALL visible installations of these products, all installer variants
+            // (EXE / MSI) included (same result as the overview)
             [$rows, $osRows, $asOf] = AbstractPageController::inventoryTotals($builder, $repo, new ReportFilters());
-            $inFamilies = static fn (array $r): bool => isset($families[SoftwareFamily::of((string) $r['software'])]);
+            $inFamilies = static fn (array $r): bool => isset($families[SoftwareFamily::product(SoftwareFamily::of((string) $r['software']))]);
             $rows   = array_values(array_filter($rows, $inFamilies));
             $osRows = $osRows !== null ? array_values(array_filter($osRows, $inFamilies)) : null;
             $items  = $builder->buildOverview($rows, null, 'all', $osRows)['items'];

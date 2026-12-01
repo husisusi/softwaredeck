@@ -64,6 +64,8 @@ final class ReportBuilder
     private int $grace;
     /** @var list<array<string, mixed>> exceptions that are still valid */
     private array $exceptions = [];
+    /** @var array<string, list<array{family:string, raw:string, version:string}>> product => installations of all its families */
+    private array $siblings = [];
 
     /**
      * @param array<string, array<string, mixed>> $products   endoflife.date catalogue
@@ -274,6 +276,7 @@ final class ReportBuilder
      */
     public function buildOverview(array $rows, ?string $minVersion, string $show = 'all', ?array $osRows = null, ?string $cve = null): array
     {
+        $this->useInventory($rows, $osRows);
         if ($osRows !== null && $osRows !== []) {
             $split = [];
             foreach ($osRows as $o) {
@@ -404,6 +407,44 @@ final class ReportBuilder
     }
 
     /**
+     * Versions of all installer variants of a product in GLPI ("7-Zip (x64)" = EXE installer,
+     * "7-Zip (x64 edition)" = MSI installer): without other data (endoflife.date, vendor list)
+     * they share the newest version found in GLPI as reference, so the rating of a family does
+     * not depend on which installer the newest installation used. Only the version-count rows
+     * (no computer data); distribution packages (rows split by operating system) are left out.
+     *
+     * @param list<array<string, mixed>> $rows   SoftwareRepository::getVersionCounts()
+     * @param list<array<string, mixed>>|null $osRows names split by operating system (left out)
+     */
+    public function useInventory(array $rows, ?array $osRows = null): void
+    {
+        $split = [];
+        foreach ($osRows ?? [] as $o) {
+            $split[(string) $o['software']] = true;
+        }
+        $by = [];
+        foreach ($rows as $r) {
+            $raw = (string) ($r['software'] ?? '');
+            if ($raw === '' || isset($split[$raw]) || array_key_exists('os', $r) || $this->noise->isNoise($raw)) {
+                continue;
+            }
+            $version = SoftwareFamily::effectiveVersion($raw, (string) ($r['version'] ?? ''));
+            if ($version === '' || VersionEvaluator::isDistroPackage($version)) {
+                continue;
+            }
+            $family = SoftwareFamily::of($raw);
+            $by[SoftwareFamily::product($family)][$family . "\0" . $raw . "\0" . $version] = ['family' => $family, 'raw' => $raw, 'version' => $version];
+        }
+        $this->siblings = [];
+        foreach ($by as $product => $list) {
+            $families = array_unique(array_column($list, 'family'));
+            if (count($families) > 1) { // only products with more than one family need it
+                $this->siblings[$product] = array_values($list);
+            }
+        }
+    }
+
+    /**
      * @param list<array<string, mixed>> $installations rows from SoftwareRepository::getInstallations()
      * @return array<string, mixed>
      */
@@ -512,6 +553,10 @@ final class ReportBuilder
         // Debian / Ubuntu archive packages are rated by the distribution data only
         foreach ($versions as $k => $v) {
             $versions[$k]['dpkg'] = $this->isDistroRow($name, $v);
+            // MSI build number glued to the version ("OpenVPN 2.6.7-I001" installs as 2.6.701):
+            // rated and scanned as the real release 2.6.7, shown as installed
+            $versions[$k]['ev'] = self::installerVersion((string) ($v['raw'] ?? ''), (string) $v['version'])
+                ?? self::installerVersion($name, (string) $v['version']) ?? (string) $v['version'];
             // installed by hand or from another source (glpi-agent .deb from GitHub): the package list of the
             // release does not have this version -> no archive verdict, compared like other software (one upstream
             // line for all releases, newest such version in GLPI, never red)
@@ -525,14 +570,35 @@ final class ReportBuilder
         $upstreamRows = array_values(array_filter($versions, static fn (array $v): bool => !$v['dpkg']));
         $anyUpstream  = $upstreamRows !== [];
 
+        // NVD: exact check, only when the whole data of the product is available
+        $vulnProduct = $anyUpstream ? $this->resolveVulnProduct($name, $upstreamRows) : null;
+        $precise     = $vulnProduct !== null && $this->vuln->isComplete($vulnProduct);
+
+        // Java writes versions in its own way ("8.0.2010.9" Oracle MSI = 8u201, "8u511" at endoflife.date):
+        // the lifecycle rating compares the Java reading ("8.0.201")
+        $isJava = ($vulnProduct['style'] ?? '') === VersionUtil::STYLE_JAVA || self::looksLikeJava($name);
+        $evalVersion = static fn (string $ver): string => $isJava ? (VersionUtil::javaDotted($ver) ?? $ver) : $ver;
+
+        // other installer variants of the same product (EXE / MSI): their versions count as seen, too
+        $siblingRows = [];
+        if ($anyUpstream) {
+            foreach ($this->siblings[SoftwareFamily::product($name)] ?? [] as $s) {
+                if ($s['family'] !== $name) {
+                    $siblingRows[] = ['raw' => $s['raw'], 'version' => $s['version'],
+                        'ev' => self::installerVersion($s['raw'], $s['version']) ?? $s['version']];
+                }
+            }
+        }
+        $seenRows = array_merge($upstreamRows, $siblingRows);
+
         $newestSeen = null;
-        foreach ($upstreamRows as $v) {
-            $n = VersionEvaluator::normalize($v['version']);
+        foreach ($seenRows as $v) {
+            $n = VersionEvaluator::normalize($evalVersion((string) $v['ev']));
             if ($n !== null && ($newestSeen === null || version_compare($n, $newestSeen, '>'))) {
                 $newestSeen = $n;
             }
         }
-        $evaluator = new VersionEvaluator($product, $newestSeen, $minVersion, array_column($upstreamRows, 'version'));
+        $evaluator = new VersionEvaluator($product, $newestSeen, $minVersion, array_map($evalVersion, array_map('strval', array_column($seenRows, 'ev'))));
 
         // vendor list (Chrome, Edge): the most exact reference there is
         $vendorKey = null;
@@ -546,10 +612,6 @@ final class ReportBuilder
             }
         }
 
-        // NVD: exact check, only when the whole data of the product is available
-        $vulnProduct = $anyUpstream ? $this->resolveVulnProduct($name, $upstreamRows) : null;
-        $precise     = $vulnProduct !== null && $this->vuln->isComplete($vulnProduct);
-
         $counts = array_fill_keys(array_keys(VersionEvaluator::COLORS), 0);
         $total  = 0;
         $rated  = [];
@@ -559,13 +621,21 @@ final class ReportBuilder
         // its own ("Microsoft UI Xaml 2.5" 2.52012.2002.0 beside "Microsoft UI Xaml 2.8" 8.2501.31001.0):
         // a weak comparison only within that line
         $lines = [];
-        foreach ($upstreamRows as $u) {
-            $lines[self::nameLine((string) ($u['raw'] ?? ''), (string) $u['version'])][] = (string) $u['version'];
+        foreach ($seenRows as $u) {
+            $lines[self::nameLine((string) ($u['raw'] ?? ''), (string) $u['version'])][] = $evalVersion((string) $u['ev']);
         }
         foreach ($versions as $v) {
             $line = self::nameLine((string) ($v['raw'] ?? ''), (string) $v['version']);
-            $r = $evaluator->evaluate($v['version'], count($lines) > 1 ? ($lines[$line] ?? null) : null) + ['age_days' => null, 'rollout' => false, 'no_red' => false,
+            $r = $evaluator->evaluate($evalVersion((string) $v['ev']), count($lines) > 1 ? ($lines[$line] ?? null) : null) + ['age_days' => null, 'rollout' => false, 'no_red' => false,
                                                          'evidence' => null, 'reason' => '', 'vendor' => null];
+            if ($isJava) {
+                // shown the Java way: "8u511", not "8.0.511"
+                foreach (['latest', 'cycle_latest', 'line_latest'] as $k) {
+                    if (is_string($r[$k] ?? null) && ($jp = VersionUtil::parse($r[$k], VersionUtil::STYLE_JAVA)) !== null) {
+                        $r[$k] = VersionUtil::format($jp, VersionUtil::STYLE_JAVA);
+                    }
+                }
+            }
             $common = [
                 'version'   => $v['version'],
                 'computers' => $v['computers'],
@@ -667,7 +737,7 @@ final class ReportBuilder
             $r['outside']  = !empty($v['outside']);
             $r['distro']   = VersionEvaluator::isDistroPackage($v['version']) && !DistroCatalog::isThirdParty($v['version']);
 
-            $findings = $precise && $fits ? $this->vuln->scan($vulnProduct, $v['version']) : null;
+            $findings = $precise && $fits ? $this->vuln->scan($vulnProduct, (string) $v['ev']) : null;
             $sum      = self::summarize($findings);
             // Outdated and a serious (CVSS >= 7) or actively exploited known vulnerability of this
             // exact version = security update missing, at once (evidence, no grace period).
@@ -676,6 +746,24 @@ final class ReportBuilder
                 $r = VersionEvaluator::applySecurity($r);
                 $r['evidence'] = 'cve';
                 $r['rollout']  = false;
+            }
+            // "Newest" only because GLPI has no newer installation (weak reference), but the
+            // vulnerability data proves a newer release: a fixed version ("< 2.7.7"), or a last
+            // affected version above the installed one (Java 8 Update 201 alone in GLPI, NVD: up
+            // to 8u491 affected). Security update missing. A last affected version equal to the
+            // installed one proves nothing (21.0.13.1 with "<= 21.0.13": stays orange).
+            $target = $findings !== null && $findings !== [] ? VulnMatcher::updateTarget($findings) : null;
+            $newer  = $target !== null && (!$target['gt'] || VersionUtil::compare((array) $target['parts'],
+                VersionUtil::parse((string) $v['ev'], (string) ($vulnProduct['style'] ?? VersionUtil::STYLE_DEFAULT)) ?? []) > 0);
+            if ($precise && $newer && !empty($r['weak']) && $r['status'] === VersionEvaluator::CURRENT && !$r['distro']
+                && (($sum['max'] ?? 0) >= Cvss::HIGH_FROM || $sum['kev'] > 0)) {
+                $r['status']   = VersionEvaluator::SECURITY;
+                $r['color']    = VersionEvaluator::COLORS[VersionEvaluator::SECURITY];
+                $r['evidence'] = 'cve';
+                $r['rollout']  = false;
+                $r['latest']   = $sum['update_to']; // the fix version ("≥ 8u492")
+                $r['cycle_latest'] = null;
+                $r['reason']   = 'fix_exists';
             }
             // Newest version, but a serious (CVSS >= 7) or actively exploited (CISA KEV)
             // vulnerability still affects it: "up to date, but vulnerable" (orange).
@@ -1488,6 +1576,26 @@ final class ReportBuilder
      * version does not start with them ("Microsoft UI Xaml 2.8" with 8.2501.31001.0 -> "2.8"); '' otherwise
      * ("7-Zip 23.01 (x64)" with 23.01, "PHP 8.2.7" with 8.2.7).
      */
+    /**
+     * The real release of an MSI build ("OpenVPN 2.6.7-I001 amd64" installed as 2.6.701 or 2.6.7):
+     * null when the name has no "x.y.z-Innn" mark or the installed version does not belong to it.
+     */
+    public static function installerVersion(string $raw, string $version): ?string
+    {
+        if (!preg_match('/(?<![\d.])(\d+\.\d+\.(\d+))-I\d{3}(?![\d])/', $raw, $m)) {
+            return null;
+        }
+        $base = $m[1];
+        $head = substr($base, 0, (int) strrpos($base, '.') + 1);
+        if ($version === $base) {
+            return $base;
+        }
+        if (preg_match('/^' . preg_quote($head, '/') . preg_quote($m[2], '/') . '\d{2}(?:\.0)?$/', $version)) {
+            return $base;
+        }
+        return null;
+    }
+
     public static function nameLine(string $raw, string $version): string
     {
         $inName = SoftwareFamily::versionFromName($raw);
@@ -1500,6 +1608,12 @@ final class ReportBuilder
         $n = array_slice(array_map('intval', explode('.', (string) VersionEvaluator::normalize($inName))), 0, 2);
         $i = array_map('intval', explode('.', $v));
         return array_slice($i, 0, count($n)) === $n ? '' : implode('.', $n);
+    }
+
+    /** Oracle Java / OpenJDK names ("Java 8 Update 201 (64-bit)", "Java(TM) SE Runtime Environment 8"). */
+    public static function looksLikeJava(string $name): bool
+    {
+        return preg_match('/^(?:Java(?:\(TM\))?\s+(?:\d+\s+Update\b|SE\b)|Java\s+\d+\s*$|(?:Oracle\s+)?(?:JDK|JRE)\b)/i', trim($name)) === 1;
     }
 
     /** Windows app frameworks that apps install side by side (no update order between versions). */

@@ -10,6 +10,9 @@ msgstr "„Fix angekündigt“: Der Fix steht in den Sicherheitsdaten, aber die 
 msgid "%1$d–%2$d of %3$d"
 msgstr "%1$d–%2$d von %3$d"
 
+msgid "%1$s of %2$s programs"
+msgstr "%1$s von %2$s Programmen"
+
 msgid "%d affected installations"
 msgstr "%d betroffene Installationen"
 
@@ -91,11 +94,11 @@ msgstr "Laut CISA KEV aktiv ausgenutzt, aber die NVD hat dazu keine Versionsdate
 msgid "Actively exploited only"
 msgstr "Nur aktiv ausgenutzte"
 
-msgid "actively exploited vulnerabilities (CISA KEV)"
-msgstr "aktiv ausgenutzte Lücken (CISA KEV)"
-
 msgid "Actively exploited vulnerabilities (CISA KEV)"
 msgstr "Aktiv ausgenutzte Sicherheitslücken (CISA KEV)"
+
+msgid "actively exploited vulnerabilities (CISA KEV)"
+msgstr "aktiv ausgenutzte Lücken (CISA KEV)"
 
 msgid "actively exploited vulnerability (CISA KEV) affects this version"
 msgstr "aktiv ausgenutzte Sicherheitslücke (CISA KEV) betrifft diese Version"
@@ -114,6 +117,9 @@ msgstr "Betroffene Software"
 
 msgid "Affected versions"
 msgstr "Betroffene Versionen"
+
+msgid "All"
+msgstr "Alle"
 
 msgid "All %d with something to do"
 msgstr "Alle %d mit Handlungsbedarf"
@@ -154,10 +160,10 @@ msgstr "Ansible-Inventar (INI) dieser Rechner: Gruppen nach Dringlichkeit (sd_ke
 msgid "Apply"
 msgstr "Anwenden"
 
-msgid "As of"
+msgid "as of"
 msgstr "Stand"
 
-msgid "as of"
+msgid "As of"
 msgstr "Stand"
 
 msgid "At most %d exceptions are possible."
@@ -238,10 +244,10 @@ msgstr "Rechner"
 msgid "Computer view"
 msgstr "Rechner-Sicht"
 
-msgid "computers"
+msgid "Computers"
 msgstr "Rechner"
 
-msgid "Computers"
+msgid "computers"
 msgstr "Rechner"
 
 msgid "computers (CISA KEV)"
@@ -286,11 +292,11 @@ msgstr "erstellt von"
 msgid "Created in the report of a software (\"Accept risk…\"). At most 180 days; never valid for actively exploited vulnerabilities; void when a more serious vulnerability appears. Expired exceptions have no effect and are removed after 90 days."
 msgstr "Angelegt im Report einer Software („Risiko akzeptieren…“). Höchstens 180 Tage; nie gültig bei aktiv ausgenutzten Lücken; erlischt, wenn eine ernstere Lücke auftaucht. Abgelaufene Ausnahmen wirken nicht mehr und werden nach 90 Tagen entfernt."
 
-msgid "critical"
-msgstr "kritisch"
-
 msgid "Critical"
 msgstr "Kritisch"
+
+msgid "critical"
+msgstr "kritisch"
 
 msgid "Critical only"
 msgstr "Nur kritische"
@@ -520,6 +526,12 @@ msgstr "Ausgenutzte Lücken"
 msgid "Exploited vulnerabilities from the CISA KEV catalogue"
 msgstr "Ausgenutzte Lücken aus dem CISA KEV Katalog"
 
+msgid "Filter programs"
+msgstr "Programme filtern"
+
+msgid "Filter programs (name, version, status) …"
+msgstr "Programme filtern (Name, Version, Status) …"
+
 msgid "Filters"
 msgstr "Filter"
 
@@ -607,10 +619,10 @@ msgstr "unvollständig"
 msgid "install the security updates of the distribution on %d installations"
 msgstr "Sicherheitsupdates der Distribution auf %d Installationen einspielen"
 
-msgid "Installations"
+msgid "installations"
 msgstr "Installationen"
 
-msgid "installations"
+msgid "Installations"
 msgstr "Installationen"
 
 msgid "installations affected"
@@ -847,6 +859,9 @@ msgstr "Keine Installation dieser Software auf einem Rechner, den du sehen darfs
 msgid "No lifecycle data from endoflife.date yet: the newest version found in GLPI is used as reference."
 msgstr "Noch keine Lebenszyklus-Daten von endoflife.date: die neueste Version in GLPI dient als Referenz."
 
+msgid "No newer installation in GLPI, but the vulnerability data names a fixed version: a newer version exists."
+msgstr "Keine neuere Installation im GLPI, aber die Daten zur Sicherheitslücke nennen eine behobene Version: Es gibt eine neuere Version."
+
 msgid "No software found for these filters."
 msgstr "Keine Software für diese Filter gefunden."
 
@@ -906,6 +921,9 @@ msgstr "Noch nicht geladen."
 
 msgid "not on the newest version"
 msgstr "nicht auf der neuesten Version"
+
+msgid "Not rated"
+msgstr "Nicht bewertet"
 
 msgid "Not rated (no reliable source)"
 msgstr "Nicht bewertet (keine verlässliche Quelle)"
@@ -1129,10 +1147,10 @@ msgstr "Veröffentlicht"
 msgid "Quick filter…"
 msgstr "Schnellfilter…"
 
-msgid "Ransomware"
+msgid "ransomware"
 msgstr "Ransomware"
 
-msgid "ransomware"
+msgid "Ransomware"
 msgstr "Ransomware"
 
 msgid "Rate Debian / Ubuntu packages with the fix versions of the distribution"
@@ -1174,10 +1192,10 @@ msgstr "Rot: Dieses Release des Betriebssystems hat keinen Support mehr."
 msgid "Red: the release line gets no more updates (end of life)."
 msgstr "Rot: Diese Release-Linie bekommt keine Updates mehr (End of Life)."
 
-msgid "reference"
+msgid "Reference"
 msgstr "Referenz"
 
-msgid "Reference"
+msgid "reference"
 msgstr "Referenz"
 
 msgid "Reference released"
@@ -1198,11 +1216,11 @@ msgstr "Release-Linie noch unterstützt"
 msgid "release unknown"
 msgstr "Release unbekannt"
 
-msgid "Released"
-msgstr "Veröffentlicht"
-
 msgid "released"
 msgstr "veröffentlicht"
+
+msgid "Released"
+msgstr "Veröffentlicht"
 
 msgid "Releases"
 msgstr "Releases"
@@ -1552,10 +1570,10 @@ msgstr "Up-to-date, aber Lücke offen"
 msgid "update %d installations to %s"
 msgstr "%d Installationen auf %s aktualisieren"
 
-msgid "Update available"
+msgid "update available"
 msgstr "Update verfügbar"
 
-msgid "update available"
+msgid "Update available"
 msgstr "Update verfügbar"
 
 msgid "Update NVD data now"
@@ -1650,6 +1668,9 @@ msgstr "Was zuerst tun?"
 
 msgid "Where else in the inventory? (CVE view)"
 msgstr "Wo noch im Bestand? (CVE-Ansicht)"
+
+msgid "With CVE"
+msgstr "Mit CVE"
 
 msgid "with endoflife.date data"
 msgstr "mit endoflife.date Daten"

@@ -122,6 +122,13 @@ final class VersionUtil
      *
      * @return list<int>|null
      */
+    /** Java reading as dotted version ("8.0.2010.9" -> "8.0.201", "8u511" -> "8.0.511"), null if unreadable. */
+    public static function javaDotted(string $version): ?string
+    {
+        $p = self::parse($version, self::STYLE_JAVA);
+        return $p === null ? null : implode('.', $p);
+    }
+
     private static function parseJava(string $v): ?array
     {
         return self::javaParts($v)[0] ?? null;
@@ -149,6 +156,10 @@ final class VersionUtil
         // Oracle Windows installer: 8.0.<update * 10 + build digit>
         if ($parts[0] === 8 && isset($parts[2]) && $parts[2] >= 1000) {
             $parts[2] = intdiv($parts[2], 10);
+        }
+        // Java 8 has no minor versions: "8.121" / "1.8.121" means update 121 (8u121), not 8.121.0
+        if ($parts[0] === 8 && isset($parts[1]) && $parts[1] >= 1) {
+            $parts = [8, 0, $parts[1]];
         }
         $written = count($parts);
         return [array_slice(array_pad($parts, 3, 0), 0, 3), $written];

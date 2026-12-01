@@ -115,7 +115,7 @@
                   <p class="sd-muted">{{ __('No computer in the selected entities has an affected version.', 'softwaredeck') }}</p>
                {% else %}
                   <div class="table-responsive">
-                     <table class="table table-sm sd-table" id="sd-affected-table">
+                     <table class="table table-sm sd-table sd-table--zebra" id="sd-affected-table">
                         <thead>
                            <tr>
                               <th>{{ __('Computer', 'softwaredeck') }}</th>
@@ -155,7 +155,7 @@
          <p class="sd-muted">{{ __('No CVE matches.', 'softwaredeck') }}</p>
       {% else %}
          <div class="table-responsive">
-            <table class="table table-sm sd-table" id="sd-cves-table" data-sd-nosort>
+            <table class="table table-sm sd-table sd-table--zebra" id="sd-cves-table" data-sd-nosort>
                <thead>
                   <tr>
                      {% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: sorts, key: 'cve', label: 'CVE'} only %}

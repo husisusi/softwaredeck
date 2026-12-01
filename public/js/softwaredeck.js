@@ -1,7 +1,8 @@
 /*
  * Softwaredeck plugin for GLPI - GPL-3.0-or-later
  *
- * 1. Quick filter for tables: <input data-sd-filter="#table-id">, rows carry data-sd-text.
+ * 1. Quick filter for tables: <input data-sd-filter="#table-id">, rows carry data-sd-text;
+ *    optional buttons data-sd-flag (rows carry data-sd-flags), two-tone rows (sd-table--zebra).
  * 2. Background download of the vulnerability data: <div id="sd-feed" data-url="...">.
  *    Calls the plugin's "Feed/Step" URL one request after the other; every call
  *    does at most one request to the NVD on the server (see FeedController).
@@ -19,21 +20,110 @@
 
    // ---- 1. quick filter ------------------------------------------------------
 
-   function bind(input) {
-      if (input.dataset.sdBound) {
+   // Controls of one filter share data-sd-filter (a selector of the tables): one text field and
+   // optionally buttons with data-sd-flag (rows carry data-sd-flags). With data-sd-filter-local the
+   // selector is looked up inside the own .sd-page only (several tabs can be on one page).
+   function filterRoot(control) {
+      if (control.hasAttribute('data-sd-filter-local') && control.closest) {
+         return control.closest('.sd-page') || document;
+      }
+      return document;
+   }
+
+   function sameFilter(root, sel, query) {
+      return Array.prototype.filter.call(root.querySelectorAll(query), function (el) {
+         return el.getAttribute('data-sd-filter') === sel || el.getAttribute('data-sd-filter-count') === sel;
+      });
+   }
+
+   function applyFilter(control) {
+      var sel = control.getAttribute('data-sd-filter');
+      var root = filterRoot(control);
+      var needle = '';
+      var flag = '';
+      sameFilter(root, sel, '[data-sd-filter]').forEach(function (c) {
+         if (c.tagName === 'INPUT') {
+            needle = c.value.trim().toLowerCase();
+         } else if (c.getAttribute('aria-pressed') === 'true') {
+            flag = c.getAttribute('data-sd-flag') || '';
+         }
+      });
+      var active = needle !== '' || flag !== '';
+      var shown = 0;
+      var total = 0;
+      var tables;
+      try {
+         tables = root.querySelectorAll(sel);
+      } catch (e) {
          return;
       }
-      input.dataset.sdBound = '1';
-      input.addEventListener('input', function () {
-         var table = document.querySelector(input.getAttribute('data-sd-filter'));
-         if (!table) {
-            return;
-         }
-         var needle = input.value.trim().toLowerCase();
+      Array.prototype.forEach.call(tables, function (table) {
+         var any = false;
          table.querySelectorAll('tbody tr').forEach(function (row) {
             var text = row.getAttribute('data-sd-text') || '';
-            row.hidden = needle !== '' && text.indexOf(needle) === -1;
+            var flags = ' ' + (row.getAttribute('data-sd-flags') || '') + ' ';
+            var ok = (needle === '' || text.indexOf(needle) !== -1) && (flag === '' || flags.indexOf(' ' + flag + ' ') !== -1);
+            row.hidden = !ok;
+            total++;
+            if (ok) {
+               shown++;
+               any = true;
+            }
          });
+         restripe(table);
+         var section = table.closest ? table.closest('[data-sd-filter-section]') : null;
+         if (section) {
+            section.hidden = active && !any;
+            if (active && any && section.tagName === 'DETAILS') {
+               section.open = true;
+            }
+         }
+      });
+      sameFilter(root, sel, '[data-sd-filter-count]').forEach(function (c) {
+         var t = c.getAttribute('data-sd-count-text') || '%1$s / %2$s';
+         c.textContent = active ? t.replace('%1$s', String(shown)).replace('%2$s', String(total)) : '';
+      });
+   }
+
+   function bind(control) {
+      if (control.dataset.sdBound) {
+         return;
+      }
+      control.dataset.sdBound = '1';
+      if (control.tagName === 'INPUT') {
+         control.addEventListener('input', function () { applyFilter(control); });
+         control.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape' && control.value !== '') {
+               control.value = '';
+               applyFilter(control);
+               ev.preventDefault();
+            }
+         });
+         return;
+      }
+      control.addEventListener('click', function () {
+         var sel = control.getAttribute('data-sd-filter');
+         sameFilter(filterRoot(control), sel, 'button[data-sd-flag]').forEach(function (b) {
+            b.setAttribute('aria-pressed', b === control ? 'true' : 'false');
+         });
+         applyFilter(control);
+      });
+   }
+
+   // two-tone rows (class sd-table--zebra): only the visible rows count, so the stripes stay
+   // regular after filtering and sorting. Without JavaScript the CSS stripes every second row.
+   function restripe(table) {
+      if (!table.classList || !table.classList.contains('sd-table--zebra')) {
+         return;
+      }
+      table.setAttribute('data-sd-zebra', '1');
+      var alt = false;
+      table.querySelectorAll('tbody tr').forEach(function (row) {
+         if (row.hidden) {
+            return;
+         }
+         row.classList.toggle('sd-zebra-alt', alt);
+         alt = !alt;
       });
    }
 
@@ -190,8 +280,10 @@
    }
 
    function bindAll(root) {
-      root.querySelectorAll('input[data-sd-filter]').forEach(bind);
+      root.querySelectorAll('input[data-sd-filter], button[data-sd-flag]').forEach(bind);
+      root.querySelectorAll('[data-sd-js-only]').forEach(function (el) { el.hidden = false; });
       root.querySelectorAll('.sd-page table.sd-table, table.sd-table').forEach(bindSort);
+      root.querySelectorAll('table.sd-table--zebra').forEach(restripe);
       root.querySelectorAll('button[data-sd-collapse]').forEach(bindCollapse);
    }
 
@@ -292,6 +384,7 @@
                   || (parseInt(ra.getAttribute('data-sd-pos'), 10) - parseInt(rb.getAttribute('data-sd-pos'), 10));
             });
             rows.forEach(function (r) { body.appendChild(r); });
+            restripe(table);
             Array.prototype.forEach.call(headRow.cells, function (other) { other.removeAttribute('aria-sort'); });
             th.setAttribute('aria-sort', dir);
          });

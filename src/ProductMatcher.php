@@ -39,6 +39,8 @@ final class ProductMatcher
         '^microsoft\s+build\s+of\s+openjdk'                          => 'microsoft-build-of-openjdk',
         '^amazon\s+corretto'                                            => 'amazon-corretto',
         '^(azul\s+)?zulu\b'                                            => 'azul-zulu',
+        // Oracle's own Java installers ("Java 8 Update 201", "Java(TM) SE Development Kit 21.0.5")
+        '^java(\(tm\))?\s+(\d+\s+update\b|se\s+(runtime\s+environment|development\s+kit)\b)' => 'oracle-jdk',
     ];
 
     /** @var array<string, true> slugs present in the catalogue */

@@ -95,6 +95,8 @@ final class ExceptionController extends AbstractPageController
         $filters = ReportFilters::fromArray(['software' => $software]);
         $repo    = new SoftwareRepository();
         [$builder] = self::makeBuilder();
+        [$totals, $osTotals] = self::inventoryTotals($builder, $repo, $filters);
+        $builder->useInventory($totals, $osTotals); // other installer variants (EXE / MSI) of the product
         $detail  = $builder->buildDetail(
             $software,
             $repo->getInstallations($filters, $repo->getFamilyNames($filters)),

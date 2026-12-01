@@ -140,6 +140,8 @@ final class ReportController extends AbstractPageController
     private function buildParams(ReportFilters $filters, SoftwareRepository $repo): array
     {
         [$builder, $sources] = self::makeBuilder();
+        [$totals, $osTotals] = self::inventoryTotals($builder, $repo, $filters);
+        $builder->useInventory($totals, $osTotals); // other installer variants (EXE / MSI) of the product
         $detail  = $builder->buildDetail(
             $filters->software,
             $repo->getInstallations($filters, $repo->getFamilyNames($filters)),

@@ -431,4 +431,11 @@ NEW_DE = [
  ('CISA KEV names only the software, not the versions', 'CISA KEV nennt nur die Software, nicht die Versionen: jede Version, die nicht die neueste ist, kann betroffen sein.'),
  ('Data: endoflife.date (MIT licence), CISA KEV (CC0), EPSS by FIRST', 'Daten: endoflife.date (MIT-Lizenz), CISA KEV (CC0), EPSS von FIRST (siehe www.first.org/epss), CVE-Einträge des CVE-Programms (CVE® ist eine eingetragene Marke der MITRE Corporation), OSV, Debian, Ubuntu, Google, Microsoft. Lizenzen und Hinweise: THIRD-PARTY-NOTICES.md im Plugin-Ordner.'),
  ('No verdict: Windows framework that apps install side by side.', 'Keine Bewertung: Windows-Framework, das Apps nebeneinander installieren. Eine ältere Version bleibt absichtlich, solange eine App sie braucht, und Windows bzw. der Store aktualisieren sie mit den Apps.'),
+ ('No newer installation in GLPI, but the vulnerability data names a fixed version', 'Keine neuere Installation im GLPI, aber die Daten zur Sicherheitslücke nennen eine behobene Version: Es gibt eine neuere Version.'),
+    ('%1$s of %2$s programs', '%1$s von %2$s Programmen'),
+    ('All', 'Alle'),
+    ('Filter programs', 'Programme filtern'),
+    ('Filter programs (name, version, status) …', 'Programme filtern (Name, Version, Status) …'),
+    ('Not rated', 'Nicht bewertet'),
+    ('With CVE', 'Mit CVE'),
 ]

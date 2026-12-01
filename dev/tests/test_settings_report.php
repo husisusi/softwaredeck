@@ -197,6 +197,6 @@ T::test('ReportBuilder: names with the version inside are recognised after group
     T::eq($by['PHP (x64)']['cve_critical'], 2);
     T::eq($by['Python (64-bit)']['cve_max'], 8.0, 'Python MSI number 3.12.1150.0 is read as 3.12.1');
     T::eq($by['OpenSSL']['cve_max'], 7.0);
-    T::eq($by['Java 8 Update 381 (64-bit)']['cve_max'], 9.0, 'Java 8u381 <= 8u391');
+    T::eq($by['Java 8 Update (64-bit)']['cve_max'], 9.0, 'Java 8u381 <= 8u391 (all Java 8 updates are one family)');
     T::eq($by['Java(TM) SE Development Kit (64-bit)']['cve_total'], 0, 'Java 17 is not hit by the Java 8 entries');
 });

@@ -5,7 +5,7 @@ Das Plugin **liest nur**: Es schreibt nichts in die GLPI-Datenbank und schickt n
 Es lädt öffentliche Daten (Support-Enden, Sicherheitslücken, Versionslisten der Hersteller, Paketlisten der
 Distributionen) und vergleicht auf deinem Server.
 
-Version 1.0.4 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
+Version 1.1.0 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
 
 ---
 
@@ -92,7 +92,9 @@ Knotenquelle in Rundeck. Es stehen nur Rechnernamen drin, die gültige Hostnamen
 ### Reiter „Softwaredeck“ in GLPI
 Bei jeder Software und jedem Computer gibt es den Reiter „Softwaredeck“ (nur lesen):
 - **Software:** Bewertung der Versionen dieses Eintrags, Lücken, Rechner mit Handlungsbedarf (max. 200), Link zum ganzen Bericht.
-- **Computer:** seine Programme mit Handlungsbedarf zuerst, aktuelle und nicht bewertbare zugeklappt.
+- **Computer:** seine Programme mit Handlungsbedarf zuerst, aktuelle und nicht bewertbare zugeklappt. Oben eine **Filterleiste**: Suchfeld (Name, Version, Status; Taste `/` springt hinein, `Esc` leert es) und Knöpfe *Alle*, *Zu aktualisieren*, *Handlungsbedarf*, *Ausgenutzt*, *Kritisch*, *Mit CVE*, *Up-to-date*, *Nicht bewertet*. Zugeklappte Gruppen mit Treffern gehen auf, Gruppen ohne Treffer verschwinden, „x von y Programmen“ zeigt die Anzahl.
+
+Lange Listen (Reiter, Rechner-Sicht, Rechnerliste im Bericht, CVE-Ansicht) sind **zweifarbig** (jede zweite Zeile leicht abgesetzt), auch nach Filtern und Sortieren.
 
 Der Reiter startet keinen Download. Abschaltbar in den Einstellungen („Reiter und Geschwindigkeit“).
 

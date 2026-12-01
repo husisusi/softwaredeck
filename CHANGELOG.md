@@ -2,6 +2,50 @@
 
 All notable changes of Softwaredeck. Versions follow `setup.php` (`PLUGIN_SOFTWAREDECK_VERSION`).
 
+## 1.1.0
+
+* Computer tab: filter bar at the top – text filter (name, version, status, update target; `/` jumps into it, `Esc`
+  clears it) and buttons *All*, *To update*, *Action required*, *Exploited*, *Critical*, *With CVE*, *Up to date*,
+  *Not rated*. Folded groups with hits open, groups without hits are hidden, a counter shows "x of y programs".
+  Shown by the script only (without JavaScript nothing changes); nothing is loaded, it filters the page itself.
+* Two-tone rows in long lists (computer tab, computer view, computer list of the report, CVE view, affected computers):
+  every second visible row is slightly shaded, also after filtering and sorting; light and dark palette.
+
+## 1.0.8
+
+* Fix: one product with several installers is compared as one. The 7-Zip EXE installer registers as
+  "7-Zip 19.00 (x64)", the MSI as "7-Zip 26.06 (x64 edition)": two families, each compared only with its own newest
+  version in GLPI (EXE 19.00 → 26.02 although 26.06 is installed elsewhere). Families that differ only by
+  architecture / installer marks (x64, x86, amd64, 64-bit, "x64 edition", language tags) now share the newest
+  version in GLPI as reference - in the overview, the report, the computer view and the tabs. They stay separate rows.
+* Fix: versions with trailing zero parts are the same release (`26.06.00.0` = `26.06`).
+* Oracle's Java installers ("Java 8 Update 201", "Java(TM) SE Development Kit …") use the Oracle JDK lifecycle of
+  endoflife.date: the update target is the newest Java 8 update, not only the smallest version with the CVE fixes.
+
+## 1.0.7
+
+* Fix: OpenVPN installers write the build number into the version ("OpenVPN 2.6.7-I001 amd64" is installed as
+  `2.6.701`). This was read as newer than the newest 2.6 release and shown "up to date, vulnerability open". The
+  version is now rated and checked against the NVD as the real release (2.6.7) and still shown as installed.
+
+## 1.0.6
+
+* Fix: a version that is the newest **in GLPI** but has a serious (CVSS ≥ 7) or actively exploited vulnerability with a
+  released fix is no longer "up to date, vulnerability open" (orange) but "security update missing" (red), with the
+  fix version as update target. Real-world case: Java 8 Update 201, the only Java 8 in GLPI, NVD: fixed after 8u491.
+  Orange stays for the newest version when no newer release is proven (no fix yet, or the last affected version is the
+  installed one).
+* Fix: all updates of a Java line are one family ("Java 8 Update 201" and "Java 8 Update 471" → "Java 8 Update"), and
+  OpenVPN installer names ("OpenVPN 2.6.7-I001 amd64") are grouped as one product.
+
+## 1.0.5
+
+* Fix: Java 8 was rated "up to date" whatever its update: endoflife.date writes `8u511`, which was read as `8`, and the
+  Oracle installer writes `8.0.2010.9` for 8u201. Java versions are now compared the Java way (8u201 < 8u511), and the
+  update target is written `8u511`.
+* Fix: Java 8 versions like `8.121` / `1.8.121` mean update 121 (8u121), not 8.121.0. This made old Java 8 updates
+  look affected by vulnerabilities fixed long ago and showed fix versions like `≥ 8.121.1`.
+
 ## 1.0.4
 
 * Windows app frameworks that apps install side by side (Microsoft UI Xaml, VCLibs / Visual C++ UWP Runtime Package,

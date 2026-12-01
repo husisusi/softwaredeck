@@ -109,7 +109,8 @@ T::test('ReportBuilder: detail view (computers) carries the orange status and so
     T::eq(array_column($detail['segments'], 'status'), [VersionEvaluator::CURRENT_VULN, VersionEvaluator::SECURITY], 'bar: orange before red');
 });
 
-T::test('ReportBuilder: only a serious or exploited CVE makes "current" orange', function () {
+T::test('ReportBuilder: a serious or exploited CVE with a released fix makes the newest version in GLPI red', function () {
+    // PHP 8.2.20 is the newest in GLPI, but the NVD names the fix 8.2.30: a newer version exists
     $php = fn (float $score, bool $kev) => [nvd_cve('CVE-2026-9001', $score, '2026-08-01', [nvd_match('php:php', ['versionEndExcluding' => '8.2.30'])], ['kev' => $kev])];
     $rows = [['software' => 'PHP 8.2.20 (x64)', 'version' => '8.2.20', 'computers' => 2]];
     $status = function (array $items, array $opts = []) use ($rows) {
@@ -117,9 +118,12 @@ T::test('ReportBuilder: only a serious or exploited CVE makes "current" orange',
         return $r['items'][0]['versions'][0]['status'];
     };
     T::eq($status($php(6.9, false)), VersionEvaluator::CURRENT, 'medium: stays green');
-    T::eq($status($php(7.0, false)), VersionEvaluator::CURRENT_VULN, 'CVSS 7.0 is the border');
-    T::eq($status($php(9.8, false)), VersionEvaluator::CURRENT_VULN);
-    T::eq($status($php(4.0, true)), VersionEvaluator::CURRENT_VULN, 'actively exploited counts even when the score is low');
+    T::eq($status($php(7.0, false)), VersionEvaluator::SECURITY, 'CVSS 7.0 is the border');
+    T::eq($status($php(9.8, false)), VersionEvaluator::SECURITY);
+    T::eq($status($php(4.0, true)), VersionEvaluator::SECURITY, 'actively exploited counts even when the score is low');
+    // no fix known (open end): stays orange
+    $open = fn (float $score) => [nvd_cve('CVE-2026-9002', $score, '2026-08-01', [nvd_match('php:php', ['versionStartIncluding' => '8.2.0'])])];
+    T::eq($status($open(9.8)), VersionEvaluator::CURRENT_VULN, 'no fixed version: up to date, vulnerability open');
     // data of the product not complete: no exact check, so no orange either
     T::eq($status($php(9.8, false), ['loaded' => []]), VersionEvaluator::CURRENT, 'not precise = no claim');
 });

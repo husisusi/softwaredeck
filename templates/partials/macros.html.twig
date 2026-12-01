@@ -305,6 +305,7 @@
    {%- if v.no_red|default(false) %} {{ __('Possibly a correct Extended Stable installation: the vendor list has no data for that channel, so this is never red because of its age.', 'softwaredeck') }}{% endif -%}
    {%- if v.reason|default('') == 'not_precise' %} {{ __('The version number is not precise enough for the vendor list.', 'softwaredeck') }}{% endif -%}
    {%- if v.line_ended|default(false) %} {{ __('This release line gets no more updates (newest version of the line: %s). An update means changing to a newer line.', 'softwaredeck')|format(v.line_latest ?? '–') }}{% endif -%}
+   {%- if v.reason|default('') == 'fix_exists' %} {{ __('No newer installation in GLPI, but the vulnerability data names a fixed version: a newer version exists.', 'softwaredeck') }}{% endif -%}
    {%- if v.reason|default('') == 'win_framework' %} {{ __('No verdict: Windows framework that apps install side by side. An older version stays on purpose as long as an app needs it, and Windows / the Store update it with the apps.', 'softwaredeck') }}{% endif -%}
    {%- if v.reason|default('') == 'pkg_no_data' %} {{ __('No verdict: Linux package without data of the distribution. A newer version elsewhere in GLPI may belong to another release and never reach this one.', 'softwaredeck') }}{% endif -%}
    {%- if v.reason|default('') == 'name_line' %} {{ __('No verdict: the version does not fit the version line in the package name (e.g. an extension with its own version), so the data of that product does not apply.', 'softwaredeck') }}{% endif -%}

@@ -369,3 +369,31 @@ th.text-end .sd-sortbtn { justify-content: flex-end; }
 .sd-page .sd-pager__sizes strong { color: var(--sd-text); }
 .sd-page .sd-cvedetail__pcs { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
 @media print { .sd-page .sd-pager { display: none; } }
+
+/* Two-tone rows (sd-table--zebra): the script marks every second VISIBLE row (filter / sort),
+   without the script every second row. Colour from the text colour, so light and dark work. */
+.sd-page {
+   --sd-zebra: color-mix(in srgb, var(--sd-text) 6%, transparent);
+   --sd-zebra-hover: color-mix(in srgb, var(--sd-text) 10%, transparent);
+}
+.sd-page table.sd-table--zebra:not([data-sd-zebra]) > tbody > tr:nth-child(even) > td,
+.sd-page table.sd-table--zebra[data-sd-zebra] > tbody > tr.sd-zebra-alt > td { background-color: var(--sd-zebra); }
+.sd-page table.sd-table--zebra > tbody > tr:hover > td { background-color: var(--sd-zebra-hover); }
+
+/* Filter bar of the computer tab */
+.sd-page .sd-tabfilter { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; padding: 0.75rem 1.25rem; }
+.sd-page .sd-tabfilter .sd-quickfilter { max-width: 320px; flex: 1 1 220px; }
+.sd-page .sd-segmented { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.sd-page .sd-segmented__btn {
+   border: 1px solid var(--sd-border); border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.85rem;
+   background: var(--sd-surface); color: var(--sd-text); cursor: pointer; line-height: 1.5;
+}
+.sd-page .sd-segmented__btn:hover { background: var(--sd-zebra-hover); }
+.sd-page .sd-segmented__btn[aria-pressed="true"] { background: var(--sd-text); color: var(--sd-surface); border-color: var(--sd-text); }
+.sd-page .sd-segmented__btn[aria-pressed="true"] .sd-muted { color: inherit; opacity: 0.75; }
+.sd-page .sd-segmented__btn:focus-visible { outline: 2px solid var(--tblr-primary, #206bc4); outline-offset: 2px; }
+.sd-page .sd-tabfilter__count { font-size: 0.85rem; }
+@media print {
+   .sd-page .sd-tabfilter { display: none !important; }
+}
+.sd-page .sd-tabfilter[hidden], .sd-page [data-sd-filter-section][hidden], .sd-page table.sd-table > tbody > tr[hidden] { display: none !important; }
