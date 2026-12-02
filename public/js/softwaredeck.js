@@ -30,27 +30,75 @@
       return document;
    }
 
+   var FILTER_ATTRS = ['data-sd-filter', 'data-sd-filter-count', 'data-sd-filter-reset', 'data-sd-copy'];
+   var HIGHLIGHT_MAX_ROWS = 1500;
+
    function sameFilter(root, sel, query) {
       return Array.prototype.filter.call(root.querySelectorAll(query), function (el) {
-         return el.getAttribute('data-sd-filter') === sel || el.getAttribute('data-sd-filter-count') === sel;
+         return FILTER_ATTRS.some(function (a) { return el.getAttribute(a) === sel; });
+      });
+   }
+
+   function filterState(root, sel) {
+      var st = {needle: '', flag: ''};
+      sameFilter(root, sel, '[data-sd-filter]').forEach(function (c) {
+         if (c.tagName === 'INPUT') {
+            st.needle = c.value.trim().toLowerCase();
+         } else if (c.getAttribute('aria-pressed') === 'true') {
+            st.flag = c.getAttribute('data-sd-flag') || '';
+         }
+      });
+      return st;
+   }
+
+   // matches are marked with <mark class="sd-hit"> around text nodes (DOM only, no HTML strings)
+   function unmark(table) {
+      table.querySelectorAll('mark.sd-hit').forEach(function (m) {
+         var parent = m.parentNode;
+         while (m.firstChild) {
+            parent.insertBefore(m.firstChild, m);
+         }
+         parent.removeChild(m);
+         parent.normalize();
+      });
+   }
+
+   function mark(row, needle) {
+      var walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      while (walker.nextNode()) {
+         nodes.push(walker.currentNode);
+      }
+      nodes.forEach(function (node) {
+         var p = node.parentNode;
+         if (!p || /^(SCRIPT|STYLE|MARK)$/.test(p.nodeName) || (p.closest && p.closest('[hidden], [aria-hidden="true"]'))) {
+            return;
+         }
+         var cur = node;
+         var idx = cur.nodeValue.toLowerCase().indexOf(needle);
+         while (idx !== -1) {
+            var hit = cur.splitText(idx);
+            var rest = hit.splitText(needle.length);
+            var m = document.createElement('mark');
+            m.className = 'sd-hit';
+            hit.parentNode.replaceChild(m, hit);
+            m.appendChild(hit);
+            cur = rest;
+            idx = cur.nodeValue.toLowerCase().indexOf(needle);
+         }
       });
    }
 
    function applyFilter(control) {
-      var sel = control.getAttribute('data-sd-filter');
+      var sel = control.getAttribute('data-sd-filter') || control.getAttribute('data-sd-filter-reset');
       var root = filterRoot(control);
-      var needle = '';
-      var flag = '';
-      sameFilter(root, sel, '[data-sd-filter]').forEach(function (c) {
-         if (c.tagName === 'INPUT') {
-            needle = c.value.trim().toLowerCase();
-         } else if (c.getAttribute('aria-pressed') === 'true') {
-            flag = c.getAttribute('data-sd-flag') || '';
-         }
-      });
+      var st = filterState(root, sel);
+      var needle = st.needle;
+      var flag = st.flag;
       var active = needle !== '' || flag !== '';
       var shown = 0;
       var total = 0;
+      var marked = 0;
       var tables;
       try {
          tables = root.querySelectorAll(sel);
@@ -59,6 +107,7 @@
       }
       Array.prototype.forEach.call(tables, function (table) {
          var any = false;
+         unmark(table);
          table.querySelectorAll('tbody tr').forEach(function (row) {
             var text = row.getAttribute('data-sd-text') || '';
             var flags = ' ' + (row.getAttribute('data-sd-flags') || '') + ' ';
@@ -68,6 +117,10 @@
             if (ok) {
                shown++;
                any = true;
+               if (needle !== '' && marked < HIGHLIGHT_MAX_ROWS) {
+                  mark(row, needle);
+                  marked++;
+               }
             }
          });
          restripe(table);
@@ -83,6 +136,194 @@
          var t = c.getAttribute('data-sd-count-text') || '%1$s / %2$s';
          c.textContent = active ? t.replace('%1$s', String(shown)).replace('%2$s', String(total)) : '';
       });
+      sameFilter(root, sel, '[data-sd-filter-reset]').forEach(function (r) { r.hidden = !active; });
+      sameFilter(root, sel, 'input[data-sd-filter]').forEach(function (i) {
+         if (i._sdClear) {
+            i._sdClear.hidden = i.value === '';
+         }
+      });
+   }
+
+   function storeFlag(group, flag) {
+      var key = group.getAttribute('data-sd-remember');
+      if (!key || !/^[a-z]{1,20}$/.test(key)) {
+         return;
+      }
+      try {
+         if (flag === '') {
+            window.localStorage.removeItem('softwaredeck.' + key);
+         } else {
+            window.localStorage.setItem('softwaredeck.' + key, flag);
+         }
+      } catch (e) { /* storage off: nothing to remember */ }
+   }
+
+   // the last chosen status button (only a value of an existing button is used)
+   function restoreFlag(group) {
+      var key = group.getAttribute('data-sd-remember');
+      var flag = null;
+      try {
+         flag = key && /^[a-z]{1,20}$/.test(key) ? window.localStorage.getItem('softwaredeck.' + key) : null;
+      } catch (e) {
+         flag = null;
+      }
+      if (!flag || !/^[a-z]{1,20}$/.test(flag)) {
+         return;
+      }
+      Array.prototype.some.call(group.querySelectorAll('button[data-sd-flag]'), function (b) {
+         if (b.getAttribute('data-sd-flag') === flag) {
+            b.click();
+            return true;
+         }
+         return false;
+      });
+   }
+
+   // small "x" inside the search field: empties it and resets the text filter
+   function addClear(input, onClear) {
+      var wrap = document.createElement('span');
+      wrap.className = 'sd-filterwrap';
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'sd-filterwrap__clear';
+      x.textContent = '×';
+      var label = input.getAttribute('data-sd-clear-label') || 'Clear';
+      x.setAttribute('aria-label', label);
+      x.title = label;
+      x.hidden = input.value === '';
+      x.addEventListener('click', function () {
+         input.value = '';
+         x.hidden = true;
+         onClear();
+      });
+      wrap.appendChild(x);
+      input._sdClear = x;
+   }
+
+   // search field of a form (server search): "x" empties it; was the search already sent,
+   // the form is sent again without it, so the list shows everything again
+   function bindSearchBox(input) {
+      if (input.dataset.sdBound) {
+         return;
+      }
+      input.dataset.sdBound = '1';
+      addClear(input, function () {
+         if (input.hasAttribute('data-sd-clear-submit') && input.defaultValue !== '' && input.form) {
+            if (typeof input.form.requestSubmit === 'function') {
+               input.form.requestSubmit();
+            } else {
+               input.form.submit();
+            }
+            return;
+         }
+         input.focus();
+      });
+      input.addEventListener('input', function () {
+         input._sdClear.hidden = input.value === '';
+      });
+   }
+
+   // "Advanced search": the other filter fields fold away; open when one of them is set
+   function bindAdvanced(btn) {
+      if (btn.dataset.sdBound) {
+         return;
+      }
+      btn.dataset.sdBound = '1';
+      var panel = document.getElementById(btn.getAttribute('aria-controls') || '');
+      if (!panel || !panel.hasAttribute('data-sd-advanced')) {
+         return;
+      }
+      var set = function (open) {
+         panel.hidden = !open;
+         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      set(panel.getAttribute('data-sd-open') === '1');
+      btn.addEventListener('click', function () {
+         var open = panel.hidden;
+         set(open);
+         if (open) {
+            var first = panel.querySelector('select, input:not([type="hidden"])');
+            if (first) {
+               first.focus();
+            }
+         }
+      });
+   }
+
+   function copyText(text, ok, fail) {
+      if (navigator.clipboard && window.isSecureContext) {
+         navigator.clipboard.writeText(text).then(ok, function () { copyFallback(text, ok, fail); });
+         return;
+      }
+      copyFallback(text, ok, fail);
+   }
+
+   // http intranet pages have no clipboard API: a hidden text field and execCommand
+   function copyFallback(text, ok, fail) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var done = false;
+      try {
+         done = document.execCommand('copy');
+      } catch (e) {
+         done = false;
+      }
+      document.body.removeChild(ta);
+      (done ? ok : fail)();
+   }
+
+   function bindCopy(btn) {
+      if (btn.dataset.sdBound) {
+         return;
+      }
+      btn.dataset.sdBound = '1';
+      btn.addEventListener('click', function () {
+         var sel = btn.getAttribute('data-sd-copy');
+         var root = filterRoot(btn);
+         var names = [];
+         var seen = {};
+         var tables;
+         try {
+            tables = root.querySelectorAll(sel);
+         } catch (e) {
+            return;
+         }
+         Array.prototype.forEach.call(tables, function (table) {
+            var section = table.closest ? table.closest('[data-sd-filter-section]') : null;
+            if (section && section.hidden) {
+               return;
+            }
+            table.querySelectorAll('tbody tr').forEach(function (row) {
+               var n = row.getAttribute('data-sd-name') || '';
+               if (!row.hidden && n !== '' && !seen[n]) {
+                  seen[n] = true;
+                  names.push(n);
+               }
+            });
+         });
+         var status = btn.parentNode ? btn.parentNode.querySelector('[data-sd-copy-status]') : null;
+         var say = function (t) {
+            if (status) {
+               status.textContent = t;
+            }
+         };
+         if (names.length === 0) {
+            say('0');
+            return;
+         }
+         copyText(names.join('\n') + '\n', function () {
+            say((btn.getAttribute('data-sd-copied-text') || '%s').replace('%s', String(names.length)));
+         }, function () {
+            say(btn.getAttribute('data-sd-copy-failed') || '');
+         });
+      });
    }
 
    function bind(control) {
@@ -91,6 +332,10 @@
       }
       control.dataset.sdBound = '1';
       if (control.tagName === 'INPUT') {
+         addClear(control, function () {
+            applyFilter(control);
+            control.focus();
+         });
          control.addEventListener('input', function () { applyFilter(control); });
          control.addEventListener('keydown', function (ev) {
             if (ev.key === 'Escape' && control.value !== '') {
@@ -101,11 +346,37 @@
          });
          return;
       }
+      if (control.hasAttribute('data-sd-filter-reset')) {
+         control.addEventListener('click', function () {
+            var sel = control.getAttribute('data-sd-filter-reset');
+            var root = filterRoot(control);
+            var first = null;
+            sameFilter(root, sel, '[data-sd-filter]').forEach(function (c) {
+               if (c.tagName === 'INPUT') {
+                  c.value = '';
+                  first = first || c;
+               } else if (c.hasAttribute('data-sd-flag')) {
+                  c.setAttribute('aria-pressed', c.getAttribute('data-sd-flag') === '' ? 'true' : 'false');
+                  if (c.parentNode && c.parentNode.hasAttribute('data-sd-remember')) {
+                     storeFlag(c.parentNode, '');
+                  }
+               }
+            });
+            applyFilter(control);
+            if (first) {
+               first.focus();
+            }
+         });
+         return;
+      }
       control.addEventListener('click', function () {
          var sel = control.getAttribute('data-sd-filter');
          sameFilter(filterRoot(control), sel, 'button[data-sd-flag]').forEach(function (b) {
             b.setAttribute('aria-pressed', b === control ? 'true' : 'false');
          });
+         if (control.parentNode && control.parentNode.hasAttribute('data-sd-remember')) {
+            storeFlag(control.parentNode, control.getAttribute('data-sd-flag') || '');
+         }
          applyFilter(control);
       });
    }
@@ -280,8 +551,18 @@
    }
 
    function bindAll(root) {
-      root.querySelectorAll('input[data-sd-filter], button[data-sd-flag]').forEach(bind);
+      root.querySelectorAll('input[data-sd-filter], button[data-sd-flag], button[data-sd-filter-reset]').forEach(bind);
+      root.querySelectorAll('button[data-sd-copy]').forEach(bindCopy);
+      root.querySelectorAll('input[data-sd-clear-label]:not([data-sd-filter])').forEach(bindSearchBox);
+      root.querySelectorAll('button[data-sd-advanced-toggle]').forEach(bindAdvanced);
       root.querySelectorAll('[data-sd-js-only]').forEach(function (el) { el.hidden = false; });
+      root.querySelectorAll('[data-sd-nojs-only]').forEach(function (el) { el.hidden = true; });
+      root.querySelectorAll('[data-sd-remember]').forEach(function (g) {
+         if (!g.dataset.sdRestored) {
+            g.dataset.sdRestored = '1';
+            restoreFlag(g);
+         }
+      });
       root.querySelectorAll('.sd-page table.sd-table, table.sd-table').forEach(bindSort);
       root.querySelectorAll('table.sd-table--zebra').forEach(restripe);
       root.querySelectorAll('button[data-sd-collapse]').forEach(bindCollapse);

@@ -148,7 +148,7 @@
    <section class="sd-card">
       <div class="sd-card__titlebar">
          <h2 class="sd-card__title">{{ cve_query ? __('Result', 'softwaredeck') : __('CVEs in the inventory', 'softwaredeck') }} <span class="sd-muted">({{ cves_total|default(cves|length) }}{{ cves_total|default(cves|length) >= max_rows ? '+' : '' }})</span></h2>
-         <input type="search" class="form-control sd-quickfilter" data-sd-filter="#sd-cves-table"
+         <input type="search" data-sd-clear-label="{{ __('Clear filter', 'softwaredeck') }}" class="form-control sd-quickfilter" data-sd-filter="#sd-cves-table"
                 placeholder="{{ __('Quick filter…', 'softwaredeck') }}" aria-label="{{ __('Quick filter…', 'softwaredeck') }}">
       </div>
       {% if cves is empty %}

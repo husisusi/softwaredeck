@@ -69,7 +69,7 @@
    <div class="sd-card__titlebar">
       <h2 class="sd-card__title">{{ in_tab|default(false) ? __('Computers that need an update', 'softwaredeck') : __('Computers', 'softwaredeck') }} <span class="sd-muted">({{ r.machines|length }}{% if in_tab|default(false) %} / {{ machines_all|default(0) }}{% endif %})</span></h2>
       {% if not print_mode|default(false) %}
-         <input type="search" class="form-control sd-quickfilter sd-noprint" data-sd-filter="#sd-machines-table"
+         <input type="search" data-sd-clear-label="{{ __('Clear filter', 'softwaredeck') }}" class="form-control sd-quickfilter sd-noprint" data-sd-filter="#sd-machines-table"
                 placeholder="{{ __('Quick filter…', 'softwaredeck') }}" aria-label="{{ __('Quick filter…', 'softwaredeck') }}">
       {% endif %}
    </div>

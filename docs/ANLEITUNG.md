@@ -5,7 +5,7 @@ Das Plugin **liest nur**: Es schreibt nichts in die GLPI-Datenbank und schickt n
 Es lädt öffentliche Daten (Support-Enden, Sicherheitslücken, Versionslisten der Hersteller, Paketlisten der
 Distributionen) und vergleicht auf deinem Server.
 
-Version 1.1.0 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
+Version 1.3.1 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
 
 ---
 
@@ -67,6 +67,13 @@ und „Pro Seite“. Ein Klick auf eine Spaltenüberschrift sortiert die ganze L
 Der Verlauf zeichnet einen Wert pro Tag auf, wenn die Übersicht **ohne Filter** geöffnet wird (sonst würde die Kurve springen).
 Die Inventar-Summen werden 5 Minuten aufgehoben; dann steht „Inventar-Summen vom HH:MM · neu lesen“.
 
+**Suche und Filter:** Oben steht immer das Suchfeld (Wörter müssen alle passen, `-wort` schließt aus, `"zwei Wörter"`
+genau so, `*` beliebig, eine CVE-Nummer zeigt die Software mit dieser CVE). Das **×** im Feld nimmt die Suche wieder
+heraus. Daneben **Erweiterte Suche**: Entität, Status, Typ, Betriebssystem, Mindestversion und „Anzeigen“ klappen auf;
+die Zahl am Knopf zeigt, wie viele davon gerade gesetzt sind (dann ist der Bereich schon offen). Gesetzte Filter stehen
+als kleine Schilder unter der Suche, jedes mit **×** zum Entfernen; **Alles zurücksetzen** löscht alle. Die Filter
+werden pro Benutzer gemerkt, bis man sie zurücksetzt. Ohne JavaScript sind alle Felder sichtbar.
+
 ### Bericht einer Software
 Klick auf eine Software: Versionen mit Bewertung („Warum?“ im Tooltip), Sicherheitslücken (CVE-Liste mit CVSS, EPSS,
 „Behoben in“, CISA-Frist „beheben bis …“, Tag „CNA“/„CISA“ bei Versionen aus dem CVE-Eintrag), bei Debian/Ubuntu die
@@ -92,9 +99,12 @@ Knotenquelle in Rundeck. Es stehen nur Rechnernamen drin, die gültige Hostnamen
 ### Reiter „Softwaredeck“ in GLPI
 Bei jeder Software und jedem Computer gibt es den Reiter „Softwaredeck“ (nur lesen):
 - **Software:** Bewertung der Versionen dieses Eintrags, Lücken, Rechner mit Handlungsbedarf (max. 200), Link zum ganzen Bericht.
-- **Computer:** seine Programme mit Handlungsbedarf zuerst, aktuelle und nicht bewertbare zugeklappt. Oben eine **Filterleiste**: Suchfeld (Name, Version, Status; Taste `/` springt hinein, `Esc` leert es) und Knöpfe *Alle*, *Zu aktualisieren*, *Handlungsbedarf*, *Ausgenutzt*, *Kritisch*, *Mit CVE*, *Up-to-date*, *Nicht bewertet*. Zugeklappte Gruppen mit Treffern gehen auf, Gruppen ohne Treffer verschwinden, „x von y Programmen“ zeigt die Anzahl.
+- **Computer:** seine Programme mit Handlungsbedarf zuerst, aktuelle und nicht bewertbare zugeklappt. Oben eine **Filterleiste**: Suchfeld (Name, Version, Status, Quelle; Taste `/` springt hinein, `Esc` oder das kleine **×** leert es, Treffer werden gelb markiert) und Knöpfe *Alle*, *Zu aktualisieren*, *Handlungsbedarf*, *Ausgenutzt*, *Kritisch*, *Mit CVE*, *Up-to-date*, *Quelle nicht geprüft*, *Nicht bewertet*. Der zuletzt gewählte Knopf bleibt für den nächsten Computer aktiv (nur im eigenen Browser gespeichert). Zugeklappte Gruppen mit Treffern gehen auf, Gruppen ohne Treffer verschwinden, „x von y Programmen“ zeigt die Anzahl. **Filter zurücksetzen** leert alles auf einmal, **Namen kopieren** kopiert die Namen der angezeigten Programme (einer je Zeile, z. B. für `apt` oder ein Ticket).
+  - Oben steht das **letzte Inventar** des Computers; ab 7 Tagen gelb mit Hinweis (neuere Updates kennt GLPI dann noch nicht).
+  - Spalte **Quelle**: woher die Bewertung kommt (Sicherheitsdaten, Paketliste, Sury, Herstellerliste, endoflife.date, Release-Support, GLPI-Vergleich).
+  - **Quelle nicht geprüft** (nur Debian/Ubuntu): Pakete, für die nur die neueste Version im GLPI spricht, weil Softwaredeck die Paketlisten ihrer Quelle nicht lädt (Docker, Mozilla, Zentyal, Backports, von Hand installiert). Sie zählen **nicht** als „Up-to-date“. Auf dem Computer mit `apt list --upgradable` prüfen.
 
-Lange Listen (Reiter, Rechner-Sicht, Rechnerliste im Bericht, CVE-Ansicht) sind **zweifarbig** (jede zweite Zeile leicht abgesetzt), auch nach Filtern und Sortieren.
+Lange Listen (Reiter, Rechner-Sicht, Rechnerliste im Bericht, CVE-Ansicht) sind **zweifarbig** (jede zweite Zeile leicht abgesetzt), auch nach Filtern und Sortieren. Jedes Suchfeld des Plugins hat ein **×** zum Leeren und markiert die Treffer.
 
 Der Reiter startet keinen Download. Abschaltbar in den Einstellungen („Reiter und Geschwindigkeit“).
 

@@ -382,7 +382,7 @@
       {% if report is not null %}
          <span class="sd-chip">{{ __('Version check', 'softwaredeck') }}:
             <strong>
-               {% if report.source|default('') == 'distro' %}{{ __('fix versions of the distribution (per release)', 'softwaredeck') }}{% elseif report.product %}endoflife.date/{{ report.product }}{% else %}{{ __('newest version in GLPI', 'softwaredeck') }}{% endif %}
+               {% if report.source|default('') == 'none' %}–{% elseif report.source|default('') == 'distro' %}{{ __('fix versions of the distribution (per release)', 'softwaredeck') }}{% elseif report.product %}endoflife.date/{{ report.product }}{% else %}{{ __('newest version in GLPI', 'softwaredeck') }}{% endif %}
                {% if report.latest %} → {{ report.latest }}{% endif %}
             </strong>
          </span>

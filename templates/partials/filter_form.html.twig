@@ -1,102 +1,158 @@
-{# Filter form (GET, read-only: no CSRF token needed). Expects: filters, options, action, with_software, with_show #}
-   {% set reset_url = action ~ '?reset=1' ~ (with_software ? '&software=' ~ filters.software|url_encode : '') %}
-<details class="sd-card sd-filters" {{ open_filters|default(false) ? 'open' : '' }}>
-   <summary class="sd-filters__summary">
-      <i class="ti ti-filter" aria-hidden="true"></i> {{ __('Filters', 'softwaredeck') }}
-      {% if filters.isFiltered() %}
-         <span class="sd-badge sd-badge--warning" title="{{ __('Filters are kept until you click Reset.', 'softwaredeck') }}">{{ __('active', 'softwaredeck') }}</span>
-         <a class="sd-filters__reset" href="{{ reset_url }}">{{ __('Reset', 'softwaredeck') }}</a>
-      {% endif %}
-   </summary>
-   <form method="get" action="{{ action }}" class="sd-filters__form">
-      <input type="hidden" name="sd_form" value="{{ with_software ? 'report' : 'overview' }}">
-      {% if with_software %}
-         <label class="sd-field">
-            <span class="sd-field__head">{{ __('Software', 'softwaredeck') }}</span>
-            <input type="text" class="form-control" name="software" value="{{ filters.software }}" maxlength="255" required>
-         </label>
-      {% else %}
-         <label class="sd-field sd-field--wide">
-            <span class="sd-field__head">{{ __('Search software', 'softwaredeck') }}</span>
-            <input type="search" class="form-control" name="search" value="{{ filters.search }}" maxlength="100"
-                   placeholder="{{ __('e.g. java -runtime, php*-fpm, CVE-2026-1234', 'softwaredeck') }}"
-                   title="{{ __('Several words: all must match. -word: must not match. "two words": exactly this text. *: any text. A CVE number shows the software with this CVE.', 'softwaredeck') }}">
-         </label>
-      {% endif %}
+{# Filter form (GET, read-only: no CSRF token needed). Expects: filters, options, action, with_software, with_show
+   Search field always visible (with "x"), the other fields under "Advanced search"; active filters as chips. #}
+{% set sfx = with_software ? 'r' : 'o' %}
+{% set form_name = with_software ? 'report' : 'overview' %}
+{% set reset_url = action ~ '?reset=1' ~ (with_software ? '&software=' ~ filters.software|url_encode : '') %}
+{# links that change one value: with sd_form, so the remembered filters change as well #}
+{% set base = {'sd_form': form_name} %}
 
-      {% for field in [
-         {name: 'entities_id', label: __('Entity', 'softwaredeck'), list: options.entities, value: filters.entityId},
-         {name: 'states_id', label: __('Status', 'softwaredeck'), list: options.states, value: filters.stateId ?: null},
-         {name: 'computertypes_id', label: __('Type', 'softwaredeck'), list: options.types, value: filters.typeId ?: null},
-      ] %}
-         <div class="sd-field">
-            <div class="sd-field__head">
-               <label for="sd-f-{{ field.name }}-{{ with_software ? 'r' : 'o' }}">{{ field.label }}</label>
-               {% if field.name == 'entities_id' %}
-                  <label class="sd-field__opt" title="{{ __('Include sub-entities', 'softwaredeck') }}">
-                     <input class="form-check-input" type="checkbox" name="sub_entities" value="1" {{ filters.withSubEntities ? 'checked' : '' }}>
-                     {{ __('+ sub-entities', 'softwaredeck') }}
-                  </label>
+{# active advanced filters (chips with "x") #}
+{% set chips = [] %}
+{% if filters.entityId is not null %}
+   {% set chips = chips|merge([{'label': __('Entity', 'softwaredeck'), 'value': (options.entities[filters.entityId] ?? filters.entityId) ~ (filters.withSubEntities ? ' ' ~ __('+ sub-entities', 'softwaredeck') : ''), 'off': {'entities_id': '', 'sub_entities': ''}}]) %}
+{% endif %}
+{% if filters.stateId %}
+   {% set chips = chips|merge([{'label': __('Status', 'softwaredeck'), 'value': options.states[filters.stateId] ?? filters.stateId, 'off': {'states_id': ''}}]) %}
+{% endif %}
+{% if filters.typeId %}
+   {% set chips = chips|merge([{'label': __('Type', 'softwaredeck'), 'value': options.types[filters.typeId] ?? filters.typeId, 'off': {'computertypes_id': ''}}]) %}
+{% endif %}
+{% if filters.os != '' %}
+   {% set chips = chips|merge([{'label': __('Operating system', 'softwaredeck'), 'value': filters.os, 'off': {'os': ''}}]) %}
+{% endif %}
+{% if filters.minVersion %}
+   {% set chips = chips|merge([{'label': __('Minimum version', 'softwaredeck'), 'value': filters.minVersion, 'off': {'min_version': ''}}]) %}
+{% endif %}
+{% set show_labels = {
+   'all': __('All software', 'softwaredeck'),
+   'problems': __('Only with outdated or vulnerable installations', 'softwaredeck'),
+   'eol': __('Only with end-of-life installations', 'softwaredeck'),
+   'unmatched': __('Only without endoflife.date data', 'softwaredeck'),
+   'cve': __('Only with known vulnerabilities (CVE)', 'softwaredeck'),
+   'critical': __('Only with critical vulnerabilities (CVSS 9.0+)', 'softwaredeck'),
+   'unchecked': __('Only not checked exactly for vulnerabilities', 'softwaredeck'),
+} %}
+{% if with_show and filters.show != 'all' %}
+   {% set chips = chips|merge([{'label': __('Show', 'softwaredeck'), 'value': show_labels[filters.show] ?? filters.show, 'off': {'show': ''}}]) %}
+{% endif %}
+
+<section class="sd-card sd-filters">
+   <form method="get" action="{{ action }}" class="sd-filters__wrap" role="search">
+      <input type="hidden" name="sd_form" value="{{ form_name }}">
+
+      <div class="sd-searchrow">
+         <div class="sd-searchbox">
+            {% if with_software %}
+               <label class="visually-hidden" for="sd-q-{{ sfx }}">{{ __('Software', 'softwaredeck') }}</label>
+               <input type="text" class="form-control" id="sd-q-{{ sfx }}" name="software" value="{{ filters.software }}" maxlength="255" required
+                      placeholder="{{ __('Software', 'softwaredeck') }}" data-sd-clear-label="{{ __('Clear search', 'softwaredeck') }}" autocomplete="off">
+            {% else %}
+               <label class="visually-hidden" for="sd-q-{{ sfx }}">{{ __('Search software', 'softwaredeck') }}</label>
+               <i class="ti ti-search sd-searchbox__icon" aria-hidden="true"></i>
+               <input type="search" class="form-control sd-searchbox__input" id="sd-q-{{ sfx }}" name="search" value="{{ filters.search }}" maxlength="100"
+                      placeholder="{{ __('Search software … e.g. java -runtime, php*-fpm, CVE-2026-1234', 'softwaredeck') }}"
+                      title="{{ __('Several words: all must match. -word: must not match. "two words": exactly this text. *: any text. A CVE number shows the software with this CVE.', 'softwaredeck') }}"
+                      data-sd-clear-label="{{ __('Clear search', 'softwaredeck') }}" data-sd-clear-submit autocomplete="off">
+               {% if filters.search != '' %}
+                  {# without JavaScript: a link that removes the search (the script puts its own "x" into the field) #}
+                  <a class="sd-searchbox__nojs" data-sd-nojs-only href="{{ action }}?{{ filters.toQuery(base|merge({'search': ''}))|url_encode }}"
+                     title="{{ __('Clear search', 'softwaredeck') }}" aria-label="{{ __('Clear search', 'softwaredeck') }}">×</a>
                {% endif %}
-            </div>
-            <select class="form-select" id="sd-f-{{ field.name }}-{{ with_software ? 'r' : 'o' }}" name="{{ field.name }}">
-               {# "(all)" has an empty value: the GLPI root entity really has the id 0 #}
-               <option value="" {{ field.value is null ? 'selected' : '' }}>{{ __('(all)', 'softwaredeck') }}</option>
-               {% for id, name in field.list %}
-                  <option value="{{ id }}" {{ field.value is not null and id == field.value ? 'selected' : '' }}>{{ name }}</option>
-               {% endfor %}
-            </select>
+            {% endif %}
          </div>
-      {% endfor %}
-
-      <div class="sd-field sd-field--wide">
-         <div class="sd-field__head">
-            <label for="sd-os-{{ with_software ? 'r' : 'o' }}">{{ __('Operating system', 'softwaredeck') }}</label>
-            <span class="sd-oschips">
-               {% for g, label in {'linux': 'Linux', 'windows': 'Windows', 'macos': 'macOS'} %}
-                  <a class="sd-oschip{{ filters.os|lower == g ? ' sd-oschip--on' : '' }}" href="{{ action }}?{{ filters.toQuery({'os': filters.os|lower == g ? '' : g})|url_encode }}"
-                     {{ filters.os|lower == g ? 'aria-current="true"' : '' }}>{{ label }}</a>
-               {% endfor %}
-            </span>
-         </div>
-         <input type="search" class="form-control" id="sd-os-{{ with_software ? 'r' : 'o' }}" name="os" value="{{ filters.os }}" maxlength="100"
-                list="sd-os-list-{{ with_software ? 'r' : 'o' }}" autocomplete="off"
-                placeholder="{{ __('e.g. linux, windows 11, ubuntu 22.04 -mint', 'softwaredeck') }}"
-                title="{{ __('Searches name and version of the operating system. linux = every Linux distribution (also Ubuntu, Debian, Rocky ...), windows, macos, bsd. -word excludes.', 'softwaredeck') }}">
-         <datalist id="sd-os-list-{{ with_software ? 'r' : 'o' }}">
-            {% for g in ['linux', 'windows', 'macos', 'bsd'] %}<option value="{{ g }}"></option>{% endfor %}
-            {% for name in options.os|slice(0, 200) %}<option value="{{ name }}"></option>{% endfor %}
-         </datalist>
+         <button type="submit" class="btn btn-primary"><i class="ti ti-search" aria-hidden="true"></i> {{ __('Search', 'softwaredeck') }}</button>
+         <button type="button" class="btn btn-outline-secondary sd-advtoggle" data-sd-js-only hidden
+                 data-sd-advanced-toggle aria-controls="sd-adv-{{ sfx }}" aria-expanded="false">
+            <i class="ti ti-adjustments-horizontal" aria-hidden="true"></i> {{ __('Advanced search', 'softwaredeck') }}
+            {% if chips|length > 0 %}<span class="sd-advtoggle__count" title="{{ __('active filters', 'softwaredeck') }}">{{ chips|length }}</span>{% endif %}
+            <i class="ti ti-chevron-down sd-advtoggle__chev" aria-hidden="true"></i>
+         </button>
+         {% if filters.isFiltered() %}
+            <a class="btn btn-ghost-secondary" href="{{ reset_url }}" title="{{ __('Filters are kept until you click Reset.', 'softwaredeck') }}">
+               <i class="ti ti-filter-off" aria-hidden="true"></i> {{ __('Reset all', 'softwaredeck') }}</a>
+         {% endif %}
       </div>
 
-      <label class="sd-field">
-         <span class="sd-field__head">{{ __('Minimum version', 'softwaredeck') }}</span>
-         <input type="text" class="form-control" name="min_version" value="{{ filters.minVersion }}"
-                placeholder="{{ __('auto', 'softwaredeck') }}" pattern="\d+(\.\d+){0,5}" maxlength="40">
-      </label>
-
-      {% if with_show %}
-         <label class="sd-field">
-            <span class="sd-field__head">{{ __('Show', 'softwaredeck') }}</span>
-            <select class="form-select" name="show">
-               {% for key, label in {
-                  'all': __('All software', 'softwaredeck'),
-                  'problems': __('Only with outdated or vulnerable installations', 'softwaredeck'),
-                  'eol': __('Only with end-of-life installations', 'softwaredeck'),
-                  'unmatched': __('Only without endoflife.date data', 'softwaredeck'),
-                  'cve': __('Only with known vulnerabilities (CVE)', 'softwaredeck'),
-                  'critical': __('Only with critical vulnerabilities (CVSS 9.0+)', 'softwaredeck'),
-                  'unchecked': __('Only not checked exactly for vulnerabilities', 'softwaredeck'),
-               } %}
-                  <option value="{{ key }}" {{ key == filters.show ? 'selected' : '' }}>{{ label }}</option>
-               {% endfor %}
-            </select>
-         </label>
+      {% if chips is not empty %}
+         <div class="sd-fchips" aria-label="{{ __('active filters', 'softwaredeck') }}">
+            {% for c in chips %}
+               <span class="sd-fchip">
+                  <span class="sd-muted">{{ c.label }}:</span> {{ c.value }}
+                  <a class="sd-fchip__x" href="{{ action }}?{{ filters.toQuery(base|merge(c.off))|url_encode }}"
+                     title="{{ __('Remove this filter', 'softwaredeck') }}" aria-label="{{ __('Remove this filter', 'softwaredeck') }}: {{ c.label }}">×</a>
+               </span>
+            {% endfor %}
+         </div>
       {% endif %}
 
-      <div class="sd-filters__actions">
-         <button type="submit" class="btn btn-primary"><i class="ti ti-check" aria-hidden="true"></i> {{ __('Apply', 'softwaredeck') }}</button>
-         <a class="btn btn-ghost-secondary" href="{{ reset_url }}">{{ __('Reset', 'softwaredeck') }}</a>
+      {# advanced fields: open when one of them is set; without JavaScript always visible #}
+      <div class="sd-filters__form sd-advanced" id="sd-adv-{{ sfx }}" data-sd-advanced data-sd-open="{{ chips is not empty or open_filters|default(false) ? '1' : '0' }}">
+         {% for field in [
+            {name: 'entities_id', label: __('Entity', 'softwaredeck'), list: options.entities, value: filters.entityId},
+            {name: 'states_id', label: __('Status', 'softwaredeck'), list: options.states, value: filters.stateId ?: null},
+            {name: 'computertypes_id', label: __('Type', 'softwaredeck'), list: options.types, value: filters.typeId ?: null},
+         ] %}
+            <div class="sd-field">
+               <div class="sd-field__head">
+                  <label for="sd-f-{{ field.name }}-{{ sfx }}">{{ field.label }}</label>
+                  {% if field.name == 'entities_id' %}
+                     <label class="sd-field__opt" title="{{ __('Include sub-entities', 'softwaredeck') }}">
+                        <input class="form-check-input" type="checkbox" name="sub_entities" value="1" {{ filters.withSubEntities ? 'checked' : '' }}>
+                        {{ __('+ sub-entities', 'softwaredeck') }}
+                     </label>
+                  {% endif %}
+               </div>
+               <select class="form-select" id="sd-f-{{ field.name }}-{{ sfx }}" name="{{ field.name }}">
+                  {# "(all)" has an empty value: the GLPI root entity really has the id 0 #}
+                  <option value="" {{ field.value is null ? 'selected' : '' }}>{{ __('(all)', 'softwaredeck') }}</option>
+                  {% for id, name in field.list %}
+                     <option value="{{ id }}" {{ field.value is not null and id == field.value ? 'selected' : '' }}>{{ name }}</option>
+                  {% endfor %}
+               </select>
+            </div>
+         {% endfor %}
+
+         <div class="sd-field sd-field--wide">
+            <div class="sd-field__head">
+               <label for="sd-os-{{ sfx }}">{{ __('Operating system', 'softwaredeck') }}</label>
+               <span class="sd-oschips">
+                  {% for g, label in {'linux': 'Linux', 'windows': 'Windows', 'macos': 'macOS'} %}
+                     <a class="sd-oschip{{ filters.os|lower == g ? ' sd-oschip--on' : '' }}" href="{{ action }}?{{ filters.toQuery(base|merge({'os': filters.os|lower == g ? '' : g}))|url_encode }}"
+                        {{ filters.os|lower == g ? 'aria-current="true"' : '' }}>{{ label }}</a>
+                  {% endfor %}
+               </span>
+            </div>
+            <input type="search" class="form-control" id="sd-os-{{ sfx }}" name="os" value="{{ filters.os }}" maxlength="100"
+                   list="sd-os-list-{{ sfx }}" autocomplete="off"
+                   placeholder="{{ __('e.g. linux, windows 11, ubuntu 22.04 -mint', 'softwaredeck') }}"
+                   title="{{ __('Searches name and version of the operating system. linux = every Linux distribution (also Ubuntu, Debian, Rocky ...), windows, macos, bsd. -word excludes.', 'softwaredeck') }}">
+            <datalist id="sd-os-list-{{ sfx }}">
+               {% for g in ['linux', 'windows', 'macos', 'bsd'] %}<option value="{{ g }}"></option>{% endfor %}
+               {% for name in options.os|slice(0, 200) %}<option value="{{ name }}"></option>{% endfor %}
+            </datalist>
+         </div>
+
+         <label class="sd-field">
+            <span class="sd-field__head">{{ __('Minimum version', 'softwaredeck') }}</span>
+            <input type="text" class="form-control" name="min_version" value="{{ filters.minVersion }}"
+                   placeholder="{{ __('auto', 'softwaredeck') }}" pattern="\d+(\.\d+){0,5}" maxlength="40">
+         </label>
+
+         {% if with_show %}
+            <label class="sd-field">
+               <span class="sd-field__head">{{ __('Show', 'softwaredeck') }}</span>
+               <select class="form-select" name="show">
+                  {% for key, label in show_labels %}
+                     <option value="{{ key }}" {{ key == filters.show ? 'selected' : '' }}>{{ label }}</option>
+                  {% endfor %}
+               </select>
+            </label>
+         {% endif %}
+
+         <div class="sd-filters__actions">
+            <button type="submit" class="btn btn-primary"><i class="ti ti-check" aria-hidden="true"></i> {{ __('Apply', 'softwaredeck') }}</button>
+            <a class="btn btn-ghost-secondary" href="{{ reset_url }}">{{ __('Reset', 'softwaredeck') }}</a>
+         </div>
       </div>
    </form>
-</details>
+</section>

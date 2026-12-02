@@ -122,7 +122,7 @@ T::test('wiring: form, cache key, shortcut', function () {
     $form = (string) file_get_contents($root . '/templates/partials/filter_form.html.twig');
     T::contains($form, 'name="os"');
     T::contains($form, '<datalist');
-    T::contains($form, "filters.toQuery({'os':");
+    T::contains($form, "filters.toQuery(base|merge({'os':");
     T::ok(!str_contains($form, "name: 'operatingsystems_id'"), 'drop-down replaced');
     T::contains((string) file_get_contents($root . '/src/Controller/AbstractPageController.php'), "'ostext' => \$f->os");
     T::contains((string) file_get_contents($root . '/src/Controller/AbstractPageController.php'), '$filters->searchTerms()->cve');

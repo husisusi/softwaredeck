@@ -48,7 +48,7 @@ namespace {
         T::eq($c['WHERE']['glpi_softwares.name'], ['openssh-client'], 'names unique, empty ones dropped');
         T::eq($c['WHERE']['glpi_computers.entities_id'], [0, 3], 'only visible entities');
         T::eq($c['WHERE']['glpi_computers.is_deleted'], 0);
-        T::eq($c['GROUPBY'], ['glpi_softwares.name', 'glpi_softwareversions.name', 'glpi_operatingsystems.name', 'glpi_operatingsystemversions.name']);
+        T::eq($c['GROUPBY'], ['glpi_softwares.id', 'glpi_softwares.name', 'glpi_softwareversions.name', 'glpi_operatingsystems.name', 'glpi_operatingsystemversions.name']);
         T::ok(isset($c['LEFT JOIN']['glpi_operatingsystemversions']), 'OS version joined');
         T::eq($c['LEFT JOIN']['glpi_operatingsystemversions']['ON'], ['glpi_items_operatingsystems' => 'operatingsystemversions_id', 'glpi_operatingsystemversions' => 'id']);
         T::eq($repo->getDistroVersionCounts(new ReportFilters(), []), [], 'no names: no query');

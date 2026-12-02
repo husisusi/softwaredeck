@@ -132,34 +132,65 @@
   </svg></figure>
 </div></section>
 </div>
+<!-- filter card as partials/filter_form.html.twig renders it (overview, search "java", one chip) -->
+<div class="sd-page" id="ff-page">
+<section class="sd-card sd-filters">
+   <form method="get" action="index.html" class="sd-filters__wrap" role="search" id="ff-form">
+      <input type="hidden" name="sd_form" value="overview">
+      <div class="sd-searchrow">
+         <div class="sd-searchbox">
+            <i class="ti ti-search sd-searchbox__icon" aria-hidden="true"></i>
+            <input type="search" class="form-control sd-searchbox__input" id="ff-q" name="search" value="java" maxlength="100"
+                   placeholder="Software suchen …" data-sd-clear-label="Suche leeren" data-sd-clear-submit autocomplete="off">
+            <a class="sd-searchbox__nojs" data-sd-nojs-only href="index.html?sd_form=overview" id="ff-nojs" aria-label="Suche leeren">×</a>
+         </div>
+         <button type="submit" class="btn btn-primary">Suchen</button>
+         <button type="button" class="btn btn-outline-secondary sd-advtoggle" data-sd-js-only hidden id="ff-adv"
+                 data-sd-advanced-toggle aria-controls="sd-adv-o" aria-expanded="false">Erweiterte Suche <span class="sd-advtoggle__count">1</span></button>
+         <a class="btn btn-ghost-secondary" href="index.html?reset=1">Alles zurücksetzen</a>
+      </div>
+      <div class="sd-fchips"><span class="sd-fchip"><span class="sd-muted">Betriebssystem:</span> linux <a class="sd-fchip__x" id="ff-chipx" href="index.html?sd_form=overview&amp;search=java">×</a></span></div>
+      <div class="sd-filters__form sd-advanced" id="sd-adv-o" data-sd-advanced data-sd-open="0">
+         <label class="sd-field"><span class="sd-field__head">Betriebssystem</span><input type="search" class="form-control" name="os" value="linux" id="ff-os"></label>
+         <label class="sd-field"><span class="sd-field__head">Mindestversion</span><input type="text" class="form-control" name="min_version" value=""></label>
+         <div class="sd-filters__actions"><button type="submit" class="btn btn-primary">Anwenden</button></div>
+      </div>
+   </form>
+</section>
+</div>
 <!-- computer tab as tab_computer.html.twig renders it: filter bar, two-tone rows -->
 <div class="sd-page sd-tab" id="tab-pc">
   <div class="sd-card sd-tabfilter" data-sd-js-only hidden id="tf-bar">
-    <input type="search" class="form-control form-control-sm sd-quickfilter" data-sd-filter=".sd-tabsw" data-sd-filter-local id="tf-q" autocomplete="off">
-    <div class="sd-segmented" role="group">
+    <input type="search" class="form-control form-control-sm sd-quickfilter" data-sd-filter=".sd-tabsw" data-sd-filter-local data-sd-clear-label="Filter leeren" id="tf-q" autocomplete="off">
+    <div class="sd-segmented" role="group" data-sd-remember="tabflag">
       <button type="button" class="sd-segmented__btn" data-sd-filter=".sd-tabsw" data-sd-filter-local data-sd-flag="" aria-pressed="true" id="tf-all">Alle <span class="sd-muted">7</span></button>
       <button type="button" class="sd-segmented__btn" data-sd-filter=".sd-tabsw" data-sd-filter-local data-sd-flag="red" aria-pressed="false" id="tf-red">Handlungsbedarf <span class="sd-muted">2</span></button>
       <button type="button" class="sd-segmented__btn" data-sd-filter=".sd-tabsw" data-sd-filter-local data-sd-flag="ok" aria-pressed="false" id="tf-ok">Up-to-date <span class="sd-muted">3</span></button>
     </div>
     <span class="sd-muted sd-tabfilter__count" data-sd-filter-count=".sd-tabsw" data-sd-filter-local aria-live="polite" data-sd-count-text="%1$s von %2$s Programmen" id="tf-count"></span>
+    <span class="sd-tabfilter__actions">
+      <button type="button" class="btn btn-sm btn-link" data-sd-filter-reset=".sd-tabsw" data-sd-filter-local hidden id="tf-reset">Filter zurücksetzen</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-sd-copy=".sd-tabsw" data-sd-filter-local data-sd-copied-text="%s Name(n) kopiert" data-sd-copy-failed="nicht erlaubt" id="tf-copy">Namen kopieren</button>
+      <span class="sd-muted sd-tabfilter__copied" data-sd-copy-status aria-live="polite" id="tf-copied"></span>
+    </span>
   </div>
   <section class="sd-card" data-sd-filter-section id="tf-problems">
     <table class="table table-sm sd-table sd-table--zebra sd-tabsw" id="tf-t1"><thead><tr><th>Software</th><th>Version</th></tr></thead><tbody>
-      <tr id="tf-git" data-sd-text="git 2.38.1 end of life" data-sd-flags="problems red cve kev critical"><td>Git</td><td>2.38.1</td></tr>
-      <tr id="tf-java" data-sd-text="java 8 update 8.0.2010.9 security update missing" data-sd-flags="problems red cve"><td>Java 8 Update</td><td>8.0.2010.9</td></tr>
-      <tr id="tf-vlc" data-sd-text="vlc media player 3.0.21 update available" data-sd-flags="problems"><td>VLC media player</td><td>3.0.21</td></tr>
+      <tr id="tf-git" data-sd-name="Git" data-sd-text="git 2.38.1 end of life" data-sd-flags="problems red cve kev critical"><td>Git</td><td>2.38.1</td></tr>
+      <tr id="tf-java" data-sd-name="Java 8 Update 201" data-sd-text="java 8 update 8.0.2010.9 security update missing" data-sd-flags="problems red cve"><td>Java 8 Update</td><td>8.0.2010.9</td></tr>
+      <tr id="tf-vlc" data-sd-name="VLC media player" data-sd-text="vlc media player 3.0.21 update available" data-sd-flags="problems"><td>VLC media player</td><td>3.0.21</td></tr>
     </tbody></table>
   </section>
   <details class="sd-card sd-details" data-sd-filter-section id="tf-okbox"><summary class="sd-card__title">Up-to-date (3)</summary>
     <table class="table table-sm sd-table sd-table--zebra sd-tabsw" id="tf-t2"><thead><tr><th>Software</th><th>Version</th></tr></thead><tbody>
-      <tr id="tf-7z" data-sd-text="7-zip 26.06 up to date" data-sd-flags="ok"><td>7-Zip</td><td>26.06</td></tr>
-      <tr id="tf-np" data-sd-text="notepad++ 8.9.6 up to date" data-sd-flags="ok"><td>Notepad++</td><td>8.9.6</td></tr>
-      <tr id="tf-ff" data-sd-text="mozilla firefox 160.0 up to date" data-sd-flags="ok"><td>Mozilla Firefox</td><td>160.0</td></tr>
+      <tr id="tf-7z" data-sd-name="7-Zip 26.06 (x64)" data-sd-text="7-zip 26.06 up to date" data-sd-flags="ok"><td>7-Zip</td><td>26.06</td></tr>
+      <tr id="tf-np" data-sd-name="Notepad++ (64-bit x64)" data-sd-text="notepad++ 8.9.6 up to date" data-sd-flags="ok"><td>Notepad++</td><td>8.9.6</td></tr>
+      <tr id="tf-ff" data-sd-name="Mozilla Firefox (x64 de)" data-sd-text="mozilla firefox 160.0 up to date" data-sd-flags="ok"><td>Mozilla Firefox</td><td>160.0</td></tr>
     </tbody></table>
   </details>
   <details class="sd-card sd-details" data-sd-filter-section id="tf-unbox"><summary class="sd-card__title">Nicht bewertet (1)</summary>
     <table class="table table-sm sd-table sd-table--zebra sd-tabsw" id="tf-t3"><thead><tr><th>Software</th><th>Version</th></tr></thead><tbody>
-      <tr id="tf-x" data-sd-text="mystery tool 1.0 unknown" data-sd-flags="unknown"><td>Mystery Tool</td><td>1.0</td></tr>
+      <tr id="tf-x" data-sd-name="Mystery Tool" data-sd-text="mystery tool 1.0 unknown" data-sd-flags="unknown"><td>Mystery Tool</td><td>1.0</td></tr>
     </tbody></table>
   </details>
 </div><script src="softwaredeck.js"></script></body></html>

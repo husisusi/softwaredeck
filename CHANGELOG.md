@@ -2,6 +2,39 @@
 
 All notable changes of Softwaredeck. Versions follow `setup.php` (`PLUGIN_SOFTWAREDECK_VERSION`).
 
+## 1.3.1
+
+* Fix: software names that differ only in case ("Git" from the Windows agent, "git" the Debian package) are two GLPI
+  records, but MySQL compares names without case. The report of "Git" found no installation at all (the name lookup
+  returned only "git"), and it could have mixed in the Debian package's installations. Names are now looked up with
+  their record and compared exactly after every query; the overview counts per software record.
+* A report without installations no longer names "fix versions of the distribution" as version check.
+
+## 1.3.0
+
+* Filter card (overview, report, computer view, CVE view) rebuilt: the **search field is always visible**, with its own
+  **×** that takes the search out again (without JavaScript a link does the same). Next to it **Advanced search** folds
+  out entity, status, type, operating system, minimum version and "Show"; it opens by itself when one of them is set
+  and shows how many are set.
+* Active filters are shown as **chips** under the search, each with a **×** to remove just this filter;
+  **Reset all** clears everything. Removing a filter also updates the remembered filters (OS buttons, too).
+* The filter card is left out when printing.
+
+## 1.2.0
+
+* Every search field has its own **×** to clear it (the browser's own is missing in Firefox and hidden by the GLPI
+  theme); hits of the text filter are highlighted.
+* Computer tab:
+  * **Reset filter** (text and status button at once, shown only while a filter is active).
+  * **Copy names** of the programs shown (one per line, e.g. for `apt` or a ticket); works on http intranet pages, too.
+  * The last chosen status button is remembered for the next computer (browser storage, only the button name).
+  * **Last inventory** of the computer at the top, highlighted from 7 days.
+  * Column **Source**: where the rating comes from (security data, package list, Sury, vendor list, endoflife.date,
+    release support, GLPI comparison).
+  * **Source not checked** (Debian/Ubuntu): packages that only the newest version in GLPI vouches for, because the
+    package lists of their source are not loaded (Docker, Mozilla, Zentyal, backports, installed by hand), are no longer
+    counted as "up to date" but shown in their own group with a hint to `apt list --upgradable`.
+
 ## 1.1.0
 
 * Computer tab: filter bar at the top – text filter (name, version, status, update target; `/` jumps into it, `Esc`

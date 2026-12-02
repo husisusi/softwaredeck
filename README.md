@@ -2,7 +2,7 @@
 
 **Software versions, end-of-life and vulnerabilities for GLPI 11 / 12 – read-only, nothing leaves your server.**
 
-Version **1.1.0** · Author: **Husisusi** · <https://github.com/husisusi/softwaredeck> · License: **GPL-3.0-or-later** ·
+Version **1.3.1** · Author: **Husisusi** · <https://github.com/husisusi/softwaredeck> · License: **GPL-3.0-or-later** ·
 Requires GLPI 11.0 – 12.0.x, PHP 8.2+ with curl
 
 Softwaredeck shows every software product in GLPI with its installed versions and marks what is outdated or
@@ -25,10 +25,10 @@ Data sources and licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 | **Report per software** | versions with rating and "why", vulnerabilities (NVD, CISA KEV, EPSS, CVE records, CISA due dates), Debian / Ubuntu fixes per release, computer list with user, PDF and CSV |
 | **CVE view** | every CVE found in the inventory, worst first; search a CVE number, words or a software name; per CVE the affected software, versions, fix versions and every affected computer |
 | **Computer view** | computers with the most urgent updates first, user column, **Ansible inventory** download (also usable as a Rundeck node source) |
-| **Tabs in GLPI** | tab "Softwaredeck" on every software and computer (read only); the computer tab has a filter bar (text, status buttons) and two-tone rows |
+| **Tabs in GLPI** | tab "Softwaredeck" on every software and computer (read only); the computer tab has a filter bar (text with highlighting, status buttons, reset, copy names), a source column, the age of the last inventory and a group "source not checked" for Debian/Ubuntu packages from sources whose package lists are not loaded |
 | **Rating without guessing** | red only with evidence (end of life, missing security update, known vulnerability); grace period for rollouts; Chrome compared with the fully rolled out (Enterprise) version; Debian / Ubuntu packages rated with the distribution's own fix data and package lists |
 | **Accepted risks** | time-limited exceptions by administrators (never for actively exploited vulnerabilities) |
-| **Search** | words, `-word`, `"phrase"`, `*`, CVE numbers; operating system as text (`linux` finds every distribution) |
+| **Search** | search field always visible (with ×), other filters under "Advanced search", active filters as removable chips; words, `-word`, `"phrase"`, `*`, CVE numbers; operating system as text (`linux` finds every distribution) |
 | **Security** | read-only SELECTs, GLPI rights and entities, fixed host allowlist, hardened downloads, no inventory data in any request |
 
 ## Quick start

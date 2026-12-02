@@ -29,7 +29,7 @@
    <section class="sd-card">
       <div class="sd-card__titlebar">
          <h2 class="sd-card__title">{{ __('Computers', 'softwaredeck') }} <span class="sd-muted">({{ total }})</span></h2>
-         <input type="search" class="form-control sd-quickfilter" data-sd-filter="#sd-computers-table"
+         <input type="search" data-sd-clear-label="{{ __('Clear filter', 'softwaredeck') }}" class="form-control sd-quickfilter" data-sd-filter="#sd-computers-table"
                 placeholder="{{ __('Quick filter…', 'softwaredeck') }}" aria-label="{{ __('Quick filter…', 'softwaredeck') }}">
       </div>
       {% if computers is empty %}

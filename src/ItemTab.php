@@ -145,6 +145,9 @@ final class ItemTab extends CommonGLPI
     /**
      * Computer: its programs with the rating, the ones that need something first.
      */
+    /** From this age (days) the last inventory of a computer is shown as old. */
+    public const INVENTORY_OLD_DAYS = 7;
+
     private static function showComputer(Computer $item): void
     {
         $repo = new SoftwareRepository();
@@ -169,7 +172,7 @@ final class ItemTab extends CommonGLPI
         $view = ReportBuilder::buildComputerSoftware($own, $items);
 
         $links = [];
-        foreach (array_merge($view['problems'], $view['ok'], $view['unknown']) as $line) {
+        foreach (array_merge($view['problems'], $view['ok'], $view['unchecked'], $view['unknown']) as $line) {
             $links[$line['software']] = AbstractPageController::url('/Report', ['software' => $line['software']]);
         }
         $first = $own[0] ?? [];
@@ -179,7 +182,21 @@ final class ItemTab extends CommonGLPI
         if (($rel['key'] ?? null) !== null && isset(AptCatalog::REPOS[$rel['key']]) && AptFeed::enabled()) {
             $aptMissing = (AptFeed::fromSettings()->snapshot()['ecos'][$rel['key']]['at'] ?? 0) === 0;
         }
+        // age of the inventory: the ratings are only as fresh as the last inventory of this computer
+        $invAt   = null;
+        foreach (['last_inventory_update', 'date_mod'] as $field) {
+            $t = strtotime((string) ($item->fields[$field] ?? ''));
+            if ($t !== false && $t > 0) {
+                $invAt = $t;
+                break;
+            }
+        }
         TemplateRenderer::getInstance()->display('@softwaredeck/tab_computer.html.twig', [
+            'inventory'    => $invAt !== null ? [
+                'date' => date('Y-m-d H:i', $invAt),
+                'days' => max(0, intdiv(time() - $invAt, 86400)),
+                'old'  => time() - $invAt >= self::INVENTORY_OLD_DAYS * 86400,
+            ] : null,
             'apt_missing'  => $aptMissing,
             'view'         => $view,
             'links'        => $links,

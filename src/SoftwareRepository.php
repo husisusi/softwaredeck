@@ -48,7 +48,9 @@ final class SoftwareRepository
                 'COUNT(DISTINCT ' . $this->db->quoteName('glpi_computers.id') . ') AS ' . $this->db->quoteName('computers')
             ),
         ];
-        $criteria['GROUPBY'] = ['glpi_softwares.name', 'glpi_softwareversions.name'];
+        // grouped by the software RECORD as well: MySQL compares names without case, so "Git"
+        // (Windows) and "git" (Debian package) would otherwise fall into one group
+        $criteria['GROUPBY'] = ['glpi_softwares.id', 'glpi_softwares.name', 'glpi_softwareversions.name'];
         // words (AND), -word (NOT), "phrase", * wildcard; a CVE number is filtered after the rating
         $terms = $f->searchTerms();
         foreach ($terms->words as $t) {
@@ -107,7 +109,9 @@ final class SoftwareRepository
             return [];
         }
         $criteria = $this->baseCriteria($f);
-        $criteria['SELECT']   = ['glpi_softwares.name'];
+        // with the id: DISTINCT on the name alone would return only one of "Git" / "git"
+        // (MySQL compares without case) and the other one would be lost
+        $criteria['SELECT']   = ['glpi_softwares.id', 'glpi_softwares.name'];
         $criteria['DISTINCT'] = true;
         $criteria['WHERE'][]  = ['OR' => [
             ['glpi_softwares.name' => $f->software],
@@ -117,10 +121,10 @@ final class SoftwareRepository
         foreach ($this->db->request($criteria) as $row) {
             $name = (string) $row['name'];
             if ($name === $f->software || SoftwareFamily::of($name) === $f->software) {
-                $names[] = $name;
+                $names[$name] = true;
             }
         }
-        return $names;
+        return array_map('strval', array_keys($names));
     }
 
     /**
@@ -140,7 +144,9 @@ final class SoftwareRepository
         if ($softwareId !== null) {
             $criteria['WHERE']['glpi_softwares.id'] = $softwareId;
         }
-        return $this->installationRows($criteria);
+        // MySQL compares names without case: "Git" also finds the Debian package "git" - keep
+        // only the names asked for, exactly
+        return self::exactNames($this->installationRows($criteria), $names);
     }
 
     /**
@@ -262,8 +268,12 @@ final class SoftwareRepository
                 'glpi_operatingsystemversions' => ['ON' => ['glpi_items_operatingsystems' => 'operatingsystemversions_id', 'glpi_operatingsystemversions' => 'id']],
             ];
             $criteria['WHERE']['glpi_softwares.name'] = $chunk;
-            $criteria['GROUPBY'] = ['glpi_softwares.name', 'glpi_softwareversions.name', 'glpi_operatingsystems.name', 'glpi_operatingsystemversions.name'];
+            $criteria['GROUPBY'] = ['glpi_softwares.id', 'glpi_softwares.name', 'glpi_softwareversions.name', 'glpi_operatingsystems.name', 'glpi_operatingsystemversions.name'];
+            $wanted = array_fill_keys($chunk, true);
             foreach ($this->db->request($criteria) as $row) {
+                if (!isset($wanted[(string) $row['software']])) {
+                    continue; // "Git" (Windows) found by the name "git" (MySQL compares without case)
+                }
                 $rows[] = [
                     'software'  => (string) $row['software'],
                     'version'   => (string) $row['version'],
@@ -459,6 +469,20 @@ final class SoftwareRepository
     private static function activeEntities(): array
     {
         return array_values(array_map('intval', (array) ($_SESSION['glpiactiveentities'] ?? [])));
+    }
+
+    /**
+     * Rows whose software name is exactly one of $names (case and all): MySQL's usual
+     * collations compare names without case, PHP and the plugin do not.
+     *
+     * @param list<array<string, mixed>> $rows
+     * @param list<string> $names
+     * @return list<array<string, mixed>>
+     */
+    public static function exactNames(array $rows, array $names): array
+    {
+        $wanted = array_fill_keys(array_map('strval', $names), true);
+        return array_values(array_filter($rows, static fn (array $r): bool => isset($wanted[(string) ($r['software'] ?? '')])));
     }
 
     private static function escapeLike(string $value): string

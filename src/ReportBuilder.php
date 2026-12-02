@@ -914,7 +914,10 @@ final class ReportBuilder
         // Reference = newest release of the line the newest installation belongs to
         // (openjdk-11 -> 11.0.x, not 25.x); else overall newest.
         $vendorRef = $vendorKey !== null && $anyUpstream ? $this->vendor->reference($vendorKey, $name) : null;
-        if (!$anyUpstream) {
+        if ($rated === []) {
+            // nothing installed (for these filters): no reference, no source to name
+            $ref = ['version' => null, 'source' => 'none', 'date' => null, 'vendor' => null, 'platform' => null];
+        } elseif (!$anyUpstream) {
             // only distribution packages: the reference is the fix version per release (in the rows)
             $ref = ['version' => null, 'source' => 'distro', 'date' => null, 'vendor' => null, 'platform' => null];
         } elseif ($vendorRef !== null) {
@@ -1187,9 +1190,9 @@ final class ReportBuilder
             }
             $byName[(string) $i['name']] = ['item' => $i, 'versions' => $versions, 'split' => !empty($i['os_split'])];
         }
-        $out  = ['problems' => [], 'ok' => [], 'unknown' => []];
+        $out  = ['problems' => [], 'ok' => [], 'unchecked' => [], 'unknown' => []];
         $kpi  = ['total' => 0, 'problems' => 0, 'red' => 0, 'kev' => 0, 'critical' => 0, 'open' => 0, 'outdated' => 0,
-                 'ok' => 0, 'unknown' => 0, 'hidden' => 0];
+                 'ok' => 0, 'unchecked' => 0, 'unknown' => 0, 'hidden' => 0];
         $seen = [];
         foreach ($installations as $row) {
             $raw     = (string) ($row['software'] ?? '');
@@ -1227,6 +1230,12 @@ final class ReportBuilder
                 $kpi['critical'] += $critical ? 1 : 0;
                 $kpi['open']     += $open ? 1 : 0;
                 $kpi['outdated'] += $outdated ? 1 : 0;
+            } elseif ($v['status'] === VersionEvaluator::CURRENT && !empty($v['weak']) && self::isDebianLike($row)) {
+                // Debian / Ubuntu package that only the newest version in GLPI vouches for (Docker,
+                // Mozilla, Zentyal, backports, installed by hand): no package list of its source is
+                // loaded, so "up to date" would only mean "no newer version in GLPI" - not checked
+                $out['unchecked'][] = $line;
+                $kpi['unchecked']++;
             } elseif (in_array($v['status'], [VersionEvaluator::CURRENT, VersionEvaluator::ACCEPTED], true)) {
                 $out['ok'][] = $line;
                 $kpi['ok']++;
@@ -1237,6 +1246,13 @@ final class ReportBuilder
         }
         usort($out['problems'], static fn (array $a, array $b): int => [$b['weight'], $a['software']] <=> [$a['weight'], $b['software']]);
         return $out + ['kpi' => $kpi];
+    }
+
+    /** Installation row of a Debian / Ubuntu (or Debian-like) computer? */
+    private static function isDebianLike(array $row): bool
+    {
+        $rel = DistroCatalog::release((string) ($row['os'] ?? ''), (string) ($row['osversion'] ?? ''));
+        return in_array($rel['family'] ?? '', ['ubuntu', 'debian', 'deblike'], true);
     }
 
     /**
