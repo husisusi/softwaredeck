@@ -127,6 +127,15 @@ with sync_playwright() as p:
     c_norm = p4.evaluate("() => getComputedStyle(document.querySelector('#late-due2')).color")
     check('overdue KEV date has its own colour (' + c_over + ' / ' + c_norm + ')', c_over != c_norm)
     check('CNA tag is visible', p4.locator('#late-cna').is_visible())
+    # column "88 / 44 / 4" and percentage colours
+    pt = ctx.new_page(); pt.goto(url)
+    col = lambda sel: pt.evaluate("(s) => getComputedStyle(document.querySelector(s)).color", sel)
+    check('tally: three different colours', len({col('#tl-1 .sd-text-success'), col('#tl-1 .sd-text-warning'), col('#tl-1 .sd-text-danger')}) == 3)
+    check('tally: zero is muted, not green/amber/red', col('#tl-zero') not in (col('#tl-1 .sd-text-success'), col('#tl-1 .sd-text-warning'), col('#tl-1 .sd-text-danger')))
+    check('tally: one line', pt.locator('#tl-1').bounding_box()['height'] < 30)
+    check('percentage: amber and green differ', col('#tl-pct') != col('#tl-pct2'))
+    pt.locator('#tl-page').screenshot(path=str(work / 'tally.png'))
+
     # filter card: search always visible with "x", other fields under "Advanced search"
     p7 = ctx.new_page(); p7.goto(url)
     fv = lambda i: p7.locator('#' + i).is_visible()

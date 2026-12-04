@@ -79,6 +79,7 @@ final class OverviewController extends AbstractPageController
             'latest'     => static fn (array $i): string => (string) ($i['latest'] ?? ''),
             'cve'        => static fn (array $i): array => [(int) ($i['cve_critical'] > 0), (int) ($i['cve_risk'] > 0), (float) ($i['cve_max'] ?? -1)],
             'status'     => static fn (array $i): array => [(int) $i['red'], (int) $i['problems']],
+            'tally'      => static fn (array $i): array => [(int) $i['tally']['red'], (int) $i['tally']['update'], -(int) $i['tally']['ok']],
             'compliance' => static fn (array $i): float => (float) $i['compliance'],
         ], ['name' => 'asc', 'latest' => 'asc', 'compliance' => 'asc'], '/Overview', $filters->toQuery());
 
@@ -101,7 +102,8 @@ final class OverviewController extends AbstractPageController
             'csv_url'      => self::url('/Overview/Csv', $filters->toQuery()),
             'actions'      => $actions,
             'actions_total' => count($overview['actions']),
-            'problems_url' => self::url('/Overview', ['show' => 'problems']),
+            // keeps the other filters and remembers the choice like the form does
+            'problems_url' => self::url('/Overview', $filters->toQuery(['show' => 'problems', 'sd_form' => 'overview'])),
             'trend'        => $trend,
             'can_computer' => (bool) Session::haveRight('computer', READ),
             'totals'       => self::totalsInfo($asOf, '/Overview', $filters->toQuery()),
@@ -127,7 +129,11 @@ final class OverviewController extends AbstractPageController
                 $i['name'],
                 $i['product'] ?? '',
                 $i['latest'] ?? '',
-                match ($i['source']) { 'inventory' => 'GLPI', 'distro' => 'Debian/Ubuntu', 'vendor' => (string) $i['ref_vendor'] . ($i['ref_platform'] ? ' (' . $i['ref_platform'] . ')' : ''), default => 'endoflife.date' },
+                match ($i['source']) {
+                    'inventory' => 'GLPI', 'distro' => 'Debian/Ubuntu', 'os' => __('Release support', 'softwaredeck'), 'none' => '',
+                    'vendor' => (string) $i['ref_vendor'] . ($i['ref_platform'] ? ' (' . $i['ref_platform'] . ')' : ''),
+                    default => 'endoflife.date',
+                },
                 $i['total'],
                 $i['version_count'],
                 $c[VersionEvaluator::CURRENT],

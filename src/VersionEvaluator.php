@@ -278,7 +278,7 @@ final class VersionEvaluator
                     $result['cycle_latest'] = null;
                     return self::EOL;
                 }
-                if ($this->latestOverall !== null && version_compare($v, $this->latestOverall, '>=')) {
+                if ($this->latestOverall !== null && self::compareTrimmed($v, $this->latestOverall) >= 0) {
                     $result['weak'] = false;
                     return self::CURRENT;
                 }
@@ -291,17 +291,17 @@ final class VersionEvaluator
                     $result['source']       = 'inventory';
                     $result['weak']         = true;
                     $result['ref_date']     = null;
-                    return $inLine === null || version_compare($v, $inLine, '>=') ? self::CURRENT : self::OUTDATED;
+                    return $inLine === null || self::compareTrimmed($v, $inLine) >= 0 ? self::CURRENT : self::OUTDATED;
                 }
                 $result['weak']     = false;
                 $result['ref_date'] = self::cleanDate($cycle['latestDate'] ?? null);
-                if (version_compare($v, $cycleLatest, '>=')) {
+                if (self::compareTrimmed($v, $cycleLatest) >= 0) {
                     // newest patch of a still supported (e.g. LTS/ESR) line
                     return self::CURRENT;
                 }
                 return self::OUTDATED;
             }
-            if ($this->latestOverall !== null && version_compare($v, $this->latestOverall, '>=')) {
+            if ($this->latestOverall !== null && self::compareTrimmed($v, $this->latestOverall) >= 0) {
                 return self::CURRENT;
             }
             // Older than the oldest tracked release line: consider it end-of-life.

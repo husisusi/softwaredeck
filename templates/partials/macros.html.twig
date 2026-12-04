@@ -96,6 +96,22 @@
    </div>
 {% endmacro %}
 
+{# "88 / 44 / 4": installations up to date / update available or vulnerability open / action required #}
+{% macro tally(t) %}
+   {%- set tip = __('%d up to date', 'softwaredeck')|format(t.ok) ~ ' · ' ~ __('%d update available or vulnerability open', 'softwaredeck')|format(t.update)
+      ~ ' · ' ~ __('%d action required (end of life, security update missing, below the minimum version)', 'softwaredeck')|format(t.red)
+      ~ (t.unknown > 0 ? ' · ' ~ __('%d not rated', 'softwaredeck')|format(t.unknown) : '')
+      ~ (t.accepted > 0 ? ' · ' ~ __('%d accepted', 'softwaredeck')|format(t.accepted) : '') -%}
+   <span class="sd-tally" title="{{ tip }}" aria-label="{{ tip }}">
+      <span class="{{ t.ok > 0 ? 'sd-text-success' : 'sd-tally__zero' }}">{{ t.ok }}</span><span class="sd-tally__sep" aria-hidden="true">/</span><span class="{{ t.update > 0 ? 'sd-text-warning' : 'sd-tally__zero' }}">{{ t.update }}</span><span class="sd-tally__sep" aria-hidden="true">/</span><span class="{{ t.red > 0 ? 'sd-text-danger' : 'sd-tally__zero' }}">{{ t.red }}</span>
+   </span>
+{%- endmacro %}
+
+{# colour of an "up to date" percentage (thresholds from the settings) #}
+{% macro pct_grade(p, good, warn) -%}
+   {{ p >= good|default(75) ? 'success' : (p >= warn|default(50) ? 'warning' : 'danger') }}
+{%- endmacro %}
+
 {% macro legend(segments) %}
    {% import _self as m %}
    <div class="sd-legend">

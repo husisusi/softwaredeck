@@ -2,7 +2,7 @@
 
 **Software versions, end-of-life and vulnerabilities for GLPI 11 / 12 – read-only, nothing leaves your server.**
 
-Version **1.3.1** · Author: **Husisusi** · <https://github.com/husisusi/softwaredeck> · License: **GPL-3.0-or-later** ·
+Version **1.3.4** · Author: **Husisusi** · <https://github.com/husisusi/softwaredeck> · License: **GPL-3.0-or-later** ·
 Requires GLPI 11.0 – 12.0.x, PHP 8.2+ with curl
 
 Softwaredeck shows every software product in GLPI with its installed versions and marks what is outdated or
@@ -21,7 +21,7 @@ Data sources and licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 
 | | |
 |---|---|
-| **Overview** | *Tools → Software versions*: KPI tiles, overall status bar, one row per software with a green / yellow / orange / red bar and its highest CVSS score, "What to do first?" (top 5), history charts, pages of 50 rows like GLPI |
+| **Overview** | *Tools → Software versions*: KPI tiles, overall status bar, one row per software with the counts "up to date / update / action required" (e.g. 88 / 44 / 4), a green / yellow / orange / red bar, its highest CVSS score and "up to date %" coloured by thresholds (green from 75 %, amber from 50 %, settings), "What to do first?" (top 5), history charts, pages of 50 rows like GLPI |
 | **Report per software** | versions with rating and "why", vulnerabilities (NVD, CISA KEV, EPSS, CVE records, CISA due dates), Debian / Ubuntu fixes per release, computer list with user, PDF and CSV |
 | **CVE view** | every CVE found in the inventory, worst first; search a CVE number, words or a software name; per CVE the affected software, versions, fix versions and every affected computer |
 | **Computer view** | computers with the most urgent updates first, user column, **Ansible inventory** download (also usable as a Rundeck node source) |

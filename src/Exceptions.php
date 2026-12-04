@@ -136,7 +136,8 @@ final class Exceptions
         $exact = null;
         $all   = null;
         foreach ($active as $e) {
-            if (mb_strtolower($e['software']) !== mb_strtolower($software)) {
+            // exact: "Git" (Windows) and "git" (Debian package) are different software
+            if ($e['software'] !== $software) {
                 continue;
             }
             if ($e['version'] === $version) {

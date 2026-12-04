@@ -260,6 +260,8 @@ final class ConfigController extends AbstractPageController
             'cve_blink'              => $post->getBoolean('cve_blink'),
             'vendor_check'           => $post->getBoolean('vendor_check'),
             'grace_days'             => (int) (ctype_digit($post->getString('grace_days')) ? $post->getString('grace_days') : 7),
+            'pct_good'               => (int) (ctype_digit($post->getString('pct_good')) ? $post->getString('pct_good') : 75),
+            'pct_warn'               => (int) (ctype_digit($post->getString('pct_warn')) ? $post->getString('pct_warn') : 50),
             'distro_check'           => $post->getBoolean('distro_check'),
             'apt_check'              => $post->getBoolean('apt_check'),
             'cna_check'              => $post->getBoolean('cna_check'),

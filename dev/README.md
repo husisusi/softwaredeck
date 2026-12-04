@@ -32,6 +32,9 @@ only for quick checks.
 | `test_x15_php_sury.php`, `test_x16_ubuntu_false_alarms.php` | PHP extensions and Sury; name lines, end-of-life targets, OS entries, packages without data |
 | `test_x17_package_lists.php`, `test_x18_release_split.php` | package lists (parser, InRelease, SHA-256, by-hash, xz decoder, fake archive), split by release, console command |
 | `test_x19_search.php` … `test_x22_pages_affected.php` | search terms and OS groups, CVE view, computers per CVE, pages and sorting, affected computers |
+| `test_x32_tally_grade.php` | column "88 / 44 / 4", colour of "up to date %" by thresholds, settings range |
+| `test_x31_review_fixes.php` | code review: search independent of the rating, same release split in overview and report, trimmed comparisons, proxy login, inventory age |
+| `test_x30_family_prefix.php` | report finds the members of a family when the version sits in the middle of the name |
 | `test_x29_name_case.php` | "Git" / "git": names that differ only in case stay apart (MySQL compares without case) |
 | `test_x28_filter_card.php` | filter card: search always visible, "x", advanced search, chips (markup contract; behaviour in `browser_check.py`) |
 | `test_x27_tab_filter.php` | computer tab: filter bar, two-tone rows, "x", reset, copy, source column, inventory age, "source not checked" (markup contract; behaviour in `browser_check.py`) |

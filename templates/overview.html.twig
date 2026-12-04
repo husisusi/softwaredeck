@@ -36,7 +36,7 @@
    <div class="sd-kpis">
       {{ sd.kpi(__('Software', 'softwaredeck'), kpi.software, kpi.matched ~ ' ' ~ __('with endoflife.date data', 'softwaredeck'), null) }}
       {{ sd.kpi(__('Installations', 'softwaredeck'), kpi.installations, computers ~ ' ' ~ __('computers', 'softwaredeck'), null) }}
-      {{ sd.kpi(__('Up to date', 'softwaredeck'), kpi.current, pct ~ ' % ' ~ __('of installations', 'softwaredeck'), 'success') }}
+      {{ sd.kpi(__('Up to date', 'softwaredeck'), pct ~ ' %', __('%1$d of %2$d installations', 'softwaredeck')|format(kpi.current, total) ~ ' · ' ~ __('green from %1$d %%, amber from %2$d %%, red below (settings)', 'softwaredeck')|format(pct_good|default(75), pct_warn|default(50)), sd.pct_grade(pct, pct_good, pct_warn)|trim) }}
       {{ sd.kpi(__('Update available', 'softwaredeck'), kpi.outdated, __('release line still supported', 'softwaredeck'), 'warning') }}
       {{ sd.kpi(__('Action required', 'softwaredeck'), kpi.red, __('end of life, too old or security update missing', 'softwaredeck'), 'danger') }}
       {% if kpi.accepted > 0 %}
@@ -196,6 +196,8 @@
                      {% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: sorts, key: 'versions', label: __('Versions', 'softwaredeck'), cls: 'text-end'} only %}
                      {% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: sorts, key: 'latest', label: __('Latest', 'softwaredeck')} only %}
                      {% if cve_check %}{% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: sorts, key: 'cve', label: __('Vulnerabilities', 'softwaredeck')} only %}{% endif %}
+                     {% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: sorts, key: 'tally', label: __('OK / update / red', 'softwaredeck'), cls: 'text-end sd-nowrap',
+                        title: __('Installations: up to date / update available or vulnerability open / action required (end of life, security update missing)', 'softwaredeck')} only %}
                      {% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: sorts, key: 'status', label: __('Status', 'softwaredeck'), cls: 'sd-col-bar'} only %}
                      {% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: sorts, key: 'compliance', label: __('Up to date', 'softwaredeck'), cls: 'text-end'} only %}
                   </tr>
@@ -216,9 +218,10 @@
                            {{ sd.ref_source(item) }}
                         </td>
                         {% if cve_check %}<td class="sd-nowrap" data-sort="{{ item.cve_critical > 0 ? 2 : (item.cve_risk > 0 ? 1 : 0) }}{{ '%05.1f'|format(item.cve_max ?? 0) }}">{{ sd.cve_cell(item, sd_blink|default(false)) }}</td>{% endif %}
+                        <td class="text-end sd-nowrap">{{ sd.tally(item.tally) }}</td>
                         <td class="sd-col-bar" data-sort="{{ '%07d'|format(item.red) }}{{ '%07d'|format(item.problems) }}">{{ sd.compliance_bar(item.segments, 'small') }}</td>
                         <td class="text-end" data-sort="{{ item.compliance }}">
-                           <span class="sd-pct sd-text-{{ item.red > 0 ? 'danger' : (item.problems > 0 ? 'warning' : 'success') }}">{{ item.compliance }} %</span>
+                           <span class="sd-pct sd-text-{{ item.grade }}">{{ item.compliance }} %</span>
                         </td>
                      </tr>
                   {% endfor %}

@@ -74,6 +74,17 @@ final class ReportFilters
     /**
      * True when any filter (besides the software name) is set.
      */
+    /**
+     * The same filters without the software search: the inventory totals are read for all
+     * software, so that the rating of a family never depends on what was searched (the newest
+     * version in GLPI, other installer variants); the search picks the families afterwards.
+     */
+    public function withoutSearch(): self
+    {
+        return new self($this->software, $this->entityId, $this->stateId, $this->osId, $this->typeId,
+            $this->minVersion, '', $this->show, $this->withSubEntities, $this->os);
+    }
+
     public function isFiltered(): bool
     {
         return array_diff_key($this->toQuery(), ['software' => true]) !== [];

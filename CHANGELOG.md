@@ -2,6 +2,42 @@
 
 All notable changes of Softwaredeck. Versions follow `setup.php` (`PLUGIN_SOFTWAREDECK_VERSION`).
 
+## 1.3.4
+
+* Overview: new column left of the status bar with three numbers, e.g. **88 / 44 / 4** – installations up to date
+  (green) / update available or vulnerability open (amber) / action required (red: end of life, security update
+  missing, below the minimum version). Not rated and accepted installations are in the tooltip; zero is shown muted.
+  Sortable (most red first).
+* "Up to date %" is coloured by thresholds: **green from 75 %, amber from 50 %, red below** (before: red as soon as one
+  installation was red). The thresholds can be changed in the settings (rating rules).
+* The KPI tile "Up to date" shows the percentage in the same colour; the report of a software shows the three numbers
+  and the coloured percentage in its status card.
+
+## 1.3.3
+
+Fixes from a full code review:
+
+* **The search no longer changes ratings.** The software search was applied in the database query, so a family was
+  rated only with the versions whose GLPI name matched (search "19.00" made 7-Zip 19.00 "up to date", "-edition" took
+  away the MSI variant as reference). The inventory totals are now always read without the search; the search picks
+  whole families afterwards (with all their versions) and the KPIs count the software found.
+* **Report and overview split Debian/Ubuntu packages by release with the same rule.** The report split only the
+  catalogue packages, so e.g. "docker-ce" or "rclone" could be rated differently than in the overview.
+* **Accepted risks match the software name exactly** (a Windows program and a Debian package with the same name in
+  another case are different software).
+* **Proxy login with special characters:** user and password are given to cURL as they are (they were URL-encoded,
+  so a password like "p@ss" failed).
+* Versions with trailing zero parts are equal in all comparisons, not only in the GLPI comparison (`26.06` = `26.06.00.0`).
+* Computer tab: "last inventory" is highlighted with the same limit as "inventory too old" (setting, default 30 days)
+  instead of a fixed 7 days.
+* Overview: the "problems" link keeps the other filters; the CSV names the release support as reference source.
+
+## 1.3.2
+
+* Fix: the report found no installations when the version sits in the middle of the name ("Wireshark 3.4.9 64-bit",
+  "OpenVPN 2.6.7-I001 amd64"): the names of a family were searched with the whole family name as prefix
+  ("Wireshark 64-bit%"), which no name starts with. Now the first word is the prefix, the exact family check follows.
+
 ## 1.3.1
 
 * Fix: software names that differ only in case ("Git" from the Windows agent, "git" the Debian package) are two GLPI

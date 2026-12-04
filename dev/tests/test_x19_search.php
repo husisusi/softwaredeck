@@ -125,7 +125,7 @@ T::test('wiring: form, cache key, shortcut', function () {
     T::contains($form, "filters.toQuery(base|merge({'os':");
     T::ok(!str_contains($form, "name: 'operatingsystems_id'"), 'drop-down replaced');
     T::contains((string) file_get_contents($root . '/src/Controller/AbstractPageController.php'), "'ostext' => \$f->os");
-    T::contains((string) file_get_contents($root . '/src/Controller/AbstractPageController.php'), '$filters->searchTerms()->cve');
+    T::contains((string) file_get_contents($root . '/src/Controller/AbstractPageController.php'), '$terms->cve, $terms)');
     $js = (string) file_get_contents($root . '/public/js/softwaredeck.js');
     T::contains($js, "ev.key !== '/'");
     T::contains($js, "tag === 'input' || tag === 'textarea'");

@@ -445,3 +445,11 @@ th.text-end .sd-sortbtn { justify-content: flex-end; }
 .sd-page .sd-fchip__x:hover, .sd-page .sd-fchip__x:focus-visible { background: var(--sd-zebra-hover); color: var(--sd-text); }
 @media (prefers-reduced-motion: reduce) { .sd-page .sd-advtoggle__chev { transition: none; } }
 @media print { .sd-page .sd-filters { display: none !important; } }
+
+/* "88 / 44 / 4": installations up to date / update / action required */
+.sd-page .sd-tally { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.sd-page .sd-tally__sep { color: var(--sd-muted); font-weight: 400; margin: 0 0.15rem; }
+.sd-page .sd-tally__zero { color: var(--sd-muted); font-weight: 400; opacity: 0.7; }
+.sd-page .sd-statusline { display: inline-flex; align-items: baseline; gap: 1rem; font-size: 1.05rem; }
+.sd-page .sd-fieldrow { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.75rem; }
+.sd-page .sd-fieldrow .sd-field { flex: 0 1 220px; }

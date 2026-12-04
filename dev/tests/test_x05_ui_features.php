@@ -120,9 +120,12 @@ T::test('Accepted risk: blue instead of red, counted separately, expired = no ef
     T::eq($it['compliance'], $base['items'][0]['compliance'], '"up to date %" does not grow: accepted is not up to date');
     T::ok(in_array(VersionEvaluator::ACCEPTED, array_column($it['segments'], 'status'), true));
     // all versions
-    $r2 = java_report([exc('java', '*')]);
+    $r2 = java_report([exc('Java', '*')]);
     $v2 = array_column($r2['items'][0]['versions'], null, 'version');
-    T::eq($v2['21.0.5']['status'], VersionEvaluator::ACCEPTED, 'name match ignores case, "*" = all versions');
+    T::eq($v2['21.0.5']['status'], VersionEvaluator::ACCEPTED, '"*" = all versions');
+    // the name must match exactly ("Git" from Windows and the Debian package "git" are different software)
+    $r2b = java_report([exc('java', '*')]);
+    T::eq(array_column($r2b['items'][0]['versions'], null, 'version')['21.0.5']['status'], VersionEvaluator::SECURITY, 'other case = other software');
     T::eq($v2['21.0.9']['status'], VersionEvaluator::CURRENT, 'up to date stays green');
     // expired
     $r3 = java_report([exc('Java', '8.0.400', gmdate('Y-m-d', NOW - 86400))]);

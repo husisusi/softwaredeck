@@ -40,7 +40,15 @@
 {% endif %}
 
 <section class="sd-card">
-   <h2 class="sd-card__title">{{ __('Status according to version check', 'softwaredeck') }}</h2>
+   <div class="sd-card__titlebar">
+      <h2 class="sd-card__title">{{ __('Status according to version check', 'softwaredeck') }}</h2>
+      {% if r.total > 0 %}
+         <span class="sd-statusline">
+            {{ sd.tally(r.tally) }}
+            <span class="sd-pct sd-text-{{ r.grade }}">{{ r.compliance }} % {{ __('up to date', 'softwaredeck') }}</span>
+         </span>
+      {% endif %}
+   </div>
    {{ sd.compliance_bar(r.segments) }}
    {{ sd.legend(r.segments) }}
 </section>

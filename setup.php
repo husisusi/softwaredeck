@@ -21,7 +21,7 @@ use Glpi\Plugin\Hooks;
 use GlpiPlugin\Softwaredeck\ItemTab;
 use GlpiPlugin\Softwaredeck\Menu;
 
-define('PLUGIN_SOFTWAREDECK_VERSION', '1.3.1');
+define('PLUGIN_SOFTWAREDECK_VERSION', '1.3.4');
 
 // Minimal GLPI version, inclusive
 define('PLUGIN_SOFTWAREDECK_MIN_GLPI', '11.0.0');

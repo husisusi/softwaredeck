@@ -130,6 +130,9 @@ final class Settings
             'vendor_check'           => true,
             // days a newer version may need to reach every computer before it counts as missing
             'grace_days'             => 7,
+            // colour of "up to date %": green from pct_good, amber from pct_warn, red below
+            'pct_good'               => 75,
+            'pct_warn'               => 50,
             // Debian / Ubuntu: the distribution's own fix versions (api.osv.dev)
             'distro_check'           => true,
             'apt_check'              => true,
@@ -377,6 +380,8 @@ final class Settings
             'cve_blink'              => (bool) ($raw['cve_blink'] ?? true),
             'vendor_check'           => (bool) ($raw['vendor_check'] ?? true),
             'grace_days'             => max(0, min(60, (int) ($raw['grace_days'] ?? 7))),
+            'pct_good'               => $good = max(1, min(100, (int) ($raw['pct_good'] ?? 75))),
+            'pct_warn'               => max(0, min($good, (int) ($raw['pct_warn'] ?? 50))),
             'distro_check'           => (bool) ($raw['distro_check'] ?? true),
             'apt_check'              => (bool) ($raw['apt_check'] ?? true),
             'cna_check'              => (bool) ($raw['cna_check'] ?? true),

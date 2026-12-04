@@ -311,7 +311,10 @@ final class HttpFetcher
                 if (!empty($CFG_GLPI['proxy_passwd']) && class_exists(GLPIKey::class)) {
                     $password = (string) (new GLPIKey())->decrypt($CFG_GLPI['proxy_passwd']);
                 }
-                $opts[CURLOPT_PROXYUSERPWD] = rawurlencode((string) $CFG_GLPI['proxy_user']) . ':' . rawurlencode($password);
+                // separate options, taken literally by cURL: CURLOPT_PROXYUSERPWD does not decode
+                // URL escapes, so "p@ss" sent as "p%40ss" made the proxy login fail
+                $opts[CURLOPT_PROXYUSERNAME] = (string) $CFG_GLPI['proxy_user'];
+                $opts[CURLOPT_PROXYPASSWORD] = $password;
             }
         }
         curl_setopt_array($ch, $opts);

@@ -145,9 +145,6 @@ final class ItemTab extends CommonGLPI
     /**
      * Computer: its programs with the rating, the ones that need something first.
      */
-    /** From this age (days) the last inventory of a computer is shown as old. */
-    public const INVENTORY_OLD_DAYS = 7;
-
     private static function showComputer(Computer $item): void
     {
         $repo = new SoftwareRepository();
@@ -195,7 +192,8 @@ final class ItemTab extends CommonGLPI
             'inventory'    => $invAt !== null ? [
                 'date' => date('Y-m-d H:i', $invAt),
                 'days' => max(0, intdiv(time() - $invAt, 86400)),
-                'old'  => time() - $invAt >= self::INVENTORY_OLD_DAYS * 86400,
+                // same limit as "inventory too old" in the report (setting, default 30 days)
+                'old'  => time() - $invAt > max(1, (int) Settings::get('inventory_max_age_days')) * 86400,
             ] : null,
             'apt_missing'  => $aptMissing,
             'view'         => $view,

@@ -62,6 +62,8 @@ final class ReportBuilder
     private array $distroSourceMemo = [];
     private int $now;
     private int $grace;
+    private int $pctGood;
+    private int $pctWarn;
     /** @var list<array<string, mixed>> exceptions that are still valid */
     private array $exceptions = [];
     /** @var array<string, list<array{family:string, raw:string, version:string}>> product => installations of all its families */
@@ -90,6 +92,8 @@ final class ReportBuilder
         $settings      ??= Settings::all();
         $this->now     = $now ?? time();
         $this->grace   = max(0, min(60, (int) ($settings['grace_days'] ?? 7)));
+        $this->pctGood = max(1, min(100, (int) ($settings['pct_good'] ?? 75)));
+        $this->pctWarn = max(0, min($this->pctGood, (int) ($settings['pct_warn'] ?? 50)));
         $this->exceptions = Exceptions::active($exceptions, $this->now);
         if ($vendor !== null && $vendor !== [] && ($settings['vendor_check'] ?? true)) {
             $this->vendor = new VendorRating($vendor, $this->now);
@@ -152,13 +156,17 @@ final class ReportBuilder
             if ($n === '' || isset($out[$n]) || $this->noise->isNoise($n)) {
                 continue;
             }
+            if (!$this->isSplitName($n)) {
+                continue;
+            }
             if ($this->distroSource($n) !== null
                 && ($this->distro === null || $this->distro->sourceInfo($n)[1] !== 'repo' || $this->aptOnlyAllowed($n))) {
+                // first the catalogue packages (they need the release most)
                 $out[$n] = true;
                 if (count($out) >= self::MAX_SPLIT_NAMES) {
                     break;
                 }
-            } elseif ($this->distro !== null && preg_match('/^[a-z0-9][a-z0-9+.\-]{1,99}$/D', $n) === 1) {
+            } else {
                 // split even when a product (endoflife.date, vendor list, own mapping) knows the name: its
                 // exact verdict stays, but a WEAK one must never use a version of another release
                 // any Debian-like package name (apport-symptoms, init, ...): split by release, so that a
@@ -173,6 +181,23 @@ final class ReportBuilder
             $out[$n] = true;
         }
         return array_map('strval', array_keys($out));
+    }
+
+    /**
+     * Is the name split by the release of the computer? The SAME rule for the overview
+     * (distroNames) and the report (buildDetail) - before, the report split only the
+     * catalogue packages and rated e.g. "docker-ce" or "rclone" differently than the overview.
+     */
+    public function isSplitName(string $n): bool
+    {
+        if ($n === '' || $this->noise->isNoise($n)) {
+            return false;
+        }
+        if ($this->distroSource($n) !== null
+            && ($this->distro === null || $this->distro->sourceInfo($n)[1] !== 'repo' || $this->aptOnlyAllowed($n))) {
+            return true;
+        }
+        return $this->distro !== null && preg_match('/^[a-z0-9][a-z0-9+.\-]{1,99}$/D', $n) === 1;
     }
 
     /**
@@ -272,9 +297,11 @@ final class ReportBuilder
      * @param list<array{software:string, version:string, computers:int}> $rows
      * @param list<array{software:string, version:string, os:string, osversion:string, computers:int}>|null $osRows
      *        the same installations of distroNames() split by operating system
+     * @param SearchTerms|null $search software search (words, -word): picks whole families; the rows are
+     *        always the full selection, so a search never changes the rating of a family
      * @return array{items:list<array<string,mixed>>, kpi:array<string,int>, excluded:int}
      */
-    public function buildOverview(array $rows, ?string $minVersion, string $show = 'all', ?array $osRows = null, ?string $cve = null): array
+    public function buildOverview(array $rows, ?string $minVersion, string $show = 'all', ?array $osRows = null, ?string $cve = null, ?SearchTerms $search = null): array
     {
         $this->useInventory($rows, $osRows);
         if ($osRows !== null && $osRows !== []) {
@@ -290,6 +317,7 @@ final class ReportBuilder
         }
         $bySoftware   = [];
         $excludedName = [];
+        $rawNames     = [];
         foreach ($rows as $row) {
             if ($this->noise->isNoise($row['software'])) {
                 $excludedName[$row['software']] = true;
@@ -297,6 +325,7 @@ final class ReportBuilder
             }
             // "7-Zip 23.01 (x64)" and "7-Zip 24.09 (x64)" become one row
             $family = SoftwareFamily::of($row['software']);
+            $rawNames[$family][(string) $row['software']] = true;
             $row['raw']     = $row['software']; // the family name has the version removed, the NVD check needs the full name, too
             $row['version'] = SoftwareFamily::effectiveVersion($row['software'], $row['version']);
             $isSplit = array_key_exists('os', $row);
@@ -321,6 +350,18 @@ final class ReportBuilder
             'eol_products' => 0, 'matched' => 0, 'cve_products' => 0, 'cve_installations' => 0,
             'cve_checked' => 0, 'cve_affected' => 0, 'cve_critical' => 0, 'cve_critical_products' => 0,
         ];
+        if ($search !== null && ($search->words !== [] || $search->without !== [])) {
+            // like the SQL LIKE of before, but per family: a family is shown when its name or one of
+            // its GLPI names matches - always with ALL its versions
+            $bySoftware = array_filter($bySoftware, static function (string|int $family) use ($search, $rawNames): bool {
+                foreach ([(string) $family, ...array_map('strval', array_keys($rawNames[$family] ?? []))] as $text) {
+                    if ($search->matches($text)) {
+                        return true;
+                    }
+                }
+                return false;
+            }, ARRAY_FILTER_USE_KEY);
+        }
         foreach ($bySoftware as $name => $versions) {
             $item    = $this->evaluateSoftware((string) $name, array_values($versions), $minVersion);
             $items[] = $item;
@@ -461,7 +502,7 @@ final class ReportBuilder
             $row['version'] = SoftwareFamily::effectiveVersion($raw, (string) $row['version']);
             $version = (string) $row['version'];
             // same rule as the overview: catalogue packages are split by the release of the computer
-            $isSplit = $splitName[$raw] ??= ($this->distroSource($raw) !== null);
+            $isSplit = $splitName[$raw] ??= $this->isSplitName($raw);
             $release = $isSplit ? DistroCatalog::release((string) ($row['os'] ?? ''), (string) ($row['osversion'] ?? '')) : null;
             $ek      = self::ecoKey($isSplit, $release);
             $row['_ek'] = $ek;
@@ -979,7 +1020,11 @@ final class ReportBuilder
             'total'         => $total,
             'red'           => $red,
             'problems'      => $problems,
-            'compliance'    => $total > 0 ? (int) round($counts[VersionEvaluator::CURRENT] * 100 / $total) : 0,
+            'compliance'    => $compliance = $total > 0 ? (int) round($counts[VersionEvaluator::CURRENT] * 100 / $total) : 0,
+            'grade'         => $this->grade($compliance),
+            // installations in three groups (column "88 / 44 / 4"): up to date / update available or
+            // vulnerability open / action required; not rated and accepted are counted apart
+            'tally'         => self::tally($counts),
             'segments'      => self::segments($counts, $total),
             'kev'           => $kevList,
             'kev_confidence' => $kev['confidence'],
@@ -1011,6 +1056,30 @@ final class ReportBuilder
     }
 
     /** Weights of the action list: exploited > critical > high > red > open vulnerability > outdated. */
+    /**
+     * Colour of an "up to date" percentage: success from pct_good, warning from pct_warn, else danger.
+     */
+    public function grade(int|float $percent): string
+    {
+        return $percent >= $this->pctGood ? 'success' : ($percent >= $this->pctWarn ? 'warning' : 'danger');
+    }
+
+    /**
+     * @param array<string, int> $counts installations per status
+     * @return array{ok:int, update:int, red:int, unknown:int, accepted:int}
+     */
+    public static function tally(array $counts): array
+    {
+        $n = static fn (string $s): int => (int) ($counts[$s] ?? 0);
+        return [
+            'ok'       => $n(VersionEvaluator::CURRENT),
+            'update'   => $n(VersionEvaluator::OUTDATED) + $n(VersionEvaluator::CURRENT_VULN),
+            'red'      => array_sum(array_map($n, VersionEvaluator::RED)),
+            'unknown'  => $n(VersionEvaluator::UNKNOWN),
+            'accepted' => $n(VersionEvaluator::ACCEPTED),
+        ];
+    }
+
     public const ACTION_WEIGHTS = ['kev' => 1000, 'critical' => 100, 'high' => 20, 'red' => 10, 'open' => 5, 'outdated' => 1];
 
     /**

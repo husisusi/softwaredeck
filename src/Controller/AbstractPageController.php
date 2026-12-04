@@ -222,6 +222,9 @@ abstract class AbstractPageController extends AbstractController
             'osv_status'  => $osvStatus,
             'vendor_status' => $vendorStatus === null ? null : ['fetched_at' => $vendorFetched, 'errors' => $vendorErrors, 'lists' => count($vendorStatus)],
             'grace_days'  => (int) $settings['grace_days'],
+            // colour of "up to date %" (green / amber / red)
+            'pct_good'    => (int) $settings['pct_good'],
+            'pct_warn'    => (int) $settings['pct_warn'],
             'cve_check'   => $builder->hasCveCheck(),
             'epss_known'  => $builder->hasEpss(),
             'sd_feed'     => [
@@ -244,7 +247,8 @@ abstract class AbstractPageController extends AbstractController
     public static function overview(ReportBuilder $builder, SoftwareRepository $repo, ReportFilters $filters, string $show, bool $refresh = false): array
     {
         [$rows, $osRows, $asOf] = self::inventoryTotals($builder, $repo, $filters, $refresh);
-        return [$builder->buildOverview($rows, $filters->minVersion, $show, $osRows, $filters->searchTerms()->cve), $rows, $asOf];
+        $terms = $filters->searchTerms();
+        return [$builder->buildOverview($rows, $filters->minVersion, $show, $osRows, $terms->cve, $terms), $rows, $asOf];
     }
 
     /**
@@ -255,6 +259,9 @@ abstract class AbstractPageController extends AbstractController
      */
     public static function inventoryTotals(ReportBuilder $builder, SoftwareRepository $repo, ReportFilters $filters, bool $refresh = false): array
     {
+        // always ALL software of the selection: the search is applied to the families afterwards
+        // (ReportBuilder::buildOverview), so it never changes a rating
+        $filters = $filters->withoutSearch();
         $key  = self::totalsKey($filters);
         $rows = InventoryCache::remember('versions', $key, static fn (): array => $repo->getVersionCounts($filters), $refresh);
         $asOf = InventoryCache::builtAt();
@@ -277,7 +284,7 @@ abstract class AbstractPageController extends AbstractController
     private static function totalsKey(ReportFilters $f): array
     {
         return ['entity' => $f->entityId, 'sub' => $f->withSubEntities, 'state' => $f->stateId,
-                'type' => $f->typeId, 'os' => $f->osId, 'search' => $f->search, 'ostext' => $f->os];
+                'type' => $f->typeId, 'os' => $f->osId, 'ostext' => $f->os];
     }
 
     /** "?refresh=1": read the inventory totals from the database again. */

@@ -71,12 +71,18 @@ final class SoftwareFamily
     }
 
     /**
-     * Text before the first removed version / parenthesis, used as a SQL
-     * LIKE prefix to find all members of a family. Never empty.
+     * First word of the family (before any parenthesis), used as a SQL LIKE prefix to
+     * find all members of a family. Never empty.
      */
     public static function searchPrefix(string $family): string
     {
-        $prefix = trim(explode('(', $family, 2)[0]);
+        // The version can sit in the MIDDLE of a name ("Wireshark 3.4.9 64-bit" -> family
+        // "Wireshark 64-bit", "OpenVPN 2.6.7-I001 amd64" -> "OpenVPN amd64", "R 4.3.1 for Windows"
+        // -> "R for Windows"): only the FIRST word is sure to come before it. The exact family
+        // check afterwards (of() === family) keeps only the right names.
+        $head   = trim(explode('(', $family, 2)[0]);
+        $words  = preg_split('/\s+/u', $head, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $prefix = (string) ($words[0] ?? '');
         return $prefix !== '' ? $prefix : $family;
     }
 }
