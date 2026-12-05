@@ -31,7 +31,7 @@
          <span class="sd-badge sd-badge--{{ v.color }}" title="{{ sd.why(v, report) }}">{{ sd.status_label(v.status) }}{% if v.reason|default('') == 'early_stable' %} (Early Stable){% endif %}</span>
          {% if v.cve_risk|default(false) %}{{ sd.exploited(false) }}{% endif %}
       </td>
-      <td class="sd-nowrap">{% if line.latest and v.status in ['outdated', 'security', 'eol', 'below_min'] %}⬆ {{ line.latest }}{% if v.line_ended|default(false) %} <span class="sd-muted">({{ __('new release line', 'softwaredeck') }})</span>{% endif %}{% elseif v.cve_update_to|default(null) %}⬆ {{ v.cve_update_to }}{% else %}<span class="sd-muted">–</span>{% endif %}</td>
+      <td class="sd-nowrap">{% if line.latest and v.status in ['outdated', 'security', 'eol', 'below_min'] %}<i class="ti ti-arrow-up sd-ic" aria-hidden="true"></i>{{ line.latest }}{% if v.line_ended|default(false) %} <span class="sd-muted">({{ __('new release line', 'softwaredeck') }})</span>{% endif %}{% elseif v.cve_update_to|default(null) %}<i class="ti ti-arrow-up sd-ic" aria-hidden="true"></i>{{ v.cve_update_to }}{% else %}<span class="sd-muted">–</span>{% endif %}</td>
       <td class="sd-nowrap">
          {% if v.cve_count|default(0) > 0 %}{{ sd.cvss(v.cve_max, v.cve_sev, blink) }} <span class="sd-muted">{{ v.cve_count }} CVE</span>{% else %}<span class="sd-muted">–</span>{% endif %}
       </td>

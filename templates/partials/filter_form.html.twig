@@ -85,8 +85,8 @@
          </div>
       {% endif %}
 
-      {# advanced fields: open when one of them is set; without JavaScript always visible #}
-      <div class="sd-filters__form sd-advanced" id="sd-adv-{{ sfx }}" data-sd-advanced data-sd-open="{{ chips is not empty or open_filters|default(false) ? '1' : '0' }}">
+      {# advanced fields: always folded when a page loads (the set filters show as chips above); without JavaScript always visible #}
+      <div class="sd-filters__form sd-advanced" id="sd-adv-{{ sfx }}" data-sd-advanced data-sd-open="0">
          {% for field in [
             {name: 'entities_id', label: __('Entity', 'softwaredeck'), list: options.entities, value: filters.entityId},
             {name: 'states_id', label: __('Status', 'softwaredeck'), list: options.states, value: filters.stateId ?: null},

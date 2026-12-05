@@ -330,9 +330,11 @@
 .sd-sortbtn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0.25rem; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; white-space: nowrap; }
 .sd-sortbtn:focus-visible { outline: 2px solid var(--tblr-primary, #206bc4); outline-offset: 2px; border-radius: 2px; }
 .sd-sortbtn:hover { color: var(--tblr-primary, #206bc4); }
-.sd-sortmark::after { content: "↕"; opacity: 0.25; font-size: 0.85em; }
-th[aria-sort="ascending"] .sd-sortmark::after { content: "▲"; opacity: 0.8; }
-th[aria-sort="descending"] .sd-sortmark::after { content: "▼"; opacity: 0.8; }
+/* sort mark as a small CSS triangle (no symbol character) */
+.sd-sortmark::after { content: ""; display: inline-block; width: 0; height: 0; vertical-align: middle;
+   border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; opacity: 0.25; }
+th[aria-sort="ascending"] .sd-sortmark::after { border-top: 0; border-bottom: 5px solid currentColor; opacity: 0.8; }
+th[aria-sort="descending"] .sd-sortmark::after { opacity: 0.8; }
 th.text-end .sd-sortbtn { justify-content: flex-end; }
 @media print { .sd-sortmark { display: none; } }
 
@@ -453,3 +455,103 @@ th.text-end .sd-sortbtn { justify-content: flex-end; }
 .sd-page .sd-statusline { display: inline-flex; align-items: baseline; gap: 1rem; font-size: 1.05rem; }
 .sd-page .sd-fieldrow { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.75rem; }
 .sd-page .sd-fieldrow .sd-field { flex: 0 1 220px; }
+
+/* ------------------------------------------------------------------------
+   Classic look: square corners, flat light colours with a solid border,
+   no glow and no gloss. Bars are square with a dark frame and a solid fill. Only CSS, the content and the words stay the same.
+   ------------------------------------------------------------------------ */
+.sd-page {
+   --sd-radius: 2px;
+   --sd-led-frame: #1f2328;
+   --sd-led-off: #3a4048;
+   --sd-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* square everywhere */
+.sd-page .sd-badge, .sd-page .sd-cvss, .sd-page .sd-chip, .sd-page .sd-oschip, .sd-page .sd-fchip,
+.sd-page .sd-segmented__btn, .sd-page .sd-tag, .sd-page .sd-note, .sd-page .sd-advtoggle__count,
+.sd-page .sd-kpi__tip, .sd-page .sd-pager__link { border-radius: 2px; }
+.sd-page .sd-dot { border-radius: 1px; }
+.sd-page .sd-kpi__info, .sd-page .sd-filterwrap__clear, .sd-page .sd-fchip__x { border-radius: 2px; }
+.sd-page .sd-kpi::before { border-radius: 0; }
+
+/* stickers: light flat fill, solid border, darker text of the same colour */
+.sd-page .sd-badge, .sd-page .sd-cvss { border: 1px solid transparent; letter-spacing: 0.01em; }
+.sd-page .sd-badge--success { color: color-mix(in srgb, var(--sd-success) 70%, var(--sd-text)); background: color-mix(in srgb, var(--sd-success) 13%, var(--sd-surface)); border-color: color-mix(in srgb, var(--sd-success) 50%, var(--sd-surface)); }
+.sd-page .sd-badge--warning, .sd-page .sd-cvss--medium { color: color-mix(in srgb, var(--sd-warning) 55%, var(--sd-text)); background: color-mix(in srgb, var(--sd-warning) 16%, var(--sd-surface)); border-color: color-mix(in srgb, var(--sd-warning) 55%, var(--sd-surface)); }
+.sd-page .sd-badge--danger, .sd-page .sd-badge--cve, .sd-page .sd-cvss--high { color: color-mix(in srgb, var(--sd-danger) 75%, var(--sd-text)); background: color-mix(in srgb, var(--sd-danger) 12%, var(--sd-surface)); border-color: color-mix(in srgb, var(--sd-danger) 50%, var(--sd-surface)); }
+.sd-page .sd-badge--orange { color: color-mix(in srgb, var(--sd-open) 65%, var(--sd-text)); background: color-mix(in srgb, var(--sd-open) 13%, var(--sd-surface)); border-color: color-mix(in srgb, var(--sd-open) 50%, var(--sd-surface)); }
+.sd-page .sd-badge--info { color: color-mix(in srgb, var(--sd-info) 70%, var(--sd-text)); background: color-mix(in srgb, var(--sd-info) 13%, var(--sd-surface)); border-color: color-mix(in srgb, var(--sd-info) 50%, var(--sd-surface)); }
+.sd-page .sd-badge--secondary, .sd-page .sd-cvss--low { color: var(--sd-muted); background: color-mix(in srgb, var(--sd-text) 5%, var(--sd-surface)); border-color: var(--sd-border); }
+
+/* critical stays dark so it differs from "high", but flat: no glow, no shadow */
+.sd-page .sd-cvss--critical { color: #fff; background: #2b2b2b; border-color: #000; box-shadow: none; }
+.sd-page .sd-bg-critical { box-shadow: none; }
+.sd-page .sd-card--critical { box-shadow: inset 5px 0 0 var(--sd-critical); }
+@keyframes sd-pulse {
+   0%, 100% { opacity: 1; }
+   50%      { opacity: 0.55; }
+}
+
+/* square bar: dark frame, dark empty part, solid fill */
+.sd-page .sd-bar, .sd-page .sd-versions__track {
+   position: relative; box-sizing: border-box; border-radius: 0; overflow: hidden;
+   border: 2px solid var(--sd-led-frame); background: var(--sd-led-off);
+   -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sd-page .sd-bar { height: 1.25rem; gap: 0; }
+.sd-page .sd-bar--small { height: 0.85rem; }
+.sd-page .sd-versions__track { height: 0.95rem; }
+.sd-page .sd-bar__seg, .sd-page .sd-bar__seg:first-child, .sd-page .sd-bar__seg:last-child,
+.sd-page .sd-bar__seg:only-child, .sd-page .sd-versions__fill { border-radius: 0; }
+/* filled part: solid, light-but-not-pastel colours, no gaps */
+.sd-page .sd-bar__seg { background-clip: padding-box; }
+.sd-page :is(.sd-bar, .sd-versions__track) .sd-bg-success   { background: color-mix(in srgb, var(--sd-success) 72%, #fff); }
+.sd-page :is(.sd-bar, .sd-versions__track) .sd-bg-warning   { background: color-mix(in srgb, var(--sd-warning) 72%, #fff); }
+.sd-page :is(.sd-bar, .sd-versions__track) .sd-bg-orange    { background: color-mix(in srgb, var(--sd-open) 72%, #fff); }
+.sd-page :is(.sd-bar, .sd-versions__track) .sd-bg-danger    { background: color-mix(in srgb, var(--sd-danger) 72%, #fff); }
+.sd-page :is(.sd-bar, .sd-versions__track) .sd-bg-cve       { background: color-mix(in srgb, var(--sd-cve) 72%, #fff); }
+.sd-page :is(.sd-bar, .sd-versions__track) .sd-bg-info      { background: color-mix(in srgb, var(--sd-info) 72%, #fff); }
+.sd-page :is(.sd-bar, .sd-versions__track) .sd-bg-secondary { background: #aab1ba; }
+/* "action required": dark red (black would vanish in the dark frame) */
+.sd-page :is(.sd-bar, .sd-versions__track) .sd-bg-critical  { background: color-mix(in srgb, var(--sd-danger) 55%, #000); }
+
+/* small icons (Tabler, as GLPI) instead of emoji or symbol characters */
+.sd-page .sd-ic { font-size: 1.05em; line-height: 1; vertical-align: -0.12em; margin-right: 0.2rem; }
+.sd-page .sd-ic + .sd-ic { margin-left: -0.05rem; }
+
+/* numbers like on an old display */
+.sd-page .sd-pct, .sd-page .sd-tally, .sd-page .sd-kpi__value { font-family: var(--sd-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.sd-page .sd-kpi__value { font-weight: 600; }
+
+/* cards: no shadow, title as a small headline with a rule underneath */
+.sd-page .sd-card, .sd-page .sd-kpi { box-shadow: none; }
+.sd-page .sd-card--cve { box-shadow: inset 4px 0 0 var(--sd-cve); }
+.sd-page .sd-card__title { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.82rem; font-weight: 700; }
+.sd-page .sd-card > .sd-card__title, .sd-page .sd-card__titlebar { padding-bottom: 0.45rem; border-bottom: 1px solid var(--sd-border); }
+.sd-page .sd-card__title .sd-muted { text-transform: none; letter-spacing: normal; }
+.sd-page .sd-segmented__btn[aria-pressed="true"] { background: color-mix(in srgb, var(--sd-text) 80%, var(--sd-surface)); }
+
+/* Long status words in the version list (e.g. "159.0.8154.58 Early Stable · 0.5 %", "158.0.8127.108 · rollout 3/7 days")
+   wrap inside their column instead of running out of the card. */
+.sd-page .sd-versions__row > * { min-width: 0; }
+.sd-page .sd-versions__badge .sd-badge { white-space: normal; max-width: 100%; overflow-wrap: anywhere; line-height: 1.3; }
+
+/* "All software" (back to the overview): a framed button in a light red, easy to find */
+.sd-page .sd-back {
+   display: inline-flex; width: fit-content; max-width: 100%; align-self: flex-start;
+   gap: 0.35rem; padding: 0.3rem 0.75rem; margin-bottom: 0.5rem; border-radius: 2px; font-weight: 600;
+   color: color-mix(in srgb, var(--sd-danger) 75%, var(--sd-text));
+   background: color-mix(in srgb, var(--sd-danger) 9%, var(--sd-surface));
+   border: 1px solid color-mix(in srgb, var(--sd-danger) 45%, var(--sd-surface));
+}
+.sd-page .sd-back:hover, .sd-page .sd-back:focus-visible {
+   color: color-mix(in srgb, var(--sd-danger) 85%, var(--sd-text));
+   background: color-mix(in srgb, var(--sd-danger) 16%, var(--sd-surface));
+   border-color: color-mix(in srgb, var(--sd-danger) 65%, var(--sd-surface));
+}
+
+/* overview: a narrower status bar leaves room for the software name (one line instead of three) */
+.sd-page .sd-col-bar { width: 20%; min-width: 9rem; }
+.sd-page .sd-table--overview td:first-child { min-width: 13rem; }
+.sd-page .sd-table--overview .sd-tag { white-space: nowrap; }

@@ -12,7 +12,10 @@ T::test('filter card: markup contract', function () {
     T::contains($f, 'data-sd-clear-submit');
     T::contains($f, 'data-sd-nojs-only');
     T::contains($f, 'data-sd-js-only hidden');
-    T::contains($f, "chips is not empty or open_filters|default(false) ? '1' : '0'");
+    // always folded when a page loads (also after a search with advanced filters); the chips show what is set
+    T::contains($f, 'data-sd-advanced data-sd-open="0"');
+    $js = (string) file_get_contents($GLOBALS['SD_ROOT'] . '/public/js/softwaredeck.js');
+    T::contains($js, "set(false);\n      // Esc in the panel folds it");
     T::contains($f, 'filters.toQuery(base|merge(c.off))|url_encode');
     T::ok(!str_contains($f, '<details'), 'no more folded card: search always visible');
     T::ok(!str_contains($f, '|raw'), 'escaped output');

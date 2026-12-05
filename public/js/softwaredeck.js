@@ -239,7 +239,16 @@
          panel.hidden = !open;
          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       };
-      set(panel.getAttribute('data-sd-open') === '1');
+      // always folded when the page loads, also after a search with advanced filters: the chips show what is set
+      set(false);
+      // Esc in the panel folds it and goes back to the button
+      panel.addEventListener('keydown', function (e) {
+         if (e.key === 'Escape' && !panel.hidden) {
+            e.preventDefault();
+            set(false);
+            btn.focus();
+         }
+      });
       btn.addEventListener('click', function () {
          var open = panel.hidden;
          set(open);

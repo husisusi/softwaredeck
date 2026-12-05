@@ -2,6 +2,45 @@
 
 All notable changes of Softwaredeck. Versions follow `setup.php` (`PLUGIN_SOFTWAREDECK_VERSION`).
 
+## 1.4.0
+
+* "Advanced search" is always folded when a page loads, also after a search with advanced filters (the set filters
+  show as chips and as the number on the button). Esc in the open panel folds it and goes back to the button.
+* "All software" (back to the overview on the report, computer view and CVE view) is a framed, light red button.
+* Overview: narrower status bar column, so software names stay on one line; product tags do not wrap.
+* New demo screenshot in the README (invented data, current look).
+
+## 1.3.8
+
+* Fixed: in the version list of a report, long status words (e.g. "159.0.8154.58 Early Stable · 0.5 %",
+  "158.0.8127.108 · rollout 3/7 days") ran out of the card on the right. They wrap inside their column now.
+
+## 1.3.7
+
+* Status and version bars: square with the dark frame, but a solid fill without the LED gaps, in colours a little
+  darker than in 1.3.6 (still lighter than the base colours); "action required" is dark red instead of striped.
+
+## 1.3.6
+
+* No emoji or symbol characters any more: check mark, warning sign, arrow, cross, "i", flame and the rollout mark are
+  small Tabler icons now (the icon set of GLPI); the sort marks in table headers are drawn with CSS.
+* Lit blocks of the LED bars are much lighter (pastel); "action required" is light red / dark striped.
+* Fixed: since 1.3.0 the German translation file was not rebuilt, so about 18 new texts (search field, "Advanced
+  search", filter chips, the "88 / 44 / 4" column and its tooltips, the percent thresholds) were shown in English.
+  A test now checks that every template text has a German translation.
+
+## 1.3.5
+
+* Classic look ("less glossy"): stickers and status words are **square** with a light, flat colour and a thin
+  border of the same colour; the solid red CVE sticker is light red now. "Critical" stays dark (so it differs from
+  "high"), but flat: no glow, the blinking only fades.
+* Status bars and version bars look like an **LED segment meter**: dark frame, lit blocks with small gaps, unlit
+  blocks dark. "Action required" is shown in red/black stripes so it stays visible in the dark frame. The bars also
+  print with their colours.
+* Square corners on cards, tiles, chips, buttons and dots; card titles as small headlines with a line underneath;
+  numbers (percent, "88 / 44 / 4", tiles) in a monospaced font like an old display.
+* Only the stylesheet changed; content, words, filters and data are the same as in 1.3.4.
+
 ## 1.3.4
 
 * Overview: new column left of the status bar with three numbers, e.g. **88 / 44 / 4** – installations up to date

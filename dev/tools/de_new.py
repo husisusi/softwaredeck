@@ -132,7 +132,7 @@ NEW_DE = [
  ("Product", "Produkt"),
  ("Rating rules and vendor version lists", "Bewertungsregeln und Versionslisten der Hersteller"),
  ("Red because of a known serious or actively exploited vulnerability of this version.", "Rot wegen einer bekannten ernsten oder aktiv ausgenutzten Lücke genau dieser Version."),
- ("Red only with evidence: end of life, below the minimum version", "Rot nur mit Beleg: Supportende, unter der Mindestversion, bekannte ernste oder aktiv ausgenutzte Lücke oder neuere Version aus verlässlicher Quelle nach der Karenzzeit von %d Tagen (↻ = noch in der Karenzzeit)."),
+ ("Red only with evidence: end of life, below the minimum version", "Rot nur mit Beleg: Supportende, unter der Mindestversion, bekannte ernste oder aktiv ausgenutzte Lücke oder neuere Version aus verlässlicher Quelle nach der Karenzzeit von %d Tagen."),
  ("Red: security relevant product and the grace period is over.", "Rot: sicherheitsrelevantes Produkt und die Karenzzeit ist abgelaufen."),
  ("Red: the release line gets no more updates (end of life).", "Rot: Diese Release-Linie bekommt keine Updates mehr (End of Life)."),
  ("Reference released", "Vergleichsversion veröffentlicht"),
@@ -380,7 +380,6 @@ NEW_DE = [
  ('Operating system', 'Betriebssystem'),
  ('Searches name and version of the operating system.', 'Sucht in Name und Version des Betriebssystems. linux = jede Linux-Distribution (auch Ubuntu, Debian, Rocky …), windows, macos, bsd. -wort schließt aus.'),
  ('Several words: all must match.', 'Mehrere Wörter: alle müssen passen. -wort: darf nicht passen. "zwei Wörter": genau dieser Text. *: beliebiger Text. Eine CVE-Nummer zeigt die Software mit dieser CVE.'),
- ('e.g. java -runtime, php*-fpm, CVE-2026-1234', 'z. B. java -runtime, php*-fpm, CVE-2026-1234'),
  ('e.g. linux, windows 11, ubuntu 22.04 -mint', 'z. B. linux, windows 11, ubuntu 22.04 -mint'),
  ('+ sub-entities', '+ Unter-Entitäten'),
  ('A CVE number, or words of the description or the software name', 'Eine CVE-Nummer oder Wörter aus der Beschreibung oder dem Softwarenamen (alle müssen passen, -wort schließt aus).'),
@@ -475,4 +474,5 @@ NEW_DE = [
     ('amber from (below: red)', 'orange ab (darunter: rot)'),
     ('green from %1$d %%, amber from %2$d %%, red below (settings)', 'grün ab %1$d %%, orange ab %2$d %%, darunter rot (Einstellungen)'),
     ('%1$d of %2$d installations', '%1$d von %2$d Installationen'),
+    ('still within the grace period', 'noch in der Karenzzeit'),
 ]

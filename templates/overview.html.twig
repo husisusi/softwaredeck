@@ -80,7 +80,7 @@
                         {% endif %}
                      </div>
                      <div class="sd-actions__why">
-                        {% if a.kev > 0 %}<span class="sd-badge sd-badge--cve">🔥 {{ a.kev }} × {{ __('actively exploited', 'softwaredeck') }}</span>{% endif %}
+                        {% if a.kev > 0 %}<span class="sd-badge sd-badge--cve"><i class="ti ti-flame sd-ic" aria-hidden="true"></i>{{ a.kev }} × {{ __('actively exploited', 'softwaredeck') }}</span>{% endif %}
                         {% if a.critical > 0 %}<span class="sd-cvss sd-cvss--critical"><span class="sd-cvss__label">{{ a.critical }} × {{ __('critical', 'softwaredeck') }}</span></span>{% endif %}
                         {% if a.high > 0 %}<span class="sd-badge sd-badge--danger">{{ a.high }} × {{ __('high', 'softwaredeck') }}</span>{% endif %}
                         {% if a.eol > 0 %}<span class="sd-badge sd-badge--danger">{{ a.eol }} × {{ __('end of life', 'softwaredeck') }}</span>{% endif %}
@@ -118,7 +118,7 @@
                         <div class="sd-trend__label">{{ ch.label }}</div>
                         <div class="sd-trend__value">{{ c.current|number_format(c.current == c.current|round ? 0 : 1, ',', '.') }}{{ ch.unit }}
                            {% if c.delta is not null and c.delta != 0 %}
-                              <span class="sd-badge sd-badge--{{ better ? 'success' : 'danger' }}" title="{{ __('Change since %s', 'softwaredeck')|format(c.first_date) }}">{{ c.delta > 0 ? '▲ +' : '▼ ' }}{{ c.delta|number_format(c.delta == c.delta|round ? 0 : 1, ',', '.') }}{{ ch.unit }}</span>
+                              <span class="sd-badge sd-badge--{{ better ? 'success' : 'danger' }}" title="{{ __('Change since %s', 'softwaredeck')|format(c.first_date) }}">{% if c.delta > 0 %}<i class="ti ti-caret-up sd-ic" aria-hidden="true"></i>+{% else %}<i class="ti ti-caret-down sd-ic" aria-hidden="true"></i>{% endif %}{{ c.delta|number_format(c.delta == c.delta|round ? 0 : 1, ',', '.') }}{{ ch.unit }}</span>
                            {% endif %}
                         </div>
                      </figcaption>
@@ -188,7 +188,7 @@
          <p class="sd-muted">{{ __('No software found for these filters.', 'softwaredeck') }}</p>
       {% else %}
          <div class="table-responsive">
-            <table class="table table-hover table-sm sd-table" id="sd-overview-table" data-sd-nosort>
+            <table class="table table-hover table-sm sd-table sd-table--overview" id="sd-overview-table" data-sd-nosort>
                <thead>
                   <tr>
                      {% include '@softwaredeck/partials/sort_head.html.twig' with {sorts: sorts, key: 'name', label: __('Software', 'softwaredeck')} only %}
@@ -230,7 +230,8 @@
          </div>
          {% include '@softwaredeck/partials/pager.html.twig' %}
          <p class="sd-footnote">* {{ __('Weak reference: the newest version found in GLPI (no exact version from the vendor or endoflife.date). It never makes anything red.', 'softwaredeck') }}
-            {{ __('Red only with evidence: end of life, below the minimum version, a known serious or actively exploited vulnerability, or a newer version from a reliable source after the grace period of %d days (↻ = still within the grace period).', 'softwaredeck')|format(grace_days|default(7)) }}</p>
+            {{ __('Red only with evidence: end of life, below the minimum version, a known serious or actively exploited vulnerability, or a newer version from a reliable source after the grace period of %d days.', 'softwaredeck')|format(grace_days|default(7)) }}
+            <i class="ti ti-refresh sd-ic" aria-hidden="true"></i> = {{ __('still within the grace period', 'softwaredeck') }}</p>
          {% if cve_check %}
             <p class="sd-footnote">
                <strong>{{ __('Vulnerabilities', 'softwaredeck') }}:</strong>

@@ -5,7 +5,7 @@ Das Plugin **liest nur**: Es schreibt nichts in die GLPI-Datenbank und schickt n
 Es lädt öffentliche Daten (Support-Enden, Sicherheitslücken, Versionslisten der Hersteller, Paketlisten der
 Distributionen) und vergleicht auf deinem Server.
 
-Version 1.3.4 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
+Version 1.4.0 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
 
 ---
 
@@ -44,19 +44,22 @@ Alle Daten nur aus den Entitäten, die der Benutzer gerade aktiv hat.
 
 | Farbe | Bedeutung |
 |---|---|
-| 🟢 grün | aktuell |
-| 🟡 gelb | neuere Version vorhanden, Linie noch unterstützt; oder noch in der Karenzzeit („wird verteilt“); oder nur mit der neuesten Version im GLPI verglichen (`*`) |
-| 🟠 orange | aktuell, aber eine ernste Lücke (CVSS ab 7,0 oder aktiv ausgenutzt) ist für genau diese Version noch offen |
-| 🔴 rot | **Handlungsbedarf, nur mit Beleg**: Support-Ende, unter Mindestversion, Sicherheitsupdate fehlt, bekannte ernste Lücke |
-| 🔵 blau | Risiko von einem Admin befristet akzeptiert |
-| ⚪ grau | keine Bewertung möglich (Grund im „?“) |
+| grün | aktuell |
+| gelb | neuere Version vorhanden, Linie noch unterstützt; oder noch in der Karenzzeit („wird verteilt“); oder nur mit der neuesten Version im GLPI verglichen (`*`) |
+| orange | aktuell, aber eine ernste Lücke (CVSS ab 7,0 oder aktiv ausgenutzt) ist für genau diese Version noch offen |
+| rot | **Handlungsbedarf, nur mit Beleg**: Support-Ende, unter Mindestversion, Sicherheitsupdate fehlt, bekannte ernste Lücke |
+| blau | Risiko von einem Admin befristet akzeptiert |
+| grau | keine Bewertung möglich (Grund im „?“) |
 
 Wichtig: **Rot nur mit Beleg.** Ohne verlässliche Quelle (`*` = neueste Version in deinem GLPI) wird nie rot.
 Die **Karenzzeit** (Standard 7 Tage) gibt Updates Zeit, alle Rechner zu erreichen. Eine bekannte Lücke dieser Version
 macht trotzdem sofort rot.
 
-**CVSS** (Schwere einer Lücke): kritisch 9,0–10 (schwarz, pulsiert sanft), hoch 7,0–8,9 (rot), mittel 4,0–6,9 (orange),
+**CVSS** (Schwere einer Lücke): kritisch 9,0–10 (dunkel, blinkt sanft), hoch 7,0–8,9 (rot), mittel 4,0–6,9 (orange),
 niedrig (grau). Die Flamme heißt: wird aktiv ausgenutzt (CISA KEV).
+
+Die Balken sind eckig mit dunklem Rahmen: gefüllt in den Statusfarben, dunkel = Rest. „Handlungsbedarf (kritisch)“
+ist im Balken dunkelrot.
 
 ## 4. Die Seiten
 
@@ -76,7 +79,8 @@ Die Inventar-Summen werden 5 Minuten aufgehoben; dann steht „Inventar-Summen v
 genau so, `*` beliebig, eine CVE-Nummer zeigt die Software mit dieser CVE). Das **×** im Feld nimmt die Suche wieder
 heraus. Die Suche wählt nur aus, welche Software gezeigt wird (immer mit allen ihren Versionen); die Bewertung
 ändert sie nie. Daneben **Erweiterte Suche**: Entität, Status, Typ, Betriebssystem, Mindestversion und „Anzeigen“ klappen auf;
-die Zahl am Knopf zeigt, wie viele davon gerade gesetzt sind (dann ist der Bereich schon offen). Gesetzte Filter stehen
+die Zahl am Knopf zeigt, wie viele davon gerade gesetzt sind. Nach jeder Suche ist der Bereich wieder zugeklappt, **Esc**
+klappt ihn ebenfalls zu. Gesetzte Filter stehen
 als kleine Schilder unter der Suche, jedes mit **×** zum Entfernen; **Alles zurücksetzen** löscht alle. Die Filter
 werden pro Benutzer gemerkt, bis man sie zurücksetzt. Ohne JavaScript sind alle Felder sichtbar.
 

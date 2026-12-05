@@ -25,7 +25,7 @@
             · {{ r.distro_total }} CVE
             {% if r.cve_risk > 0 %}· <strong class="sd-text-cve">{{ r.cve_risk }} {{ __('installations with an actively exploited vulnerability', 'softwaredeck') }}</strong>{% endif %}
          {% elseif (states.ok|default(0)) > 0 %}
-            <strong>✓ {{ __('All known security fixes of the distribution are installed', 'softwaredeck') }}</strong>
+            <strong><i class="ti ti-check sd-ic" aria-hidden="true"></i>{{ __('All known security fixes of the distribution are installed', 'softwaredeck') }}</strong>
             ({{ __('for the rated installations', 'softwaredeck') }})
          {% endif %}
       </p>

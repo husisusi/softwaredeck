@@ -2,7 +2,7 @@
 
 **Software versions, end-of-life and vulnerabilities for GLPI 11 / 12 – read-only, nothing leaves your server.**
 
-Version **1.3.4** · Author: **Husisusi** · <https://github.com/husisusi/softwaredeck> · License: **GPL-3.0-or-later** ·
+Version **1.4.0** · Author: **Husisusi** · <https://github.com/husisusi/softwaredeck> · License: **GPL-3.0-or-later** ·
 Requires GLPI 11.0 – 12.0.x, PHP 8.2+ with curl
 
 Softwaredeck shows every software product in GLPI with its installed versions and marks what is outdated or
@@ -28,7 +28,7 @@ Data sources and licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 | **Tabs in GLPI** | tab "Softwaredeck" on every software and computer (read only); the computer tab has a filter bar (text with highlighting, status buttons, reset, copy names), a source column, the age of the last inventory and a group "source not checked" for Debian/Ubuntu packages from sources whose package lists are not loaded |
 | **Rating without guessing** | red only with evidence (end of life, missing security update, known vulnerability); grace period for rollouts; Chrome compared with the fully rolled out (Enterprise) version; Debian / Ubuntu packages rated with the distribution's own fix data and package lists |
 | **Accepted risks** | time-limited exceptions by administrators (never for actively exploited vulnerabilities) |
-| **Search** | search field always visible (with ×), other filters under "Advanced search", active filters as removable chips; words, `-word`, `"phrase"`, `*`, CVE numbers; operating system as text (`linux` finds every distribution) |
+| **Search** | search field always visible (with ×), other filters under "Advanced search" (folded after every search, Esc folds it), active filters as removable chips; words, `-word`, `"phrase"`, `*`, CVE numbers; operating system as text (`linux` finds every distribution) |
 | **Security** | read-only SELECTs, GLPI rights and entities, fixed host allowlist, hardened downloads, no inventory data in any request |
 
 ## Quick start
@@ -64,18 +64,18 @@ deliberately no GLPI automatic action, because that would write to the database.
 
 | Colour | Meaning |
 |---|---|
-| 🟢 green | up to date: newest known version (or newest patch of a supported LTS/ESR line) |
-| 🟡 yellow | newer version exists, but the release line is still supported; or still within the grace period ("rollout"); or the reference is only the newest version found in GLPI (`*`) |
-| 🟠 orange | up to date, but a serious vulnerability (CVSS ≥ 7.0 or actively exploited) is still open for this exact version; Debian/Ubuntu: an actively exploited CVE without a fix of the distribution |
-| 🔴 red | action required, **only with evidence**: release line is end-of-life, older than every tracked line, below the chosen minimum version, or **security update missing** (an outdated version with a CVSS ≥ 7.0 or actively exploited vulnerability – at once; or an outdated version of a security relevant product such as Java/OpenJDK, browsers, PDF readers, remote access and VPN clients – list editable in the settings – when the newer version comes from a reliable source and the grace period is over) |
-| 🔵 blue | accepted risk (exception by an administrator, with reason and end date) |
-| ⚪ grey | no verdict possible: version cannot be read or is not precise enough, or a Debian/Ubuntu package without distribution data (reason in the "?") |
+| green | up to date: newest known version (or newest patch of a supported LTS/ESR line) |
+| yellow | newer version exists, but the release line is still supported; or still within the grace period ("rollout"); or the reference is only the newest version found in GLPI (`*`) |
+| orange | up to date, but a serious vulnerability (CVSS ≥ 7.0 or actively exploited) is still open for this exact version; Debian/Ubuntu: an actively exploited CVE without a fix of the distribution |
+| red | action required, **only with evidence**: release line is end-of-life, older than every tracked line, below the chosen minimum version, or **security update missing** (an outdated version with a CVSS ≥ 7.0 or actively exploited vulnerability – at once; or an outdated version of a security relevant product such as Java/OpenJDK, browsers, PDF readers, remote access and VPN clients – list editable in the settings – when the newer version comes from a reliable source and the grace period is over) |
+| blue | accepted risk (exception by an administrator, with reason and end date) |
+| grey | no verdict possible: version cannot be read or is not precise enough, or a Debian/Ubuntu package without distribution data (reason in the "?") |
 
 ## Rating rules: no verdict without evidence
 
 * **Reference version, best source first:** the vendor's own version list (Chrome, Edge) > endoflife.date with an exact
   version > the newest version found in GLPI. The last one is a **weak reference** (marked `*`): it can make a version
-  yellow, never red. The source is shown in the overview ("Google" / "Microsoft" tag, ⓘ = endoflife.date with date,
+  yellow, never red. The source is shown in the overview ("Google" / "Microsoft" tag, info icon = endoflife.date with date,
   `*` = GLPI) and in every version badge (tooltip "why").
 * **A release line without an exact version** (e.g. Chrome on endoflife.date) is never "outdated" by itself.
 * **Red only with evidence:** end of life of the line, below the chosen minimum version, a known serious (CVSS ≥ 7.0) or
@@ -83,7 +83,7 @@ deliberately no GLPI automatic action, because that would write to the database.
   version from a reliable source that has been available for at least the **grace period** (default 7 days, 0–60).
   Without a release date in the source the version counts as old (safe side).
 * **Grace period:** updates need some days to reach every computer. During that time an outdated version stays yellow with
-  "rollout n/7 days" (overview: ↻ = installations in the grace period).
+  "rollout n/7 days" (overview: refresh icon = installations in the grace period).
 * **End of life:** "update to" shows the newest version of the product, marked "new release line".
 * **A released fix beats the inventory:** when the newest version in GLPI has a serious or actively exploited
   vulnerability and the vulnerability data names a fixed (newer) version, it is "security update missing", not

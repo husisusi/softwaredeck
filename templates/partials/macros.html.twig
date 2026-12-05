@@ -153,7 +153,7 @@
                      {% if v.cve_kev > 0 %}{{ m.exploited(false) }}{% endif %}
                      {% if v.cve_update_to %}<div class="sd-versions__fix">{{ __('Fixed in', 'softwaredeck') }} {{ v.cve_update_to }}</div>{% endif %}
                   {% else %}
-                     <span class="sd-muted" title="{{ __('All known security fixes of the distribution are installed.', 'softwaredeck') }}{% if v.cve_open|default(0) > 0 %} {{ __('Open without a fix of the distribution', 'softwaredeck') }}: {{ v.cve_open }}.{% endif %}">✓ {{ __('all fixes', 'softwaredeck') }}</span>
+                     <span class="sd-muted" title="{{ __('All known security fixes of the distribution are installed.', 'softwaredeck') }}{% if v.cve_open|default(0) > 0 %} {{ __('Open without a fix of the distribution', 'softwaredeck') }}: {{ v.cve_open }}.{% endif %}"><i class="ti ti-check sd-ic" aria-hidden="true"></i>{{ __('all fixes', 'softwaredeck') }}</span>
                      {% if v.cve_kev > 0 %}{{ m.exploited(false) }}{% endif %}
                   {% endif %}
                </div>
@@ -174,7 +174,7 @@
                      <span class="sd-muted" title="{{ __('No vulnerability with version data known in the NVD for the installed versions.', 'softwaredeck') }} {{ __('The NVD has no version data for many new CVEs, so this is no guarantee.', 'softwaredeck') }}">0 CVE</span>
                   {% endif %}
                   {% if v.cve_hint|default(false) %}
-                     <span class="sd-badge sd-badge--cve" title="{{ __('Actively exploited (CISA KEV), but the NVD has no version data: possibly affected.', 'softwaredeck') }}">⚠ KEV ?</span>
+                     <span class="sd-badge sd-badge--cve" title="{{ __('Actively exploited (CISA KEV), but the NVD has no version data: possibly affected.', 'softwaredeck') }}"><i class="ti ti-alert-triangle sd-ic" aria-hidden="true"></i>KEV ?</span>
                   {% endif %}
                </div>
             {% endif %}
@@ -182,24 +182,24 @@
                {% if not nvd and not v.dpkg|default(false) and v.cve_risk|default(false) %}<span class="sd-badge sd-badge--cve" title="{{ __('Actively exploited vulnerability known for this product (CISA KEV), version is not the newest', 'softwaredeck') }}">CVE</span>{% endif %}
                {% set why = m.why(v, report) %}
                {% if v.status == 'current' %}
-                  <span class="sd-badge sd-badge--success" title="{{ why }}">✓ {{ __('up to date', 'softwaredeck') }}{% if v.vendor.channel|default('') == 'extended' %} (Extended Stable){% endif %}{% if v.reason|default('') == 'early_stable' %} (Early Stable){% elseif v.reason|default('') == 'staged' %} ({{ __('staged rollout', 'softwaredeck') }}){% endif %}{% if v.weak|default(false) %} *{% endif %}</span>
-                  {% if v.vendor.staged|default(null) %}<span class="sd-badge sd-badge--secondary" title="{{ why }}">ⓘ {{ v.vendor.staged.version }}{{ v.vendor.staged.early ? ' Early Stable' : '' }} · {{ v.vendor.staged.percent }} %</span>{% endif %}
+                  <span class="sd-badge sd-badge--success" title="{{ why }}"><i class="ti ti-check sd-ic" aria-hidden="true"></i>{{ __('up to date', 'softwaredeck') }}{% if v.vendor.channel|default('') == 'extended' %} (Extended Stable){% endif %}{% if v.reason|default('') == 'early_stable' %} (Early Stable){% elseif v.reason|default('') == 'staged' %} ({{ __('staged rollout', 'softwaredeck') }}){% endif %}{% if v.weak|default(false) %} *{% endif %}</span>
+                  {% if v.vendor.staged|default(null) %}<span class="sd-badge sd-badge--secondary" title="{{ why }}"><i class="ti ti-info-circle sd-ic" aria-hidden="true"></i>{{ v.vendor.staged.version }}{{ v.vendor.staged.early ? ' Early Stable' : '' }} · {{ v.vendor.staged.percent }} %</span>{% endif %}
                {% elseif v.status == 'current_vuln' and v.dpkg|default(false) %}
-                  <span class="sd-badge sd-badge--orange" title="{{ why }}">⚠ {{ __('vulnerability open', 'softwaredeck') }}</span>
+                  <span class="sd-badge sd-badge--orange" title="{{ why }}"><i class="ti ti-alert-triangle sd-ic" aria-hidden="true"></i>{{ __('vulnerability open', 'softwaredeck') }}</span>
                {% elseif v.status == 'current_vuln' %}
-                  <span class="sd-badge sd-badge--orange" title="{{ __('Newest version known to the plugin, but a serious known vulnerability (CVSS 7.0 or higher, or actively exploited) still affects it.', 'softwaredeck') }}{{ v.distro|default(false) ? ' ' ~ __('The distribution may have back-ported the fix.', 'softwaredeck') : '' }}">⚠ {{ __('vulnerability open', 'softwaredeck') }}</span>
+                  <span class="sd-badge sd-badge--orange" title="{{ __('Newest version known to the plugin, but a serious known vulnerability (CVSS 7.0 or higher, or actively exploited) still affects it.', 'softwaredeck') }}{{ v.distro|default(false) ? ' ' ~ __('The distribution may have back-ported the fix.', 'softwaredeck') : '' }}"><i class="ti ti-alert-triangle sd-ic" aria-hidden="true"></i>{{ __('vulnerability open', 'softwaredeck') }}</span>
                {% elseif v.status == 'eol' %}
                   <span class="sd-badge sd-badge--danger" title="{{ v.cycle ? __('Release line', 'softwaredeck') ~ ' ' ~ v.cycle ~ '. ' : '' }}{{ why }}">
-                     ✗ EOL{% if v.eol_from %} {{ __('since', 'softwaredeck') }} {{ v.eol_from }}{% endif %}
+                     <i class="ti ti-x sd-ic" aria-hidden="true"></i>EOL{% if v.eol_from %} {{ __('since', 'softwaredeck') }} {{ v.eol_from }}{% endif %}
                   </span>
                {% elseif v.status == 'accepted' %}
-                  <span class="sd-badge sd-badge--info" title="{{ v.exception.reason }} · {{ v.exception.user }} · {{ v.exception.created }}. {{ __('Without the exception', 'softwaredeck') }}: {{ m.status_label(v.accepted_from|default('')) }}. {{ why }}">✓ {{ __('accepted until', 'softwaredeck') }} {{ v.exception.until }}</span>
+                  <span class="sd-badge sd-badge--info" title="{{ v.exception.reason }} · {{ v.exception.user }} · {{ v.exception.created }}. {{ __('Without the exception', 'softwaredeck') }}: {{ m.status_label(v.accepted_from|default('')) }}. {{ why }}"><i class="ti ti-check sd-ic" aria-hidden="true"></i>{{ __('accepted until', 'softwaredeck') }} {{ v.exception.until }}</span>
                {% elseif v.status == 'below_min' %}
-                  <span class="sd-badge sd-badge--danger" title="{{ why }}">✗ &lt; {{ __('minimum', 'softwaredeck') }}</span>
+                  <span class="sd-badge sd-badge--danger" title="{{ why }}"><i class="ti ti-x sd-ic" aria-hidden="true"></i>&lt; {{ __('minimum', 'softwaredeck') }}</span>
                {% elseif v.status == 'security' %}
-                  <span class="sd-badge sd-badge--danger" title="{{ __('Security update missing', 'softwaredeck') }}. {{ why }}">⚠ ⬆ {{ v.cycle_latest ?? v.latest }}{% if v.age_days|default(null) is not null %} · {{ v.age_days }} {{ __('days', 'softwaredeck') }}{% endif %}</span>
+                  <span class="sd-badge sd-badge--danger" title="{{ __('Security update missing', 'softwaredeck') }}. {{ why }}"><i class="ti ti-alert-triangle sd-ic" aria-hidden="true"></i><i class="ti ti-arrow-up sd-ic" aria-hidden="true"></i>{{ v.cycle_latest ?? v.latest }}{% if v.age_days|default(null) is not null %} · {{ v.age_days }} {{ __('days', 'softwaredeck') }}{% endif %}</span>
                {% elseif v.status == 'outdated' %}
-                  <span class="sd-badge sd-badge--warning" title="{{ why }}">⬆ {{ v.cycle_latest ?? v.latest }}{% if v.weak|default(false) %} *{% endif %}{% if v.rollout|default(false) %} · {{ __('rollout', 'softwaredeck') }} {{ v.age_days }}/{{ report.grace_days|default(7) }} {{ __('days', 'softwaredeck') }}{% endif %}</span>
+                  <span class="sd-badge sd-badge--warning" title="{{ why }}"><i class="ti ti-arrow-up sd-ic" aria-hidden="true"></i>{{ v.cycle_latest ?? v.latest }}{% if v.weak|default(false) %} *{% endif %}{% if v.rollout|default(false) %} · {{ __('rollout', 'softwaredeck') }} {{ v.age_days }}/{{ report.grace_days|default(7) }} {{ __('days', 'softwaredeck') }}{% endif %}</span>
                {% else %}
                   <span class="sd-badge sd-badge--secondary" title="{{ why }}">?</span>
                {% endif %}
@@ -225,14 +225,14 @@
          <span class="sd-muted" title="{{ __('No vulnerability with version data known in the NVD for the installed versions.', 'softwaredeck') }} {{ __('The NVD has no version data for many new CVEs, so this is no guarantee.', 'softwaredeck') }}">0 CVE</span>
       {%- endif -%}
       {%- if item.kev_extra_count|default(0) > 0 %}
-         <span class="sd-badge sd-badge--cve" title="{{ __('Actively exploited (CISA KEV), but the NVD has no version data: possibly affected.', 'softwaredeck') }}">{{ item.cve_risk > 0 ? '⚠ ' : '' }}{{ item.kev_extra_count }} KEV ?</span>
+         <span class="sd-badge sd-badge--cve" title="{{ __('Actively exploited (CISA KEV), but the NVD has no version data: possibly affected.', 'softwaredeck') }}">{% if item.cve_risk > 0 %}<i class="ti ti-alert-triangle sd-ic" aria-hidden="true"></i>{% endif %}{{ item.kev_extra_count }} KEV ?</span>
       {%- endif -%}
    {%- elseif item.cve_mode == 'distro' -%}
       {%- if item.distro_total > 0 -%}
          {% if item.cve_max is not null %}{{ m.cvss(item.cve_max, item.cve_max_sev, blink) }}{% else %}<span class="sd-badge sd-badge--secondary">{{ m.sev_label(item.cve_max_sev) }}</span>{% endif %}
          <span class="sd-muted" title="{{ item.cve_affected }} {{ __('installations without a fix of the distribution', 'softwaredeck') }}">{{ item.distro_total }} CVE</span>
       {%- else -%}
-         <span class="sd-muted" title="{{ __('All known security fixes of the distribution are installed.', 'softwaredeck') }}">✓ {{ __('distribution fixes', 'softwaredeck') }}</span>
+         <span class="sd-muted" title="{{ __('All known security fixes of the distribution are installed.', 'softwaredeck') }}"><i class="ti ti-check sd-ic" aria-hidden="true"></i>{{ __('distribution fixes', 'softwaredeck') }}</span>
       {%- endif -%}
       {%- if item.cve_risk > 0 %} {{ m.exploited(false) }}{% endif -%}
    {%- elseif item.distro_only|default(false) -%}
@@ -250,7 +250,7 @@
       {%- set uncertain = item.kev_confidence == 'similar' -%}
       <span class="sd-badge {{ item.cve_risk > 0 ? 'sd-badge--cve' : 'sd-badge--secondary' }}"
             title="{{ item.kev_count }} {{ __('actively exploited vulnerabilities (CISA KEV)', 'softwaredeck') }}{{ item.kev_latest ? ', ' ~ __('newest added', 'softwaredeck') ~ ' ' ~ item.kev_latest : '' }}{{ uncertain ? ' – ' ~ __('name match uncertain', 'softwaredeck') : '' }}">
-         {{ item.cve_risk > 0 ? '⚠ ' : '' }}{{ item.kev_count }} CVE{{ uncertain ? ' ?' : '' }}
+         {% if item.cve_risk > 0 %}<i class="ti ti-alert-triangle sd-ic" aria-hidden="true"></i>{% endif %}{{ item.kev_count }} CVE{{ uncertain ? ' ?' : '' }}
       </span>
    {%- endif -%}
 {% endmacro %}
@@ -370,9 +370,9 @@
    {%- elseif item.source == 'inventory' -%}
       <span class="sd-muted" title="{{ __('Weak reference: the newest version found in GLPI. It never makes anything red.', 'softwaredeck') }}">*</span>
    {%- elseif item.ref_date|default(null) -%}
-      <span class="sd-muted" title="endoflife.date, {{ __('released', 'softwaredeck') }} {{ item.ref_date }}">ⓘ</span>
+      <span class="sd-muted" title="endoflife.date, {{ __('released', 'softwaredeck') }} {{ item.ref_date }}"><i class="ti ti-info-circle sd-ic" aria-hidden="true"></i><span class="sd-sr">endoflife.date</span></span>
    {%- endif -%}
-   {%- if item.rollout|default(0) > 0 %} <span class="sd-tag" title="{{ __('Installations with a newer version that is younger than the grace period of %d days: they stay yellow.', 'softwaredeck')|format(item.grace_days|default(7)) }}">↻ {{ item.rollout }}</span>{% endif -%}
+   {%- if item.rollout|default(0) > 0 %} <span class="sd-tag" title="{{ __('Installations with a newer version that is younger than the grace period of %d days: they stay yellow.', 'softwaredeck')|format(item.grace_days|default(7)) }}"><i class="ti ti-refresh sd-ic" aria-hidden="true"></i>{{ item.rollout }}</span>{% endif -%}
 {% endmacro %}
 
 {% macro reference_note(report) %}

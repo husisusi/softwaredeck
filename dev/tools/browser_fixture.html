@@ -145,6 +145,7 @@
 </tbody></table></section></div>
 <!-- filter card as partials/filter_form.html.twig renders it (overview, search "java", one chip) -->
 <div class="sd-page" id="ff-page">
+   <a class="sd-back" id="ff-back" href="#"><i class="ti ti-arrow-left" aria-hidden="true"></i> All software</a>
 <section class="sd-card sd-filters">
    <form method="get" action="index.html" class="sd-filters__wrap" role="search" id="ff-form">
       <input type="hidden" name="sd_form" value="overview">
@@ -161,7 +162,7 @@
          <a class="btn btn-ghost-secondary" href="index.html?reset=1">Alles zurücksetzen</a>
       </div>
       <div class="sd-fchips"><span class="sd-fchip"><span class="sd-muted">Betriebssystem:</span> linux <a class="sd-fchip__x" id="ff-chipx" href="index.html?sd_form=overview&amp;search=java">×</a></span></div>
-      <div class="sd-filters__form sd-advanced" id="sd-adv-o" data-sd-advanced data-sd-open="0">
+      <div class="sd-filters__form sd-advanced" id="sd-adv-o" data-sd-advanced data-sd-open="1">
          <label class="sd-field"><span class="sd-field__head">Betriebssystem</span><input type="search" class="form-control" name="os" value="linux" id="ff-os"></label>
          <label class="sd-field"><span class="sd-field__head">Mindestversion</span><input type="text" class="form-control" name="min_version" value=""></label>
          <div class="sd-filters__actions"><button type="submit" class="btn btn-primary">Anwenden</button></div>

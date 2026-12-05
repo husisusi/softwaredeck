@@ -7,11 +7,23 @@ msgstr ""
 msgid "\"Fix announced\": the fix is listed in the security data, but the package lists of the release do not offer it yet."
 msgstr "„Fix angekündigt“: Der Fix steht in den Sicherheitsdaten, aber die Paketlisten des Releases bieten ihn noch nicht an."
 
+msgid "\"Up to date %\" green from"
+msgstr "„Up-to-date %“ grün ab"
+
+msgid "%1$d of %2$d installations"
+msgstr "%1$d von %2$d Installationen"
+
 msgid "%1$d–%2$d of %3$d"
 msgstr "%1$d–%2$d von %3$d"
 
 msgid "%1$s of %2$s programs"
 msgstr "%1$s von %2$s Programmen"
+
+msgid "%d accepted"
+msgstr "%d akzeptiert"
+
+msgid "%d action required (end of life, security update missing, below the minimum version)"
+msgstr "%d Handlungsbedarf (End of Life, Sicherheitsupdate fehlt, unter Mindestversion)"
 
 msgid "%d affected installations"
 msgstr "%d betroffene Installationen"
@@ -25,8 +37,17 @@ msgstr "%d Einträge geladen."
 msgid "%d fix(es) announced by the distribution are not yet in the package lists of the release (no \"update missing\" until they are published)."
 msgstr "%d von der Distribution angekündigte(r) Fix(es) ist/sind noch nicht in den Paketlisten des Releases (kein „Update fehlt“, bis sie veröffentlicht sind)."
 
+msgid "%d not rated"
+msgstr "%d nicht bewertet"
+
 msgid "%d package(s) come from a source whose package lists are not checked (see below): updates from there are not seen."
 msgstr "%d Paket(e) stammen aus einer Quelle, deren Paketlisten nicht geprüft werden (siehe unten): Updates von dort werden nicht gesehen."
+
+msgid "%d up to date"
+msgstr "%d Up-to-date"
+
+msgid "%d update available or vulnerability open"
+msgstr "%d Update verfügbar oder Lücke offen"
 
 msgid "%s gets no free security updates any more (since %s)."
 msgstr "%s bekommt keine kostenlosen Sicherheitsupdates mehr (seit %s)."
@@ -76,20 +97,20 @@ msgstr "Handlungsbedarf"
 msgid "Action required (installations)"
 msgstr "Handlungsbedarf (Installationen)"
 
-msgid "active"
-msgstr "aktiv"
-
-msgid "actively exploited"
-msgstr "aktiv ausgenutzt"
+msgid "active filters"
+msgstr "aktive Filter"
 
 msgid "Actively exploited"
 msgstr "Aktiv ausgenutzt"
 
-msgid "actively exploited (CISA KEV)"
-msgstr "aktiv ausgenutzt (CISA KEV)"
+msgid "actively exploited"
+msgstr "aktiv ausgenutzt"
 
 msgid "Actively exploited (CISA KEV)"
 msgstr "Aktiv ausgenutzt (CISA KEV)"
+
+msgid "actively exploited (CISA KEV)"
+msgstr "aktiv ausgenutzt (CISA KEV)"
 
 msgid "Actively exploited (CISA KEV), but the NVD has no version data: possibly affected."
 msgstr "Aktiv ausgenutzt (CISA KEV), aber die NVD hat keine Versionsdaten: möglicherweise betroffen."
@@ -103,11 +124,11 @@ msgstr "Laut CISA KEV aktiv ausgenutzt, aber die NVD hat dazu keine Versionsdate
 msgid "Actively exploited only"
 msgstr "Nur aktiv ausgenutzte"
 
-msgid "actively exploited vulnerabilities (CISA KEV)"
-msgstr "aktiv ausgenutzte Lücken (CISA KEV)"
-
 msgid "Actively exploited vulnerabilities (CISA KEV)"
 msgstr "Aktiv ausgenutzte Sicherheitslücken (CISA KEV)"
+
+msgid "actively exploited vulnerabilities (CISA KEV)"
+msgstr "aktiv ausgenutzte Lücken (CISA KEV)"
 
 msgid "actively exploited vulnerability (CISA KEV) affects this version"
 msgstr "aktiv ausgenutzte Sicherheitslücke (CISA KEV) betrifft diese Version"
@@ -117,6 +138,9 @@ msgstr "Für dieses Produkt ist eine aktiv ausgenutzte Lücke bekannt (CISA KEV)
 
 msgid "Added"
 msgstr "Aufgenommen"
+
+msgid "Advanced search"
+msgstr "Erweiterte Suche"
 
 msgid "Affected computers"
 msgstr "Betroffene Computer"
@@ -157,6 +181,9 @@ msgstr "alle Versionen"
 msgid "Allow downloads of public data (endoflife.date, NVD, EPSS, CISA, Google, Microsoft)"
 msgstr "Download öffentlicher Daten erlauben (endoflife.date, NVD, EPSS, CISA, Google, Microsoft)"
 
+msgid "amber from (below: red)"
+msgstr "orange ab (darunter: rot)"
+
 msgid "An actively exploited vulnerability has no fix of the distribution yet."
 msgstr "Für eine aktiv ausgenutzte Sicherheitslücke gibt es noch keinen Fix der Distribution."
 
@@ -169,10 +196,10 @@ msgstr "Ansible-Inventar (INI) dieser Rechner: Gruppen nach Dringlichkeit (sd_ke
 msgid "Apply"
 msgstr "Anwenden"
 
-msgid "as of"
+msgid "As of"
 msgstr "Stand"
 
-msgid "As of"
+msgid "as of"
 msgstr "Stand"
 
 msgid "At most %d exceptions are possible."
@@ -225,6 +252,9 @@ msgstr "CISA KEV nennt nur die Software, nicht die Versionen: jede Version, die 
 
 msgid "Clear filter"
 msgstr "Filter leeren"
+
+msgid "Clear search"
+msgstr "Suche leeren"
 
 msgid "CNA / CISA: versions from the CVE record, because the NVD has not analysed the CVE yet."
 msgstr "CNA / CISA: Versionen aus dem CVE-Eintrag, weil die NVD die CVE noch nicht ausgewertet hat."
@@ -313,11 +343,11 @@ msgstr "erstellt von"
 msgid "Created in the report of a software (\"Accept risk…\"). At most 180 days; never valid for actively exploited vulnerabilities; void when a more serious vulnerability appears. Expired exceptions have no effect and are removed after 90 days."
 msgstr "Angelegt im Report einer Software („Risiko akzeptieren…“). Höchstens 180 Tage; nie gültig bei aktiv ausgenutzten Lücken; erlischt, wenn eine ernstere Lücke auftaucht. Abgelaufene Ausnahmen wirken nicht mehr und werden nach 90 Tagen entfernt."
 
-msgid "critical"
-msgstr "kritisch"
-
 msgid "Critical"
 msgstr "Kritisch"
+
+msgid "critical"
+msgstr "kritisch"
 
 msgid "Critical only"
 msgstr "Nur kritische"
@@ -460,9 +490,6 @@ msgstr "Geladen"
 msgid "Due date of CISA for this actively exploited vulnerability (US federal agencies must fix it by then, BOD 22-01). A good deadline for everybody."
 msgstr "Frist der CISA für diese aktiv ausgenutzte Sicherheitslücke (US-Bundesbehörden müssen sie bis dahin beheben, BOD 22-01). Eine gute Frist für alle."
 
-msgid "e.g. java -runtime, php*-fpm, CVE-2026-1234"
-msgstr "z. B. java -runtime, php*-fpm, CVE-2026-1234"
-
 msgid "e.g. linux, windows 11, ubuntu 22.04 -mint"
 msgstr "z. B. linux, windows 11, ubuntu 22.04 -mint"
 
@@ -553,9 +580,6 @@ msgstr "Programme filtern"
 msgid "Filter programs (name, version, status, source) …"
 msgstr "Programme filtern (Name, Version, Status, Quelle) …"
 
-msgid "Filters"
-msgstr "Filter"
-
 msgid "Filters are kept until you click Reset."
 msgstr "Filter bleiben gespeichert, bis Sie auf Zurücksetzen klicken."
 
@@ -609,6 +633,9 @@ msgstr "GLPI-Vergleich"
 
 msgid "Grace period for updates (days)"
 msgstr "Karenzzeit für Updates (Tage)"
+
+msgid "green from %1$d %%, amber from %2$d %%, red below (settings)"
+msgstr "grün ab %1$d %%, orange ab %2$d %%, darunter rot (Einstellungen)"
 
 msgid "hidden"
 msgstr "ausgeblendet"
@@ -676,6 +703,9 @@ msgstr "Installationen mit CVE"
 msgid "installations without a fix of the distribution"
 msgstr "Installationen ohne Fix der Distribution"
 
+msgid "Installations: up to date / update available or vulnerability open / action required (end of life, security update missing)"
+msgstr "Installationen: Up-to-date / Update verfügbar oder Lücke offen / Handlungsbedarf (End of Life, Sicherheitsupdate fehlt)"
+
 msgid "installed"
 msgstr "installiert"
 
@@ -736,11 +766,11 @@ msgstr "Letzter Download fehlgeschlagen:"
 msgid "Last inventory"
 msgstr "Letztes Inventar"
 
-msgid "Latest"
-msgstr "Neueste"
-
 msgid "latest"
 msgstr "neueste"
+
+msgid "Latest"
+msgstr "Neueste"
 
 msgid "Lifecycle data and inventory"
 msgstr "Lebenszyklus-Daten und Inventar"
@@ -985,9 +1015,6 @@ msgstr "NVD-Daten zu Sicherheitslücken noch nicht geladen."
 msgid "of computers"
 msgstr "der Rechner"
 
-msgid "of installations"
-msgstr "der Installationen"
-
 msgid "of which EOL"
 msgstr "davon EOL"
 
@@ -996,6 +1023,9 @@ msgstr "Offizielle Versionsliste des Herstellers"
 
 msgid "Official version lists of Google (Chrome) and Microsoft (Edge)"
 msgstr "Offizielle Versionslisten von Google (Chrome) und Microsoft (Edge)"
+
+msgid "OK / update / red"
+msgstr "OK / Update / Rot"
 
 msgid "old"
 msgstr "alt"
@@ -1141,10 +1171,10 @@ msgstr "Produkt"
 msgid "Product (KEV)"
 msgstr "Produkt (KEV)"
 
-msgid "Products"
+msgid "products"
 msgstr "Produkte"
 
-msgid "products"
+msgid "Products"
 msgstr "Produkte"
 
 msgid "Products checked by default"
@@ -1207,8 +1237,8 @@ msgstr "Grund (für alle sichtbar)"
 msgid "Red because of a known serious or actively exploited vulnerability of this version."
 msgstr "Rot wegen einer bekannten ernsten oder aktiv ausgenutzten Lücke genau dieser Version."
 
-msgid "Red only with evidence: end of life, below the minimum version, a known serious or actively exploited vulnerability, or a newer version from a reliable source after the grace period of %d days (↻ = still within the grace period)."
-msgstr "Rot nur mit Beleg: Supportende, unter der Mindestversion, bekannte ernste oder aktiv ausgenutzte Lücke oder neuere Version aus verlässlicher Quelle nach der Karenzzeit von %d Tagen (↻ = noch in der Karenzzeit)."
+msgid "Red only with evidence: end of life, below the minimum version, a known serious or actively exploited vulnerability, or a newer version from a reliable source after the grace period of %d days."
+msgstr "Rot nur mit Beleg: Supportende, unter der Mindestversion, bekannte ernste oder aktiv ausgenutzte Lücke oder neuere Version aus verlässlicher Quelle nach der Karenzzeit von %d Tagen."
 
 msgid "Red: a fix of the distribution with high or critical severity, or for an actively exploited vulnerability, is missing."
 msgstr "Rot: Es fehlt ein Fix der Distribution mit hoher oder kritischer Schwere oder für eine aktiv ausgenutzte Sicherheitslücke."
@@ -1249,11 +1279,11 @@ msgstr "Release-Support"
 msgid "release unknown"
 msgstr "Release unbekannt"
 
-msgid "released"
-msgstr "veröffentlicht"
-
 msgid "Released"
 msgstr "Veröffentlicht"
+
+msgid "released"
+msgstr "veröffentlicht"
 
 msgid "Releases"
 msgstr "Releases"
@@ -1267,8 +1297,14 @@ msgstr "Entfernen"
 msgid "Remove exception"
 msgstr "Ausnahme entfernen"
 
+msgid "Remove this filter"
+msgstr "Diesen Filter entfernen"
+
 msgid "Reset"
 msgstr "Zurücksetzen"
+
+msgid "Reset all"
+msgstr "Alles zurücksetzen"
 
 msgid "Reset filter"
 msgstr "Filter zurücksetzen"
@@ -1300,6 +1336,9 @@ msgstr "CVE suchen"
 msgid "Search software"
 msgstr "Software suchen"
 
+msgid "Search software … e.g. java -runtime, php*-fpm, CVE-2026-1234"
+msgstr "Software suchen … z. B. java -runtime, php*-fpm, CVE-2026-1234"
+
 msgid "Searches name and version of the operating system. linux = every Linux distribution (also Ubuntu, Debian, Rocky ...), windows, macos, bsd. -word excludes."
 msgstr "Sucht in Name und Version des Betriebssystems. linux = jede Linux-Distribution (auch Ubuntu, Debian, Rocky …), windows, macos, bsd. -wort schließt aus."
 
@@ -1312,10 +1351,10 @@ msgstr "sicherheitskritisch"
 msgid "Security relevant software"
 msgstr "Sicherheitskritische Software"
 
-msgid "security update missing"
+msgid "Security update missing"
 msgstr "Sicherheitsupdate fehlt"
 
-msgid "Security update missing"
+msgid "security update missing"
 msgstr "Sicherheitsupdate fehlt"
 
 msgid "Security updates of the distribution (Debian / Ubuntu)"
@@ -1422,6 +1461,9 @@ msgstr "Stand laut Versionscheck"
 
 msgid "step %1$d of %2$d"
 msgstr "Schritt %1$d von %2$d"
+
+msgid "still within the grace period"
+msgstr "noch in der Karenzzeit"
 
 msgid "Still within the grace period of %d days: yellow."
 msgstr "Noch in der Karenzzeit von %d Tagen: gelb."
@@ -1624,10 +1666,10 @@ msgstr "Up-to-date, aber Lücke offen"
 msgid "update %d installations to %s"
 msgstr "%d Installationen auf %s aktualisieren"
 
-msgid "update available"
+msgid "Update available"
 msgstr "Update verfügbar"
 
-msgid "Update available"
+msgid "update available"
 msgstr "Update verfügbar"
 
 msgid "Update NVD data now"
