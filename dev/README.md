@@ -35,6 +35,7 @@ only for quick checks.
 | `test_x32_tally_grade.php` | column "88 / 44 / 4", colour of "up to date %" by thresholds, settings range |
 | `test_x33_classic_look.php` | classic look: square stickers, flat light colours, square bars with a solid fill, pulse without glow |
 | `test_x34_no_emoji.php` | no emoji or symbol characters (Tabler icons instead), every template text translated to German |
+| `test_x35_cna_editions.php` | CVE records with vendor + edition names (TeamViewer), platform rows, lowest fix per line, maintenance lines, re-fetch after a parser change |
 | `test_x31_review_fixes.php` | code review: search independent of the rating, same release split in overview and report, trimmed comparisons, proxy login, inventory age |
 | `test_x30_family_prefix.php` | report finds the members of a family when the version sits in the middle of the name |
 | `test_x29_name_case.php` | "Git" / "git": names that differ only in case stay apart (MySQL compares without case) |

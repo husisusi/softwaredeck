@@ -202,10 +202,10 @@ for f in allfiles:
 
 # 11. setup.php
 setup = (root / 'setup.php').read_text(encoding='utf-8')
-if "'1.4.0'" not in setup: fail("setup.php: version is not 1.4.0")
+if "'1.4.1'" not in setup: fail("setup.php: version is not 1.4.1")
 if '11.0.0' not in setup or '12.0.99' not in setup: fail('setup.php: GLPI version range changed')
 readme = (root / 'README.md').read_text(encoding='utf-8')
-if '1.4.0' not in readme: fail('README.md: no 1.4.0')
+if '1.4.1' not in readme: fail('README.md: no 1.4.1')
 
 # 12. CVE records (CNA), tab, inventory cache, Ansible export
 cna = code_of(root / 'src/CnaFeed.php')

@@ -2,6 +2,17 @@
 
 All notable changes of Softwaredeck. Versions follow `setup.php` (`PLUGIN_SOFTWAREDECK_VERSION`).
 
+## 1.4.1
+
+* Fixed: CVE records that name the vendor separately and one product per edition were not used. Example:
+  CVE-2026-125690 (TeamViewer, CVSS 10.0, 7 Dec 2026): vendor "TeamViewer", products "Full Client", "Host",
+  "Quick Support", "Portable", affected below 15.84.7. The record's product names did not match the catalogue, so the
+  CVE had no versions and did not show up. Vendor and product are now also read together.
+* CVE records with several fixes are reduced without inventing findings: rows only for macOS/Linux are left out when
+  the record has Windows rows; of fixes in the same version line the lowest counts; maintenance lines with their own fix
+  (15.64.12, 14.7, 13.2) are cut out of the main range. Rows for mobile systems, AR glasses and SDKs stay out.
+* Data of the older parser is fetched again at once after the update (not after 7 days).
+
 ## 1.4.0
 
 * "Advanced search" is always folded when a page loads, also after a search with advanced filters (the set filters

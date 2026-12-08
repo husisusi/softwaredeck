@@ -22,7 +22,9 @@ if (!defined('GLPI_ROOT')) {
  *   cpe       NVD catalogue key the ranges are stored under (NvdCatalog)
  *   keyword   fixed word for the NVD keyword search (discovery)
  *   desc      regex the English description must match (case-insensitive)
- *   products  accepted product names in the CVE record, normalised (see norm())
+ *   products  accepted product names in the CVE record, normalised (see norm()); vendor and
+ *             product are also tried together ("TeamViewer" + "Full Client" = "teamviewerfullclient"),
+ *             because many vendors write only the edition as product name
  *
  * PRIVACY: every request is built from these constants and from CVE ids of
  * the public NVD answer. Nothing from the GLPI inventory is ever sent.
@@ -52,7 +54,8 @@ final class CnaCatalog
         'openvpn'    => ['cpe' => 'openvpn:openvpn', 'keyword' => 'OpenVPN', 'exact' => false,
                          'desc' => '\bopenvpn\b', 'products' => ['openvpn']],
         'teamviewer' => ['cpe' => 'teamviewer:teamviewer', 'keyword' => 'TeamViewer', 'exact' => false,
-                         'desc' => '\bteamviewer\b', 'products' => ['teamviewer', 'teamviewerfullclient']],
+                         'desc' => '\bteamviewer\b', 'products' => ['teamviewer', 'teamviewerfullclient', 'teamviewerhost',
+                                          'teamviewerquicksupport', 'teamviewerportable']],
         'anydesk'    => ['cpe' => 'anydesk:anydesk', 'keyword' => 'AnyDesk', 'exact' => false,
                          'desc' => '\banydesk\b', 'products' => ['anydesk']],
         'curl'       => ['cpe' => 'curl:curl', 'keyword' => 'curl', 'exact' => false,
@@ -87,9 +90,15 @@ final class CnaCatalog
         return (string) preg_replace('/[^a-z0-9]+/', '', $name);
     }
 
-    public static function matchesProduct(array $entry, string $product): bool
+    public static function matchesProduct(array $entry, string $product, string $vendor = ''): bool
     {
-        return in_array(self::norm($product), $entry['products'], true);
+        if (in_array(self::norm($product), $entry['products'], true)) {
+            return true;
+        }
+        // "TeamViewer" + "Full Client": only when the vendor name is not already in the product name
+        $v = self::norm($vendor);
+        $p = self::norm($product);
+        return $v !== '' && $p !== '' && !str_starts_with($p, $v) && in_array($v . $p, $entry['products'], true);
     }
 
     public static function matchesDescription(array $entry, string $description): bool

@@ -16,7 +16,8 @@ if (!defined('GLPI_ROOT')) {
  *
  * Used: containers.cna.affected[] and, when the CNA gives no usable
  * versions, containers.adp[] of CISA ("CISA-ADP", Vulnrichment). Only
- * entries whose product name is one of the catalogue names count.
+ * entries whose product name (alone or with the vendor name) is one of the
+ * catalogue names count; see ranges() for editions, platforms and maintenance lines.
  *
  * Version entries (status "affected" only):
  *   {"version": "8.9.1"}                               one version
@@ -81,6 +82,25 @@ final class CnaParser
     }
 
     /**
+     * Ranges of the matching entries of one container.
+     *
+     * Vendors such as TeamViewer list one product per edition and platform, each with
+     * its own fixed build, and older maintenance lines with their own fix:
+     *   Full Client  0 .. < 15.84.7          (all versions below the current fix)
+     *   Full Client  15.64.0 .. < 15.64.12   (Windows 7/8 line, fixed in 15.64.12)
+     *   Quick Support 0 .. < 15.84.419       (another platform, later build)
+     * The plugin rates a version once for all computers (it does not know the platform
+     * of each installation, see README), so these rows are reduced without inventing
+     * a finding:
+     *   1. rows for mobile systems only are skipped (as before);
+     *   2. rows that name platforms, none of them Windows, are skipped when the record
+     *      also has rows for Windows or without platform: a later macOS/Linux build
+     *      must not make an up-to-date Windows version "vulnerable";
+     *   3. of rows with the same start and the same version line of the fix, the lowest
+     *      fix counts (the other fixes are later builds of other platforms/editions);
+     *   4. a maintenance line with its own fix (15.64.0 .. < 15.64.12) is cut out of an
+     *      open range (0 .. < 15.84.7): 15.64.12 is fixed, 15.63.x and 15.65+ stay affected.
+     *
      * @return list<array{0:?string,1:?string,2:int}>
      */
     private static function ranges(mixed $affected, array $entry): array
@@ -88,23 +108,143 @@ final class CnaParser
         if (!is_array($affected)) {
             return [];
         }
-        $out = [];
+        $rows = []; // [range, platform class: "win" (Windows or not stated) | "other"]
         foreach (array_slice($affected, 0, 50) as $a) {
-            if (!is_array($a) || !is_string($a['product'] ?? null) || !CnaCatalog::matchesProduct($entry, $a['product'])) {
+            if (!is_array($a) || !is_string($a['product'] ?? null)
+                || !CnaCatalog::matchesProduct($entry, $a['product'], is_string($a['vendor'] ?? null) ? $a['vendor'] : '')) {
                 continue;
             }
             if (self::mobileOnly($a['platforms'] ?? null)) {
                 continue; // e.g. "platforms": ["Android"]
             }
+            $class = self::windowsOrUnstated($a['platforms'] ?? null) ? 'win' : 'other';
             foreach (array_slice(is_array($a['versions'] ?? null) ? $a['versions'] : [], 0, 100) as $v) {
                 $r = is_array($v) ? self::range($v) : null;
-                if ($r !== null && !in_array($r, $out, true)) {
-                    $out[] = $r;
-                }
-                if (count($out) >= self::MAX_RANGES) {
-                    return $out;
+                if ($r !== null) {
+                    $rows[] = [$r, $class];
                 }
             }
+        }
+        $hasWin = in_array('win', array_column($rows, 1), true);
+        $ranges = [];
+        foreach ($rows as [$r, $class]) {
+            if ($class === 'other' && $hasWin) {
+                continue;
+            }
+            $ranges[] = $r;
+        }
+        $ranges = self::carveLines(self::lowestFix($ranges));
+        $out = [];
+        foreach ($ranges as $r) {
+            if (!in_array($r, $out, true)) {
+                $out[] = $r;
+            }
+            if (count($out) >= self::MAX_RANGES) {
+                break;
+            }
+        }
+        return $out;
+    }
+
+    /** Platforms not stated, or one of them is Windows. */
+    private static function windowsOrUnstated(mixed $platforms): bool
+    {
+        if (!is_array($platforms) || $platforms === []) {
+            return true;
+        }
+        foreach (array_slice($platforms, 0, 20) as $p) {
+            if (is_string($p) && preg_match('/\bwin(dows)?\b|^win\d/i', $p) === 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** "15.84.7" -> "15.84" (first two numbers), null when unreadable. */
+    private static function line(?string $v): ?string
+    {
+        if ($v === null) {
+            return null;
+        }
+        $p = VersionUtil::parse($v);
+        return $p === null ? null : ($p[0] . '.' . ($p[1] ?? 0));
+    }
+
+    private static function cmp(string $a, string $b): int
+    {
+        return VersionUtil::compare(VersionUtil::parse($a) ?? [], VersionUtil::parse($b) ?? []);
+    }
+
+    /**
+     * Rule 3: same start, same flags, fix in the same version line -> only the lowest fix.
+     *
+     * @param list<array{0:?string,1:?string,2:int}> $ranges
+     * @return list<array{0:?string,1:?string,2:int}>
+     */
+    private static function lowestFix(array $ranges): array
+    {
+        $best = [];
+        $rest = [];
+        foreach ($ranges as $r) {
+            $line = self::line($r[1]);
+            if ($r[1] === null || $line === null || ($r[2] & 4) !== 0) {
+                $rest[] = $r;
+                continue;
+            }
+            $key = ($r[0] ?? '') . '|' . $r[2] . '|' . $line;
+            if (!isset($best[$key]) || self::cmp($r[1], (string) $best[$key][1]) < 0) {
+                $best[$key] = $r;
+            }
+        }
+        return array_merge(array_values($best), $rest);
+    }
+
+    /**
+     * Rule 4: open ranges ("0 .. < 15.84.7") minus maintenance lines that have their own fix.
+     *
+     * @param list<array{0:?string,1:?string,2:int}> $ranges
+     * @return list<array{0:?string,1:?string,2:int}>
+     */
+    private static function carveLines(array $ranges): array
+    {
+        // maintenance lines: start and fix in the same line, e.g. [15.64.0, 15.64.12)
+        $lines = [];
+        foreach ($ranges as $r) {
+            if ($r[0] !== null && $r[1] !== null && ($r[2] & 4) === 0 && self::line($r[0]) !== null
+                && self::line($r[0]) === self::line($r[1])) {
+                $p = VersionUtil::parse((string) $r[0]) ?? [0];
+                $lines[self::line($r[0])] = [$p[0], $p[1] ?? 0];
+            }
+        }
+        if ($lines === []) {
+            return $ranges;
+        }
+        uasort($lines, static fn (array $a, array $b): int => VersionUtil::compare($a, $b));
+        $out = [];
+        foreach ($ranges as $r) {
+            if ($r[1] === null || ($r[2] & 4) !== 0 || self::line($r[0]) === self::line($r[1])) {
+                $out[] = $r;
+                continue;
+            }
+            // open or wide range: cut out every maintenance line inside it
+            $from = $r[0];
+            $fromFlag = $r[2] & 1;
+            $cut = false;
+            foreach ($lines as $line => [$maj, $min]) {
+                $start = $maj . '.' . $min;            // line start "15.64"
+                $next  = $maj . '.' . ($min + 1);      // next line "15.65"
+                if ($line === self::line($r[1]) || self::cmp($start, (string) $r[1]) >= 0
+                    || ($from !== null && self::cmp($next, $from) <= 0)) {
+                    continue; // the line of the fix itself, or a line not inside this range
+                }
+                if ($from === null || self::cmp($start, $from) > 0) {
+                    $out[] = [$from, $start, $fromFlag];   // below the line, "to" exclusive
+                }
+                $from = $next;                              // above the line, "from" inclusive
+                $fromFlag = 0;
+                $cut = true;
+            }
+            $out[] = $cut ? [$from, $r[1], $fromFlag | ($r[2] & 2)] : $r;
         }
         return $out;
     }

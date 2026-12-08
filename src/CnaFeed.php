@@ -53,6 +53,12 @@ final class CnaFeed
     public const MAX_FETCH_RUN = 400;     // records per day at most
     public const MAX_NVD_BYTES = 41943040;
     public const MAX_RECORD_BYTES = 2097152;
+    /**
+     * Version of CnaParser the stored ranges were made with. Raise it when the parser
+     * reads records differently: older data is fetched again at once (not after 7 days).
+     * 2 = vendor + product names ("TeamViewer" + "Full Client"), platforms, maintenance lines.
+     */
+    public const PARSER_VERSION = 2;
 
     /** @var callable(string, int, int, string&, ?int&): ?string */
     private $fetch;
@@ -206,7 +212,22 @@ final class CnaFeed
         if ($state['phase'] !== 'idle') {
             return true;
         }
-        return $now >= $state['next_allowed'] && $now - $state['discovered_at'] >= self::TTL;
+        if ($now < $state['next_allowed']) {
+            return false;
+        }
+        return $now - $state['discovered_at'] >= self::TTL || $this->parserOutdated();
+    }
+
+    /** The stored ranges were made by an older CnaParser (see PARSER_VERSION). */
+    private function parserOutdated(): bool
+    {
+        $file = $this->path(self::DATA_FILE);
+        if (!is_readable($file)) {
+            return false;
+        }
+        $raw = json_decode((string) file_get_contents($file), true, 16);
+        return is_array($raw) && is_array($raw['cves'] ?? null) && $raw['cves'] !== []
+            && (int) ($raw['pv'] ?? 1) < self::PARSER_VERSION;
     }
 
     /** @param array<string, mixed> $state */
@@ -493,16 +514,18 @@ final class CnaFeed
      * Reads and validates the data file: every value is checked again, so a
      * manipulated file cannot inject anything but CVE ids, numbers and short texts.
      *
-     * @return array{cves: array<string, array{k:string, s:?float, v:?string, p:string, d:string, r:list<array{0:?string,1:?string,2:int}>, src:string, f:int}>}
+     * @return array{pv:int, cves: array<string, array{k:string, s:?float, v:?string, p:string, d:string, r:list<array{0:?string,1:?string,2:int}>, src:string, f:int}>}
      */
     private function loadData(): array
     {
         $file = $this->path(self::DATA_FILE);
         $raw  = is_readable($file) ? json_decode((string) file_get_contents($file), true, 16) : null;
-        $out  = ['cves' => []];
+        $out  = ['pv' => self::PARSER_VERSION, 'cves' => []];
         if (!is_array($raw) || !is_array($raw['cves'] ?? null)) {
             return $out;
         }
+        // ranges of an older parser: fetch every record again in this run
+        $refetch = (int) ($raw['pv'] ?? 1) < self::PARSER_VERSION;
         $cpes = array_column(CnaCatalog::all(), 'cpe');
         foreach (array_slice($raw['cves'], 0, self::MAX_CVES, true) as $id => $c) {
             $id = (string) $id;
@@ -528,7 +551,7 @@ final class CnaFeed
                 'd'   => mb_substr((string) preg_replace('/[\x00-\x1F\x7F]+/u', ' ', is_string($c['d'] ?? null) ? $c['d'] : ''), 0, NvdParser::MAX_DESCRIPTION),
                 'r'   => $ranges,
                 'src' => in_array($c['src'] ?? '', ['cna', 'adp'], true) ? $c['src'] : '',
-                'f'   => is_int($c['f'] ?? null) && $c['f'] > 0 ? $c['f'] : 0,
+                'f'   => !$refetch && is_int($c['f'] ?? null) && $c['f'] > 0 ? $c['f'] : 0,
             ];
         }
         return $out;

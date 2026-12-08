@@ -2,7 +2,7 @@
 
 **Software versions, end-of-life and vulnerabilities for GLPI 11 / 12 – read-only, nothing leaves your server.**
 
-Version **1.4.0** · Author: **Husisusi** · <https://github.com/husisusi/softwaredeck> · License: **GPL-3.0-or-later** ·
+Version **1.4.1** · Author: **Husisusi** · <https://github.com/husisusi/softwaredeck> · License: **GPL-3.0-or-later** ·
 Requires GLPI 11.0 – 12.0.x, PHP 8.2+ with curl
 
 Softwaredeck shows every software product in GLPI with its installed versions and marks what is outdated or
@@ -135,6 +135,10 @@ names of Linux distributions (`php8.2-cli`, `openjdk-17-jre-headless`, `libssl3`
 * A package name with a version line (`php8.4-…`, `python3.11-…`, `openjdk-17-…`, `postgresql-15`) must fit the installed
   version before any CVE check.
 * NVD or CVE-record ranges that apply **only** to mobile platforms (Android, iOS, …) are ignored.
+* CVE records that list one product per edition ("TeamViewer" + "Full Client", "Host", "Quick Support") are read with the
+  vendor name. When a record also has Windows rows (or rows without platform), rows only for macOS/Linux are left out;
+  of several fixes in the same version line the lowest counts; maintenance lines with their own fix (e.g. 15.64.12) are
+  not "affected" by the main fix (15.84.7).
 * Java "Fixed in" shows the next update ("≥ 21.0.14"), because the NVD lists the last affected one.
 * **Safety net:** an actively exploited CVE (CISA KEV) that matches the product by name but has no version data of this
   product stays visible as a hint: installations that are not on the newest version count as "possibly affected".
@@ -251,7 +255,8 @@ A redirect to any other host is refused, and the host name is shown in the error
 * RPM based distributions are compared by upstream version; findings for them are marked "Distro" and never turn a status
   red on their own.
 * NVD ranges for one desktop platform only (e.g. macOS) are used for all platforms: a version is rated once for all
-  computers.
+  computers. In CVE records with Windows rows, rows only for macOS/Linux are left out instead (no false finding on
+  Windows; a macOS/Linux-only build fix can be missed there).
 * Only CVEs published in the last *N* days are considered (default 1095 = 3 years, 30–3650).
 * Many packages of one product (`php8.2-cli`, `php8.2-fpm`, …) count as separate installations.
 * The answers of the external services were modelled on their documentation in the tests; check the settings page after
