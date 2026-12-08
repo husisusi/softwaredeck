@@ -10,6 +10,7 @@ if (!defined('GLPI_ROOT')) {
     die("Sorry. You can't access this file directly");
 }
 
+use GlpiPlugin\Softwaredeck\CnaFeed;
 use GlpiPlugin\Softwaredeck\CveIndex;
 use GlpiPlugin\Softwaredeck\Cvss;
 use GlpiPlugin\Softwaredeck\SearchTerms;
@@ -104,6 +105,16 @@ final class CveController extends AbstractPageController
             $affected = CveIndex::affectedComputers($detail, $installations);
         }
 
+        // no affected software: say what the data knows about the CVE, never "not affected" for
+        // a CVE the plugin has no versions of (e.g. published yesterday, NVD analysis pending)
+        $cveState = null;
+        if ($cve !== null && $detail === null) {
+            $cveState = $builder->cveDataState($cve);
+            if ($cveState === 'unknown' && CnaFeed::enabledBySettings() && isset(CnaFeed::fromSettings()->withoutVersions()[$cve])) {
+                $cveState = 'no_versions';
+            }
+        }
+
         $reportLinks = [];
         foreach ($page as $e) {
             foreach ($e['software'] as $s) {
@@ -129,6 +140,7 @@ final class CveController extends AbstractPageController
             'computer_url' => ($GLOBALS['CFG_GLPI']['root_doc'] ?? '') . '/front/computer.form.php?id=',
             'unique'       => $unique,
             'cve_query'    => $cve,
+            'cve_state'    => $cveState,
             'q'            => $q,
             'sev'          => $sev,
             'kev'          => $kev,

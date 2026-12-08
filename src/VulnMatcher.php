@@ -133,6 +133,25 @@ final class VulnMatcher
     }
 
     /**
+     * What the vulnerability data knows about a CVE (for the CVE view):
+     * "versions" = affected versions of at least one product, "no_versions" = the CVE
+     * is in the data but without affected versions, "unknown" = not in the data.
+     */
+    public function recordState(string $cve): string
+    {
+        $rec = $this->records[$cve] ?? null;
+        if (!is_array($rec)) {
+            return 'unknown';
+        }
+        foreach (is_array($rec['r'] ?? null) ? $rec['r'] : [] as $ranges) {
+            if (is_array($ranges) && $ranges !== []) {
+                return 'versions';
+            }
+        }
+        return 'no_versions';
+    }
+
+    /**
      * CVSS data of a CVE (e.g. a KEV entry), if the NVD copy has it.
      *
      * @return array{score:?float, severity:string}|null

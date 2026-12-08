@@ -2,7 +2,7 @@
 
 **Software versions, end-of-life and vulnerabilities for GLPI 11 / 12 – read-only, nothing leaves your server.**
 
-Version **1.4.1** · Author: **Husisusi** · <https://github.com/husisusi/softwaredeck> · License: **GPL-3.0-or-later** ·
+Version **1.4.2** · Author: **Husisusi** · <https://github.com/husisusi/softwaredeck> · License: **GPL-3.0-or-later** ·
 Requires GLPI 11.0 – 12.0.x, PHP 8.2+ with curl
 
 Softwaredeck shows every software product in GLPI with its installed versions and marks what is outdated or

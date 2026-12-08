@@ -61,9 +61,15 @@
                <a class="sd-link" href="https://security-tracker.debian.org/tracker/{{ cve_query|url_encode }}" target="_blank" rel="noopener noreferrer">Debian <i class="ti ti-external-link" aria-hidden="true"></i></a>
             </span>
          </div>
-         {% if detail is null %}
+         {% if detail is null and cve_state == 'versions' %}
             <p class="sd-text-success"><strong>{{ __('No software in your inventory is affected by this CVE, as far as the data of the plugin goes.', 'softwaredeck') }}</strong></p>
             <p class="sd-muted">{{ __('Checked: version-exact NVD / vendor data, CISA KEV and the Debian / Ubuntu fix data of the software in the plugin catalogue. Software outside these sources cannot be judged - "not found" is not a proof.', 'softwaredeck') }}</p>
+         {% elseif detail is null and cve_state == 'no_versions' %}
+            <p class="sd-text-warning" data-sd-cve-state="no_versions"><strong>{{ __('The plugin knows this CVE, but has no affected versions for it yet - so it cannot say which computers are affected.', 'softwaredeck') }}</strong></p>
+            <p class="sd-muted">{{ __('Usually a new CVE: the NVD has not analysed it yet and the CVE record of the vendor is loaded with the next background run (crontab or an open plugin page). Check the vendor advisory until then.', 'softwaredeck') }}</p>
+         {% elseif detail is null %}
+            <p class="sd-text-warning" data-sd-cve-state="{{ cve_state|default('unknown') }}"><strong>{{ __('This CVE is not (yet) in the vulnerability data of the plugin - no statement possible.', 'softwaredeck') }}</strong></p>
+            <p class="sd-muted">{{ __('New CVEs come with the next background run. Only products of the plugin catalogue are checked version-exactly; Debian / Ubuntu packages are rated with the fix data of the distribution. Check the vendor advisory or the NVD link above.', 'softwaredeck') }}</p>
          {% else %}
             <div class="sd-cvedetail__facts">
                <div><span class="sd-muted">{{ __('Severity', 'softwaredeck') }}</span> {% if detail.score is not null %}{{ sd.cvss(detail.score, detail.severity, blink) }}{% elseif detail.severity %}{{ sd.sev_label(detail.severity) }}{% else %}–{% endif %}</div>

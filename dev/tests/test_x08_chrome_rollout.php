@@ -191,9 +191,9 @@ T::test('the "Why?" text names the Enterprise comparison and the Early Stable', 
 });
 
 T::test('version, author and homepage', function () {
-    T::eq(PLUGIN_SOFTWAREDECK_VERSION, '1.4.1');
+    T::eq(PLUGIN_SOFTWAREDECK_VERSION, '1.4.2');
     $setup = (string) file_get_contents($GLOBALS['SD_ROOT'] . '/setup.php');
-    T::contains($setup, "'1.4.1'");
+    T::contains($setup, "'1.4.2'");
     T::contains($setup, "'author'       => 'Husisusi',");
     T::contains($setup, "'homepage'     => 'https://github.com/husisusi/softwaredeck',");
 });

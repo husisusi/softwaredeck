@@ -100,17 +100,17 @@ msgstr "Handlungsbedarf (Installationen)"
 msgid "active filters"
 msgstr "aktive Filter"
 
-msgid "Actively exploited"
-msgstr "Aktiv ausgenutzt"
-
 msgid "actively exploited"
 msgstr "aktiv ausgenutzt"
 
-msgid "Actively exploited (CISA KEV)"
-msgstr "Aktiv ausgenutzt (CISA KEV)"
+msgid "Actively exploited"
+msgstr "Aktiv ausgenutzt"
 
 msgid "actively exploited (CISA KEV)"
 msgstr "aktiv ausgenutzt (CISA KEV)"
+
+msgid "Actively exploited (CISA KEV)"
+msgstr "Aktiv ausgenutzt (CISA KEV)"
 
 msgid "Actively exploited (CISA KEV), but the NVD has no version data: possibly affected."
 msgstr "Aktiv ausgenutzt (CISA KEV), aber die NVD hat keine Versionsdaten: möglicherweise betroffen."
@@ -124,11 +124,11 @@ msgstr "Laut CISA KEV aktiv ausgenutzt, aber die NVD hat dazu keine Versionsdate
 msgid "Actively exploited only"
 msgstr "Nur aktiv ausgenutzte"
 
-msgid "Actively exploited vulnerabilities (CISA KEV)"
-msgstr "Aktiv ausgenutzte Sicherheitslücken (CISA KEV)"
-
 msgid "actively exploited vulnerabilities (CISA KEV)"
 msgstr "aktiv ausgenutzte Lücken (CISA KEV)"
+
+msgid "Actively exploited vulnerabilities (CISA KEV)"
+msgstr "Aktiv ausgenutzte Sicherheitslücken (CISA KEV)"
 
 msgid "actively exploited vulnerability (CISA KEV) affects this version"
 msgstr "aktiv ausgenutzte Sicherheitslücke (CISA KEV) betrifft diese Version"
@@ -286,10 +286,10 @@ msgstr "Rechner"
 msgid "Computer view"
 msgstr "Rechner-Sicht"
 
-msgid "Computers"
+msgid "computers"
 msgstr "Rechner"
 
-msgid "computers"
+msgid "Computers"
 msgstr "Rechner"
 
 msgid "computers (CISA KEV)"
@@ -343,11 +343,11 @@ msgstr "erstellt von"
 msgid "Created in the report of a software (\"Accept risk…\"). At most 180 days; never valid for actively exploited vulnerabilities; void when a more serious vulnerability appears. Expired exceptions have no effect and are removed after 90 days."
 msgstr "Angelegt im Report einer Software („Risiko akzeptieren…“). Höchstens 180 Tage; nie gültig bei aktiv ausgenutzten Lücken; erlischt, wenn eine ernstere Lücke auftaucht. Abgelaufene Ausnahmen wirken nicht mehr und werden nach 90 Tagen entfernt."
 
-msgid "Critical"
-msgstr "Kritisch"
-
 msgid "critical"
 msgstr "kritisch"
+
+msgid "Critical"
+msgstr "Kritisch"
 
 msgid "Critical only"
 msgstr "Nur kritische"
@@ -670,10 +670,10 @@ msgstr "unvollständig"
 msgid "install the security updates of the distribution on %d installations"
 msgstr "Sicherheitsupdates der Distribution auf %d Installationen einspielen"
 
-msgid "Installations"
+msgid "installations"
 msgstr "Installationen"
 
-msgid "installations"
+msgid "Installations"
 msgstr "Installationen"
 
 msgid "installations affected"
@@ -840,6 +840,9 @@ msgstr "weitere"
 
 msgid "name match uncertain"
 msgstr "Zuordnung unsicher"
+
+msgid "New CVEs come with the next background run. Only products of the plugin catalogue are checked version-exactly; Debian / Ubuntu packages are rated with the fix data of the distribution. Check the vendor advisory or the NVD link above."
+msgstr "Neue CVEs kommen mit dem nächsten Hintergrundlauf. Genau nach Version geprüft werden nur Produkte aus dem Katalog des Plugins; Debian-/Ubuntu-Pakete werden mit den Fix-Daten der Distribution bewertet. Hinweis des Herstellers oder den NVD-Link oben prüfen."
 
 msgid "new release line"
 msgstr "neue Release-Linie"
@@ -1171,10 +1174,10 @@ msgstr "Produkt"
 msgid "Product (KEV)"
 msgstr "Produkt (KEV)"
 
-msgid "products"
+msgid "Products"
 msgstr "Produkte"
 
-msgid "Products"
+msgid "products"
 msgstr "Produkte"
 
 msgid "Products checked by default"
@@ -1543,6 +1546,9 @@ msgstr "Das Plugin kontaktiert NUR diese Server (feste Liste im Code), per HTTPS
 msgid "The plugin downloads the same package lists a server gets with \"apt update\" (release, updates and security, amd64; Ubuntu main and universe, Debian main; PHP by Ondřej Surý). Then \"security update missing\" is only shown when the archive of the release really offers the fixed version, packages from another release are recognised exactly, and packages without security data are compared with the newest version of their release. Nothing from GLPI is sent: only fixed files are requested. The lists are checked with the SHA-256 values of the InRelease file (HTTPS); the PGP signature itself is not checked."
 msgstr "Das Plugin lädt dieselben Paketlisten, die ein Server mit „apt update“ bekommt (Release, Updates und Security, amd64; Ubuntu main und universe, Debian main; PHP von Ondřej Surý). Dann kommt „Sicherheitsupdate fehlt“ nur, wenn das Archiv des Releases die Version mit dem Fix wirklich anbietet, Pakete aus einem anderen Release werden genau erkannt, und Pakete ohne Sicherheitsdaten werden mit der neuesten Version ihres Releases verglichen. Aus GLPI wird nichts gesendet: Es werden nur feste Dateien abgerufen. Die Listen werden mit den SHA-256-Werten der InRelease-Datei geprüft (HTTPS); die PGP-Signatur selbst wird nicht geprüft."
 
+msgid "The plugin knows this CVE, but has no affected versions for it yet - so it cannot say which computers are affected."
+msgstr "Das Plugin kennt diese CVE, hat aber noch keine betroffenen Versionen dazu – es kann also noch nicht sagen, welche Computer betroffen sind."
+
 msgid "The public data of the products below is downloaded step by step in the background while a plugin page is open (first time about 20–30 minutes, then daily only the changes). Only product names of this list are requested, never anything from your inventory. Matching happens on your server."
 msgstr "Die öffentlichen Daten der unten genannten Produkte werden Schritt für Schritt im Hintergrund geladen, solange eine Plugin-Seite offen ist (beim ersten Mal etwa 20–30 Minuten, danach täglich nur die Änderungen). Angefragt werden nur Produktnamen aus dieser Liste, nie etwas aus Ihrem Inventar. Der Abgleich passiert auf Ihrem Server."
 
@@ -1575,6 +1581,9 @@ msgstr "Diese Pakete stammen aus einer Quelle, deren Paketlisten Softwaredeck ni
 
 msgid "Third-party repository: ships the upstream version, so it is compared like the upstream software, not with the fixes of Debian / Ubuntu."
 msgstr "Fremd-Repository: liefert die Original-Version (Upstream), wird daher wie die Original-Software verglichen, nicht mit den Fixes von Debian / Ubuntu."
+
+msgid "This CVE is not (yet) in the vulnerability data of the plugin - no statement possible."
+msgstr "Diese CVE ist (noch) nicht in den Schwachstellen-Daten des Plugins – keine Aussage möglich."
 
 msgid "This package comes from %s and is not in the package lists of %s."
 msgstr "Dieses Paket stammt aus %s und steht nicht in den Paketlisten von %s."
@@ -1651,11 +1660,11 @@ msgstr "Unbekannt"
 msgid "Unknown exception."
 msgstr "Unbekannte Ausnahme."
 
-msgid "up to date"
-msgstr "up-to-date"
-
 msgid "Up to date"
 msgstr "Up-to-date"
+
+msgid "up to date"
+msgstr "up-to-date"
 
 msgid "Up to date %"
 msgstr "Up-to-date %"
@@ -1666,10 +1675,10 @@ msgstr "Up-to-date, aber Lücke offen"
 msgid "update %d installations to %s"
 msgstr "%d Installationen auf %s aktualisieren"
 
-msgid "Update available"
+msgid "update available"
 msgstr "Update verfügbar"
 
-msgid "update available"
+msgid "Update available"
 msgstr "Update verfügbar"
 
 msgid "Update NVD data now"
@@ -1698,6 +1707,9 @@ msgstr "wird von Ransomware genutzt"
 
 msgid "User"
 msgstr "Benutzer"
+
+msgid "Usually a new CVE: the NVD has not analysed it yet and the CVE record of the vendor is loaded with the next background run (crontab or an open plugin page). Check the vendor advisory until then."
+msgstr "Meist eine neue CVE: Die NVD hat sie noch nicht ausgewertet, und der CVE-Eintrag des Herstellers wird beim nächsten Hintergrundlauf geladen (crontab oder offene Plugin-Seite). Bis dahin den Hinweis des Herstellers prüfen."
 
 msgid "Valid until"
 msgstr "Gültig bis"

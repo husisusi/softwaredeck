@@ -283,6 +283,12 @@ final class ReportBuilder
         return $this->vuln !== null;
     }
 
+    /** VulnMatcher::recordState(), "off" without version-exact data. */
+    public function cveDataState(string $cve): string
+    {
+        return $this->vuln?->recordState($cve) ?? 'off';
+    }
+
     public function hasEpss(): bool
     {
         return $this->vuln?->hasEpss() ?? false;

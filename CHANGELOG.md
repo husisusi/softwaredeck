@@ -2,6 +2,16 @@
 
 All notable changes of Softwaredeck. Versions follow `setup.php` (`PLUGIN_SOFTWAREDECK_VERSION`).
 
+## 1.4.2
+
+* CVE records: every record found by the daily discovery is fetched in the same run, newest CVE first (before: at
+  most 400 a day in product order, so a CVE published yesterday could wait a day). Re-fetches of known records stay
+  at 400 a day. Records left over (e.g. after the update to 1.4.1) are fetched at once, without waiting for the next
+  discovery.
+* CVE view: "No software in your inventory is affected" (green) only when the plugin has version data for the CVE.
+  Otherwise it says "the plugin knows this CVE, but has no affected versions yet" or "this CVE is not (yet) in the
+  vulnerability data of the plugin" (orange, no all-clear).
+
 ## 1.4.1
 
 * Fixed: CVE records that name the vendor separately and one product per edition were not used. Example:

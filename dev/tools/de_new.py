@@ -475,4 +475,8 @@ NEW_DE = [
     ('green from %1$d %%, amber from %2$d %%, red below (settings)', 'grün ab %1$d %%, orange ab %2$d %%, darunter rot (Einstellungen)'),
     ('%1$d of %2$d installations', '%1$d von %2$d Installationen'),
     ('still within the grace period', 'noch in der Karenzzeit'),
+    ('The plugin knows this CVE, but has no affected versions for it yet', 'Das Plugin kennt diese CVE, hat aber noch keine betroffenen Versionen dazu – es kann also noch nicht sagen, welche Computer betroffen sind.'),
+    ('Usually a new CVE: the NVD has not analysed it yet and the CVE record', 'Meist eine neue CVE: Die NVD hat sie noch nicht ausgewertet, und der CVE-Eintrag des Herstellers wird beim nächsten Hintergrundlauf geladen (crontab oder offene Plugin-Seite). Bis dahin den Hinweis des Herstellers prüfen.'),
+    ('This CVE is not (yet) in the vulnerability data of the plugin', 'Diese CVE ist (noch) nicht in den Schwachstellen-Daten des Plugins – keine Aussage möglich.'),
+    ('New CVEs come with the next background run. Only products of the plugin', 'Neue CVEs kommen mit dem nächsten Hintergrundlauf. Genau nach Version geprüft werden nur Produkte aus dem Katalog des Plugins; Debian-/Ubuntu-Pakete werden mit den Fix-Daten der Distribution bewertet. Hinweis des Herstellers oder den NVD-Link oben prüfen.'),
 ]

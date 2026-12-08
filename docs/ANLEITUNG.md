@@ -5,7 +5,7 @@ Das Plugin **liest nur**: Es schreibt nichts in die GLPI-Datenbank und schickt n
 Es lädt öffentliche Daten (Support-Enden, Sicherheitslücken, Versionslisten der Hersteller, Paketlisten der
 Distributionen) und vergleicht auf deinem Server.
 
-Version 1.4.1 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
+Version 1.4.2 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
 
 ---
 
@@ -95,8 +95,10 @@ Beschreibung oder Softwarenamen; Filter nach Schweregrad und „nur aktiv ausgen
 betroffene Software, Versionen, Fix-Version je Release, CISA-Frist, Links zu NVD/Ubuntu/Debian und am Ende **alle
 betroffenen Computer** (mit Link, Software, Betriebssystem, Benutzer, Entität; nur mit *Computer → Lesen*, höchstens 500).
 Jeder Computer zählt je CVE einmal, egal wie viele betroffene Pakete er hat. „möglicherweise betroffen“ heißt: CISA KEV
-nennt nur den Softwarenamen, keine Versionen. „Nicht gefunden“ heißt: nicht in den Datenquellen des Plugins – kein Beweis,
-dass nichts betroffen ist.
+nennt nur den Softwarenamen, keine Versionen. Findet die Suche keine betroffene Software, sagt die Seite, was das Plugin
+über die CVE weiß: **grün** „nicht betroffen“ nur, wenn es Versionsdaten zu der CVE hat; **orange** „kennt die CVE, aber
+noch ohne Versionen“ (meist eine neue CVE, Daten kommen mit dem nächsten Hintergrundlauf) oder „nicht in den Daten des
+Plugins“ – beides ist keine Entwarnung.
 
 ### Rechner-Sicht
 Knopf „Rechner-Sicht“: Rechner mit den dringendsten Updates zuerst, mit Benutzer und Schnellfilter. Sortiert wird nach
@@ -191,6 +193,10 @@ testen: im GLPI-Ordner `sudo -u www-data php bin/console plugins:softwaredeck:up
 verweigert das). Das Plugin schreibt dabei nichts in die GLPI-Datenbank (deshalb bewusst keine GLPI-Automatikaktion).
 
 ## 8. Häufige Fragen
+
+**Eine CVE von gestern fehlt noch?** Neue CVEs ohne NVD-Auswertung kommen über den CVE-Eintrag des Herstellers (für die
+Produkte im Katalog, z. B. TeamViewer, 7-Zip, Notepad++). Die Suche danach läuft einmal am Tag, neue Einträge werden
+danach sofort geladen, die neuesten zuerst. Sofort anstoßen: den crontab-Befehl einmal von Hand ausführen (Abschnitt 7).
 
 **Warum ist eine uralte Version grün?** Wahrscheinlich gibt es keine verlässliche Vergleichsquelle, und die Version ist
 die neueste in deinem GLPI (`*`). Lösung: im Bericht eine **Mindestversion** setzen (alles darunter wird rot) oder das

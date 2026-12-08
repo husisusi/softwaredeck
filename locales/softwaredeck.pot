@@ -100,16 +100,16 @@ msgstr ""
 msgid "active filters"
 msgstr ""
 
-msgid "Actively exploited"
-msgstr ""
-
 msgid "actively exploited"
 msgstr ""
 
-msgid "Actively exploited (CISA KEV)"
+msgid "Actively exploited"
 msgstr ""
 
 msgid "actively exploited (CISA KEV)"
+msgstr ""
+
+msgid "Actively exploited (CISA KEV)"
 msgstr ""
 
 msgid "Actively exploited (CISA KEV), but the NVD has no version data: possibly affected."
@@ -124,10 +124,10 @@ msgstr ""
 msgid "Actively exploited only"
 msgstr ""
 
-msgid "Actively exploited vulnerabilities (CISA KEV)"
+msgid "actively exploited vulnerabilities (CISA KEV)"
 msgstr ""
 
-msgid "actively exploited vulnerabilities (CISA KEV)"
+msgid "Actively exploited vulnerabilities (CISA KEV)"
 msgstr ""
 
 msgid "actively exploited vulnerability (CISA KEV) affects this version"
@@ -286,10 +286,10 @@ msgstr ""
 msgid "Computer view"
 msgstr ""
 
-msgid "Computers"
+msgid "computers"
 msgstr ""
 
-msgid "computers"
+msgid "Computers"
 msgstr ""
 
 msgid "computers (CISA KEV)"
@@ -343,10 +343,10 @@ msgstr ""
 msgid "Created in the report of a software (\"Accept risk…\"). At most 180 days; never valid for actively exploited vulnerabilities; void when a more serious vulnerability appears. Expired exceptions have no effect and are removed after 90 days."
 msgstr ""
 
-msgid "Critical"
+msgid "critical"
 msgstr ""
 
-msgid "critical"
+msgid "Critical"
 msgstr ""
 
 msgid "Critical only"
@@ -670,10 +670,10 @@ msgstr ""
 msgid "install the security updates of the distribution on %d installations"
 msgstr ""
 
-msgid "Installations"
+msgid "installations"
 msgstr ""
 
-msgid "installations"
+msgid "Installations"
 msgstr ""
 
 msgid "installations affected"
@@ -839,6 +839,9 @@ msgid "more"
 msgstr ""
 
 msgid "name match uncertain"
+msgstr ""
+
+msgid "New CVEs come with the next background run. Only products of the plugin catalogue are checked version-exactly; Debian / Ubuntu packages are rated with the fix data of the distribution. Check the vendor advisory or the NVD link above."
 msgstr ""
 
 msgid "new release line"
@@ -1171,10 +1174,10 @@ msgstr ""
 msgid "Product (KEV)"
 msgstr ""
 
-msgid "products"
+msgid "Products"
 msgstr ""
 
-msgid "Products"
+msgid "products"
 msgstr ""
 
 msgid "Products checked by default"
@@ -1543,6 +1546,9 @@ msgstr ""
 msgid "The plugin downloads the same package lists a server gets with \"apt update\" (release, updates and security, amd64; Ubuntu main and universe, Debian main; PHP by Ondřej Surý). Then \"security update missing\" is only shown when the archive of the release really offers the fixed version, packages from another release are recognised exactly, and packages without security data are compared with the newest version of their release. Nothing from GLPI is sent: only fixed files are requested. The lists are checked with the SHA-256 values of the InRelease file (HTTPS); the PGP signature itself is not checked."
 msgstr ""
 
+msgid "The plugin knows this CVE, but has no affected versions for it yet - so it cannot say which computers are affected."
+msgstr ""
+
 msgid "The public data of the products below is downloaded step by step in the background while a plugin page is open (first time about 20–30 minutes, then daily only the changes). Only product names of this list are requested, never anything from your inventory. Matching happens on your server."
 msgstr ""
 
@@ -1574,6 +1580,9 @@ msgid "These packages come from a source whose package lists Softwaredeck does n
 msgstr ""
 
 msgid "Third-party repository: ships the upstream version, so it is compared like the upstream software, not with the fixes of Debian / Ubuntu."
+msgstr ""
+
+msgid "This CVE is not (yet) in the vulnerability data of the plugin - no statement possible."
 msgstr ""
 
 msgid "This package comes from %s and is not in the package lists of %s."
@@ -1651,10 +1660,10 @@ msgstr ""
 msgid "Unknown exception."
 msgstr ""
 
-msgid "up to date"
+msgid "Up to date"
 msgstr ""
 
-msgid "Up to date"
+msgid "up to date"
 msgstr ""
 
 msgid "Up to date %"
@@ -1666,10 +1675,10 @@ msgstr ""
 msgid "update %d installations to %s"
 msgstr ""
 
-msgid "Update available"
+msgid "update available"
 msgstr ""
 
-msgid "update available"
+msgid "Update available"
 msgstr ""
 
 msgid "Update NVD data now"
@@ -1697,6 +1706,9 @@ msgid "used by ransomware"
 msgstr ""
 
 msgid "User"
+msgstr ""
+
+msgid "Usually a new CVE: the NVD has not analysed it yet and the CVE record of the vendor is loaded with the next background run (crontab or an open plugin page). Check the vendor advisory until then."
 msgstr ""
 
 msgid "Valid until"

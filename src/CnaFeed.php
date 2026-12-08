@@ -23,7 +23,8 @@ if (!defined('GLPI_ROOT')) {
  *               and that have NO NVD version data for it.
  *  2. fetch     the CVE record of such a CVE from cvelistV5 on
  *               raw.githubusercontent.com (1 s pace), built from the CVE id.
- * Discovery runs once a day; a record is fetched again after REFETCH_AFTER.
+ * Discovery runs once a day; new records are all fetched in the same run (newest CVE first),
+ * a known record is fetched again after REFETCH_AFTER (at most MAX_FETCH_RUN of those a day).
  * The feed only runs while the NVD download itself is idle (FeedController),
  * so both together stay within the NVD limit.
  *
@@ -50,7 +51,7 @@ final class CnaFeed
     public const MAX_FAILS     = 4;
     public const MAX_PAGES     = 10;      // per keyword
     public const MAX_CVES      = 3000;
-    public const MAX_FETCH_RUN = 400;     // records per day at most
+    public const MAX_FETCH_RUN = 400;     // re-fetches of known records per day at most (new records: all)
     public const MAX_NVD_BYTES = 41943040;
     public const MAX_RECORD_BYTES = 2097152;
     /**
@@ -99,6 +100,24 @@ final class CnaFeed
             }
             $out[$id] = ['s' => $c['s'], 'v' => $c['v'], 'p' => $c['p'], 'd' => $c['d'], 'k' => 0,
                          'r' => [$c['k'] => $c['r']], 'c' => 1, 'src' => $c['src']];
+        }
+        return $out;
+    }
+
+    /**
+     * CVEs found by the discovery that have no usable versions (yet): record not fetched yet,
+     * or the record names no versions of the product. Used to say "known, but no version data"
+     * instead of "not affected".
+     *
+     * @return array<string, string> CVE id => NVD catalogue key
+     */
+    public function withoutVersions(): array
+    {
+        $out = [];
+        foreach ($this->loadData()['cves'] as $id => $c) {
+            if ($c['r'] === []) {
+                $out[(string) $id] = $c['k'];
+            }
         }
         return $out;
     }
@@ -186,7 +205,12 @@ final class CnaFeed
             $state = $this->loadState();
             $now   = $this->now();
             if ($state['phase'] === 'idle' && $this->isPending($state, $now)) {
-                $this->startDiscovery($state);
+                if ($now - $state['discovered_at'] < self::TTL && !$this->parserOutdated() && $this->hasUnfetched()) {
+                    // discovery is recent: only fetch the records that are still missing
+                    $this->startFetch($state, $now);
+                } else {
+                    $this->startDiscovery($state);
+                }
             }
             if ($state['phase'] === 'idle' || $now < $state['next_allowed']) {
                 $this->saveState($state);
@@ -215,19 +239,37 @@ final class CnaFeed
         if ($now < $state['next_allowed']) {
             return false;
         }
-        return $now - $state['discovered_at'] >= self::TTL || $this->parserOutdated();
+        return $now - $state['discovered_at'] >= self::TTL || $this->parserOutdated() || $this->hasUnfetched();
     }
 
     /** The stored ranges were made by an older CnaParser (see PARSER_VERSION). */
     private function parserOutdated(): bool
     {
-        $file = $this->path(self::DATA_FILE);
-        if (!is_readable($file)) {
-            return false;
-        }
-        $raw = json_decode((string) file_get_contents($file), true, 16);
+        $raw = $this->rawData();
         return is_array($raw) && is_array($raw['cves'] ?? null) && $raw['cves'] !== []
             && (int) ($raw['pv'] ?? 1) < self::PARSER_VERSION;
+    }
+
+    /** Records found by the discovery but never fetched (e.g. a run that stopped). */
+    private function hasUnfetched(): bool
+    {
+        foreach ($this->loadData()['cves'] as $c) {
+            if ($c['f'] === 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** @return array<string, mixed>|null the data file as stored (validated by loadData() before use) */
+    private function rawData(): ?array
+    {
+        $file = $this->path(self::DATA_FILE);
+        if (!is_readable($file)) {
+            return null;
+        }
+        $raw = json_decode((string) file_get_contents($file), true, 16);
+        return is_array($raw) ? $raw : null;
     }
 
     /** @param array<string, mixed> $state */
@@ -315,13 +357,20 @@ final class CnaFeed
         $data = $this->loadData();
         $data['cves'] = array_intersect_key($data['cves'], $state['seen']);
         $this->saveData($data);
-        $state['todo'] = [];
-        foreach ($data['cves'] as $id => $c) {
-            if ($c['f'] === 0 || $now - $c['f'] > self::REFETCH_AFTER) {
-                $state['todo'][] = (string) $id;
-            }
-        }
-        $state['todo']  = array_slice($state['todo'], 0, self::MAX_FETCH_RUN);
+        $state['seen']  = [];
+        $this->startFetch($state, $now, $data);
+    }
+
+    /**
+     * Fetch phase over the records of self::todo().
+     *
+     * @param array<string, mixed>      $state
+     * @param array<string, mixed>|null $data  loadData(), when already loaded
+     */
+    private function startFetch(array &$state, int $now, ?array $data = null): void
+    {
+        $data ??= $this->loadData();
+        $state['todo']  = self::todo($data['cves'], $now);
         $state['seen']  = [];
         $state['phase'] = $state['todo'] === [] ? 'idle' : 'fetch';
         $state['done']  = 0;
@@ -342,6 +391,10 @@ final class CnaFeed
         $entry = $c !== null ? CnaCatalog::forCpe($c['k']) : null;
         $state['next_allowed'] = $now + self::PACE_RECORD;
         if ($c === null || $path === null || $entry === null) {
+            if ($c !== null) {
+                $data['cves'][$id]['f'] = $now; // cannot be fetched: do not take it again and again
+                $this->saveData($data);
+            }
             $this->nextRecord($state, $now);
             return;
         }
@@ -376,6 +429,36 @@ final class CnaFeed
         $this->saveData($data);
         $state['fails'] = 0;
         $this->nextRecord($state, $now);
+    }
+
+    /**
+     * Records to fetch in this run, newest CVE first:
+     *   1. records never fetched (or of an older parser): ALL of them, so a CVE published
+     *      yesterday never waits for the next day behind hundreds of older records;
+     *   2. records older than REFETCH_AFTER: at most MAX_FETCH_RUN per run.
+     *
+     * @param array<string, array{p:string, f:int}> $cves
+     * @return list<string>
+     */
+    public static function todo(array $cves, int $now): array
+    {
+        $new   = [];
+        $stale = [];
+        foreach ($cves as $id => $c) {
+            if ($c['f'] === 0) {
+                $new[(string) $id] = $c['p'];
+            } elseif ($now - $c['f'] > self::REFETCH_AFTER) {
+                $stale[(string) $id] = $c['p'];
+            }
+        }
+        $newestFirst = static function (array $list): array {
+            uksort($list, static fn (string $a, string $b): int => [$list[$b], $b] <=> [$list[$a], $a]);
+            return array_map('strval', array_keys($list));
+        };
+        return array_merge(
+            array_slice($newestFirst($new), 0, self::MAX_CVES),
+            array_slice($newestFirst($stale), 0, self::MAX_FETCH_RUN)
+        );
     }
 
     /** @param array<string, mixed> $state */
@@ -490,7 +573,7 @@ final class CnaFeed
         $known = CnaCatalog::all();
         $state['queue'] = array_values(array_filter(array_map('strval', (array) ($raw['queue'] ?? [])), static fn (string $k): bool => isset($known[$k])));
         $isId  = static fn (string $id): bool => preg_match('/^CVE-\d{4}-\d{4,7}$/', $id) === 1;
-        $state['todo'] = array_slice(array_values(array_filter(array_map('strval', (array) ($raw['todo'] ?? [])), $isId)), 0, self::MAX_FETCH_RUN);
+        $state['todo'] = array_slice(array_values(array_filter(array_map('strval', (array) ($raw['todo'] ?? [])), $isId)), 0, self::MAX_CVES + self::MAX_FETCH_RUN);
         $seen = [];
         foreach (array_keys((array) ($raw['seen'] ?? [])) as $id) {
             if ($isId((string) $id) && count($seen) < self::MAX_CVES) {
