@@ -88,10 +88,10 @@ msgstr ""
 msgid "accepted until"
 msgstr ""
 
-msgid "action required"
+msgid "Action required"
 msgstr ""
 
-msgid "Action required"
+msgid "action required"
 msgstr ""
 
 msgid "Action required (installations)"
@@ -124,10 +124,10 @@ msgstr ""
 msgid "Actively exploited only"
 msgstr ""
 
-msgid "actively exploited vulnerabilities (CISA KEV)"
+msgid "Actively exploited vulnerabilities (CISA KEV)"
 msgstr ""
 
-msgid "Actively exploited vulnerabilities (CISA KEV)"
+msgid "actively exploited vulnerabilities (CISA KEV)"
 msgstr ""
 
 msgid "actively exploited vulnerability (CISA KEV) affects this version"
@@ -194,6 +194,12 @@ msgid "Ansible inventory (INI) of these computers: groups by priority (sd_kev, s
 msgstr ""
 
 msgid "Apply"
+msgstr ""
+
+msgid "Architecture"
+msgstr ""
+
+msgid "Architecture of the installed version, as reported by the inventory"
 msgstr ""
 
 msgid "As of"
@@ -493,10 +499,10 @@ msgstr ""
 msgid "e.g. linux, windows 11, ubuntu 22.04 -mint"
 msgstr ""
 
-msgid "end of life"
+msgid "End of life"
 msgstr ""
 
-msgid "End of life"
+msgid "end of life"
 msgstr ""
 
 msgid "End of life / too old"
@@ -706,10 +712,10 @@ msgstr ""
 msgid "Installations: up to date / update available or vulnerability open / action required (end of life, security update missing)"
 msgstr ""
 
-msgid "installed"
+msgid "Installed"
 msgstr ""
 
-msgid "Installed"
+msgid "installed"
 msgstr ""
 
 msgid "Invalid endoflife.date product: %s"
@@ -731,6 +737,9 @@ msgid "Inventory too old"
 msgstr ""
 
 msgid "Inventory totals as of"
+msgstr ""
+
+msgid "IP address"
 msgstr ""
 
 msgid "It comes from the security updates."
@@ -766,10 +775,10 @@ msgstr ""
 msgid "Last inventory"
 msgstr ""
 
-msgid "latest"
+msgid "Latest"
 msgstr ""
 
-msgid "Latest"
+msgid "latest"
 msgstr ""
 
 msgid "Lifecycle data and inventory"
@@ -1204,6 +1213,9 @@ msgstr ""
 msgid "programs, possibly affected (CISA KEV)"
 msgstr ""
 
+msgid "Public contact address of the GLPI agent (newest agent contact), as in the computer form"
+msgstr ""
+
 msgid "Published"
 msgstr ""
 
@@ -1354,10 +1366,10 @@ msgstr ""
 msgid "Security relevant software"
 msgstr ""
 
-msgid "Security update missing"
+msgid "security update missing"
 msgstr ""
 
-msgid "security update missing"
+msgid "Security update missing"
 msgstr ""
 
 msgid "Security updates of the distribution (Debian / Ubuntu)"
@@ -1660,10 +1672,10 @@ msgstr ""
 msgid "Unknown exception."
 msgstr ""
 
-msgid "Up to date"
+msgid "up to date"
 msgstr ""
 
-msgid "up to date"
+msgid "Up to date"
 msgstr ""
 
 msgid "Up to date %"
@@ -1732,10 +1744,10 @@ msgstr ""
 msgid "Version distribution"
 msgstr ""
 
-msgid "versions"
+msgid "Versions"
 msgstr ""
 
-msgid "Versions"
+msgid "versions"
 msgstr ""
 
 msgid "Vulnerabilities"

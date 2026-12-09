@@ -120,6 +120,14 @@ final class ItemTab extends CommonGLPI
         $allMachines = count($detail['machines']);
         if ($canComputer) {
             $detail['machines'] = self::machinesToUpdate($detail['machines']);
+            $detail['machines'] = ReportBuilder::withAddresses(
+                $detail['machines'],
+                $repo->getPublicAddresses(array_column($detail['machines'], 'id'))
+            );
+            $detail['machines'] = ReportBuilder::withArchitectures(
+                $detail['machines'],
+                $repo->getVersionArchitectures(array_column($detail['machines'], 'version_id'))
+            );
         } else {
             $detail['machines'] = [];
         }

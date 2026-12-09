@@ -555,3 +555,6 @@ th.text-end .sd-sortbtn { justify-content: flex-end; }
 .sd-page .sd-col-bar { width: 20%; min-width: 9rem; }
 .sd-page .sd-table--overview td:first-child { min-width: 13rem; }
 .sd-page .sd-table--overview .sd-tag { white-space: nowrap; }
+
+/* public contact address (IP) in the computer list of a report */
+.sd-page .sd-ip { font-family: var(--sd-mono); font-variant-numeric: tabular-nums; }

@@ -547,6 +547,7 @@ final class ReportBuilder
                 'id'             => (int) $row['computers_id'],
                 'name'           => (string) $row['computer'],
                 'version'        => (string) $row['version'],
+                'version_id'     => (int) ($row['softwareversions_id'] ?? 0),
                 'status'         => $eval['status'] ?? VersionEvaluator::UNKNOWN,
                 'cve_risk'       => (bool) ($eval['cve_risk'] ?? false),
                 'cve_hint'       => (bool) ($eval['cve_hint'] ?? false),
@@ -561,7 +562,7 @@ final class ReportBuilder
                 'state'          => (string) ($row['state'] ?? ''),
                 'type'           => (string) ($row['type'] ?? ''),
                 'os'             => trim((string) ($row['os'] ?? '') . ' ' . (string) ($row['osversion'] ?? '')),
-                'last_inventory' => $ts !== false ? date('Y-m-d', $ts) : '',
+                'last_inventory' => $ts !== false ? date('Y-m-d H:i', $ts) : '',
                 'inventory_old'  => $isOld,
             ];
         }
@@ -1176,7 +1177,7 @@ final class ReportBuilder
                 $pcs[$id] = [
                     'id' => $id, 'name' => (string) ($row['computer'] ?? ''), 'entity' => (string) ($row['entity'] ?? ''),
                     'user' => self::userOf($row),
-                    'os' => trim((string) ($row['os'] ?? '') . ' ' . (string) ($row['osversion'] ?? '')), 'last_inventory' => $ts !== false ? date('Y-m-d', $ts) : '',
+                    'os' => trim((string) ($row['os'] ?? '') . ' ' . (string) ($row['osversion'] ?? '')), 'last_inventory' => $ts !== false ? date('Y-m-d H:i', $ts) : '',
                     'inventory_old' => $ts === false || $ts < $now - $maxAgeDays * 86400,
                     'score' => 0, 'kev' => 0, 'critical' => 0, 'red' => 0, 'open' => 0, 'outdated' => 0,
                     'cve_max' => null, 'cve_sev' => Cvss::NONE, 'problems' => [],
@@ -1224,6 +1225,38 @@ final class ReportBuilder
             'kev'           => count(array_filter($list, static fn ($p) => $p['kev'] > 0)),
             'critical'      => count(array_filter($list, static fn ($p) => $p['critical'] > 0)),
         ]];
+    }
+
+    /**
+     * Adds the public contact address (SoftwareRepository::getPublicAddresses()) to the
+     * computer list of a report: field "ip", empty when GLPI has none.
+     *
+     * @param list<array<string, mixed>> $machines
+     * @param array<int, string>         $addresses computer id => IP
+     * @return list<array<string, mixed>>
+     */
+    public static function withAddresses(array $machines, array $addresses): array
+    {
+        foreach ($machines as $i => $m) {
+            $machines[$i]['ip'] = $addresses[(int) ($m['id'] ?? 0)] ?? '';
+        }
+        return $machines;
+    }
+
+    /**
+     * Adds the architecture of the installed version (SoftwareRepository::getVersionArchitectures())
+     * to the computer list of a report: field "arch", empty when the inventory has none.
+     *
+     * @param list<array<string, mixed>> $machines
+     * @param array<int, string>         $archs software version id => architecture
+     * @return list<array<string, mixed>>
+     */
+    public static function withArchitectures(array $machines, array $archs): array
+    {
+        foreach ($machines as $i => $m) {
+            $machines[$i]['arch'] = $archs[(int) ($m['version_id'] ?? 0)] ?? '';
+        }
+        return $machines;
     }
 
     /**

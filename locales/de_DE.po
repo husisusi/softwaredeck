@@ -88,10 +88,10 @@ msgstr "Akzeptierte Risiken (Ausnahmen)"
 msgid "accepted until"
 msgstr "akzeptiert bis"
 
-msgid "action required"
+msgid "Action required"
 msgstr "Handlungsbedarf"
 
-msgid "Action required"
+msgid "action required"
 msgstr "Handlungsbedarf"
 
 msgid "Action required (installations)"
@@ -124,11 +124,11 @@ msgstr "Laut CISA KEV aktiv ausgenutzt, aber die NVD hat dazu keine Versionsdate
 msgid "Actively exploited only"
 msgstr "Nur aktiv ausgenutzte"
 
-msgid "actively exploited vulnerabilities (CISA KEV)"
-msgstr "aktiv ausgenutzte Lücken (CISA KEV)"
-
 msgid "Actively exploited vulnerabilities (CISA KEV)"
 msgstr "Aktiv ausgenutzte Sicherheitslücken (CISA KEV)"
+
+msgid "actively exploited vulnerabilities (CISA KEV)"
+msgstr "aktiv ausgenutzte Lücken (CISA KEV)"
 
 msgid "actively exploited vulnerability (CISA KEV) affects this version"
 msgstr "aktiv ausgenutzte Sicherheitslücke (CISA KEV) betrifft diese Version"
@@ -195,6 +195,12 @@ msgstr "Ansible-Inventar (INI) dieser Rechner: Gruppen nach Dringlichkeit (sd_ke
 
 msgid "Apply"
 msgstr "Anwenden"
+
+msgid "Architecture"
+msgstr "Architektur"
+
+msgid "Architecture of the installed version, as reported by the inventory"
+msgstr "Architektur der installierten Version, wie sie das Inventar meldet"
 
 msgid "As of"
 msgstr "Stand"
@@ -493,10 +499,10 @@ msgstr "Frist der CISA für diese aktiv ausgenutzte Sicherheitslücke (US-Bundes
 msgid "e.g. linux, windows 11, ubuntu 22.04 -mint"
 msgstr "z. B. linux, windows 11, ubuntu 22.04 -mint"
 
-msgid "end of life"
+msgid "End of life"
 msgstr "End of Life"
 
-msgid "End of life"
+msgid "end of life"
 msgstr "End of Life"
 
 msgid "End of life / too old"
@@ -706,11 +712,11 @@ msgstr "Installationen ohne Fix der Distribution"
 msgid "Installations: up to date / update available or vulnerability open / action required (end of life, security update missing)"
 msgstr "Installationen: Up-to-date / Update verfügbar oder Lücke offen / Handlungsbedarf (End of Life, Sicherheitsupdate fehlt)"
 
-msgid "installed"
-msgstr "installiert"
-
 msgid "Installed"
 msgstr "Installiert"
+
+msgid "installed"
+msgstr "installiert"
 
 msgid "Invalid endoflife.date product: %s"
 msgstr "Ungültiges endoflife.date Produkt: %s"
@@ -732,6 +738,9 @@ msgstr "Inventar alt"
 
 msgid "Inventory totals as of"
 msgstr "Inventar-Summen vom"
+
+msgid "IP address"
+msgstr "IP-Adresse"
 
 msgid "It comes from the security updates."
 msgstr "Es kommt aus den Sicherheitsupdates."
@@ -766,11 +775,11 @@ msgstr "Letzter Download fehlgeschlagen:"
 msgid "Last inventory"
 msgstr "Letztes Inventar"
 
-msgid "latest"
-msgstr "neueste"
-
 msgid "Latest"
 msgstr "Neueste"
+
+msgid "latest"
+msgstr "neueste"
 
 msgid "Lifecycle data and inventory"
 msgstr "Lebenszyklus-Daten und Inventar"
@@ -1204,6 +1213,9 @@ msgstr "Programme mit CVSS 9,0 oder höher"
 msgid "programs, possibly affected (CISA KEV)"
 msgstr "Programme, möglicherweise betroffen (CISA KEV)"
 
+msgid "Public contact address of the GLPI agent (newest agent contact), as in the computer form"
+msgstr "Öffentliche Kontaktadresse des GLPI-Agenten (letzter Kontakt des Agenten), wie in der Computer-Ansicht"
+
 msgid "Published"
 msgstr "Veröffentlicht"
 
@@ -1354,10 +1366,10 @@ msgstr "sicherheitskritisch"
 msgid "Security relevant software"
 msgstr "Sicherheitskritische Software"
 
-msgid "Security update missing"
+msgid "security update missing"
 msgstr "Sicherheitsupdate fehlt"
 
-msgid "security update missing"
+msgid "Security update missing"
 msgstr "Sicherheitsupdate fehlt"
 
 msgid "Security updates of the distribution (Debian / Ubuntu)"
@@ -1660,11 +1672,11 @@ msgstr "Unbekannt"
 msgid "Unknown exception."
 msgstr "Unbekannte Ausnahme."
 
-msgid "Up to date"
-msgstr "Up-to-date"
-
 msgid "up to date"
 msgstr "up-to-date"
+
+msgid "Up to date"
+msgstr "Up-to-date"
 
 msgid "Up to date %"
 msgstr "Up-to-date %"
@@ -1732,10 +1744,10 @@ msgstr "Versionscheck"
 msgid "Version distribution"
 msgstr "Versionsverteilung"
 
-msgid "versions"
+msgid "Versions"
 msgstr "Versionen"
 
-msgid "Versions"
+msgid "versions"
 msgstr "Versionen"
 
 msgid "Vulnerabilities"

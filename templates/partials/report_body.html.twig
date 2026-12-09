@@ -93,9 +93,11 @@
             <tr>
                <th>{{ __('Computer', 'softwaredeck') }}</th>
                <th>{{ __('Version', 'softwaredeck') }}</th>
+               <th title="{{ __('Architecture of the installed version, as reported by the inventory', 'softwaredeck') }}">{{ __('Architecture', 'softwaredeck') }}</th>
                <th>{{ __('Status', 'softwaredeck') }}</th>
                {% if r.cve_mode in ['nvd', 'distro'] %}<th>CVSS</th>{% endif %}
                <th>{{ __('User', 'softwaredeck') }}</th>
+               <th title="{{ __('Public contact address of the GLPI agent (newest agent contact), as in the computer form', 'softwaredeck') }}">{{ __('IP address', 'softwaredeck') }}</th>
                <th>{{ __('OS', 'softwaredeck') }}</th>
                <th>{{ __('Entity', 'softwaredeck') }}</th>
                <th>{{ __('Last inventory', 'softwaredeck') }}</th>
@@ -103,7 +105,7 @@
          </thead>
          <tbody>
             {% for m in r.machines %}
-               <tr data-sd-text="{{ (m.name ~ ' ' ~ m.version ~ ' ' ~ m.user|default('') ~ ' ' ~ m.os ~ ' ' ~ m.entity ~ (m.cve_risk ? ' cve' : '') ~ (m.cve_sev != 'none' ? ' ' ~ m.cve_sev : ''))|lower }}">
+               <tr data-sd-text="{{ (m.name ~ ' ' ~ m.version ~ ' ' ~ m.arch|default('') ~ ' ' ~ m.user|default('') ~ ' ' ~ m.ip|default('') ~ ' ' ~ m.os ~ ' ' ~ m.entity ~ (m.cve_risk ? ' cve' : '') ~ (m.cve_sev != 'none' ? ' ' ~ m.cve_sev : ''))|lower }}">
                   <td>
                      {% if can_computer and not print_mode|default(false) %}
                         <a href="{{ computer_url }}{{ m.id }}" class="sd-link">{{ m.name }}</a>
@@ -112,6 +114,7 @@
                      {% endif %}
                   </td>
                   <td>{{ m.version }}{% if m.release %} <span class="sd-tag sd-tag--distro">{{ m.release }}</span>{% endif %}</td>
+                  <td class="sd-nowrap">{{ m.arch|default('') ?: '–' }}</td>
                   <td>
                      <span class="sd-badge sd-badge--{{ m.color }}">{{ sd.status_label(m.status) }}</span>
                      {% if m.cve_risk %}<span class="sd-badge sd-badge--cve" title="{{ r.cve_mode in ['nvd', 'distro'] and not m.cve_hint ? __('actively exploited vulnerability (CISA KEV) affects this version', 'softwaredeck') : __('possibly affected by an actively exploited vulnerability', 'softwaredeck') }}">CVE</span>{% endif %}
@@ -126,9 +129,10 @@
                      </td>
                   {% endif %}
                   <td>{{ m.user|default('') ?: '–' }}</td>
+                  <td class="sd-nowrap sd-ip">{{ m.ip|default('') ?: '–' }}</td>
                   <td>{{ m.os }}</td>
                   <td>{{ m.entity }}</td>
-                  <td>
+                  <td class="sd-nowrap">
                      {{ m.last_inventory ?: '–' }}
                      {% if m.inventory_old %}<span class="sd-badge sd-badge--warning" title="{{ __('older than %d days', 'softwaredeck')|format(max_age) }}">{{ __('old', 'softwaredeck') }}</span>{% endif %}
                   </td>

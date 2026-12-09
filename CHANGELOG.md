@@ -2,6 +2,22 @@
 
 All notable changes of Softwaredeck. Versions follow `setup.php` (`PLUGIN_SOFTWAREDECK_VERSION`).
 
+## 1.4.4
+
+* Report (and the "Softwaredeck" tab of a software): new column **Architecture** next to "Version" in the computer list,
+  also in the CSV (last column) and the PDF. It is the architecture of the installed version as the inventory reported it
+  (`glpi_softwareversions.arch`, e.g. `x86_64`, `i686`, `amd64`, `all`), shown as GLPI has it. Read in a separate small
+  read-only query, so the report keeps working even if a GLPI schema had no such field.
+* "Last inventory" shows the time as well (date and hours:minutes, e.g. `2026-12-08 14:37`) in the report, the
+  software tab, the computer view, CSV and PDF.
+
+## 1.4.3
+
+* Report (and the "Softwaredeck" tab of a software): new column **IP address** in the computer list, also in the CSV
+  (last column) and the PDF. It is the "Public contact address" of the GLPI agent shown in the computer form
+  (`glpi_agents.remote_addr`, read-only): one address per computer, of several agents the one with the newest contact,
+  only a valid IPv4/IPv6 address. Only with the right "Computer: read", like computer names and users.
+
 ## 1.4.2
 
 * CVE records: every record found by the daily discovery is fetched in the same run, newest CVE first (before: at

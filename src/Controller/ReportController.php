@@ -12,6 +12,7 @@ if (!defined('GLPI_ROOT')) {
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Softwaredeck\CsvExport;
+use GlpiPlugin\Softwaredeck\ReportBuilder;
 use GlpiPlugin\Softwaredeck\ReportFilters;
 use GlpiPlugin\Softwaredeck\Settings;
 use GlpiPlugin\Softwaredeck\SoftwareRepository;
@@ -108,7 +109,8 @@ final class ReportController extends AbstractPageController
                     self::severityLabel((string) $m['cve_sev']), $m['cve_count'] > 0 ? $m['cve_count'] : '',
                     $m['cve_risk'] ? 'CVE' : '', $m['os'], $m['entity'], $m['state'], $m['type'],
                     $m['last_inventory'], $m['inventory_old'] ? __('old', 'softwaredeck') : '',
-                    (string) ($m['release'] ?? ''), (string) ($m['user'] ?? ''),
+                    (string) ($m['release'] ?? ''), (string) ($m['user'] ?? ''), (string) ($m['ip'] ?? ''),
+                    (string) ($m['arch'] ?? ''),
                 ];
             }
             $csv = CsvExport::build([
@@ -117,6 +119,7 @@ final class ReportController extends AbstractPageController
                 __('Exploited', 'softwaredeck'), __('OS', 'softwaredeck'), __('Entity', 'softwaredeck'),
                 __('State', 'softwaredeck'), __('Type', 'softwaredeck'), __('Last inventory', 'softwaredeck'),
                 __('Inventory too old', 'softwaredeck'), __('Release', 'softwaredeck'), __('User', 'softwaredeck'),
+                __('IP address', 'softwaredeck'), __('Architecture', 'softwaredeck'),
             ], $rows);
         } else {
             $rows = [];
@@ -154,6 +157,16 @@ final class ReportController extends AbstractPageController
         $canComputer = (bool) Session::haveRight('computer', READ);
         if (!$canComputer) {
             $detail['machines'] = [];
+        } else {
+            // public contact address of the GLPI agent, one per computer
+            $detail['machines'] = ReportBuilder::withAddresses(
+                $detail['machines'],
+                $repo->getPublicAddresses(array_column($detail['machines'], 'id'))
+            );
+            $detail['machines'] = ReportBuilder::withArchitectures(
+                $detail['machines'],
+                $repo->getVersionArchitectures(array_column($detail['machines'], 'version_id'))
+            );
         }
 
         global $CFG_GLPI;

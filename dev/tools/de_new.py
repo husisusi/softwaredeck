@@ -479,4 +479,8 @@ NEW_DE = [
     ('Usually a new CVE: the NVD has not analysed it yet and the CVE record', 'Meist eine neue CVE: Die NVD hat sie noch nicht ausgewertet, und der CVE-Eintrag des Herstellers wird beim nächsten Hintergrundlauf geladen (crontab oder offene Plugin-Seite). Bis dahin den Hinweis des Herstellers prüfen.'),
     ('This CVE is not (yet) in the vulnerability data of the plugin', 'Diese CVE ist (noch) nicht in den Schwachstellen-Daten des Plugins – keine Aussage möglich.'),
     ('New CVEs come with the next background run. Only products of the plugin', 'Neue CVEs kommen mit dem nächsten Hintergrundlauf. Genau nach Version geprüft werden nur Produkte aus dem Katalog des Plugins; Debian-/Ubuntu-Pakete werden mit den Fix-Daten der Distribution bewertet. Hinweis des Herstellers oder den NVD-Link oben prüfen.'),
+    ('IP address', 'IP-Adresse'),
+    ('Public contact address of the GLPI agent (newest agent contact)', 'Öffentliche Kontaktadresse des GLPI-Agenten (letzter Kontakt des Agenten), wie in der Computer-Ansicht'),
+    ('Architecture', 'Architektur'),
+    ('Architecture of the installed version, as reported by the inventory', 'Architektur der installierten Version, wie sie das Inventar meldet'),
 ]

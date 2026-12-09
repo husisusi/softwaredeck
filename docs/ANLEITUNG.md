@@ -5,7 +5,7 @@ Das Plugin **liest nur**: Es schreibt nichts in die GLPI-Datenbank und schickt n
 Es lädt öffentliche Daten (Support-Enden, Sicherheitslücken, Versionslisten der Hersteller, Paketlisten der
 Distributionen) und vergleicht auf deinem Server.
 
-Version 1.4.2 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
+Version 1.4.4 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
 
 ---
 
@@ -35,7 +35,7 @@ für die Paketlisten `archive.ubuntu.com`, `security.ubuntu.com`, `deb.debian.or
 | Recht in GLPI | Was man sieht |
 |---|---|
 | *Software → Lesen* | Übersicht, Berichte, CVE-Ansicht, Reiter auf der Software, CSV, PDF |
-| zusätzlich *Computer → Lesen* | Rechnernamen, Benutzer, Rechner-Sicht, betroffene Computer in der CVE-Ansicht, Reiter auf dem Computer, Ansible-Inventar |
+| zusätzlich *Computer → Lesen* | Rechnernamen, Benutzer, IP-Adresse, Rechner-Sicht, betroffene Computer in der CVE-Ansicht, Reiter auf dem Computer, Ansible-Inventar |
 | *Einrichtung → Ändern* | Einstellungen, Fehlermeldungen der Downloads, Ausnahmen (Risiko akzeptieren) |
 
 Alle Daten nur aus den Entitäten, die der Benutzer gerade aktiv hat.
@@ -87,7 +87,10 @@ werden pro Benutzer gemerkt, bis man sie zurücksetzt. Ohne JavaScript sind alle
 ### Bericht einer Software
 Klick auf eine Software: Versionen mit Bewertung („Warum?“ im Tooltip), Sicherheitslücken (CVE-Liste mit CVSS, EPSS,
 „Behoben in“, CISA-Frist „beheben bis …“, Tag „CNA“/„CISA“ bei Versionen aus dem CVE-Eintrag), bei Debian/Ubuntu die
-Fixes der Distribution je Release, unten die Rechnerliste mit Benutzer. Knöpfe: **CSV** und **PDF/Drucken**.
+Fixes der Distribution je Release, unten die Rechnerliste mit **Architektur** (wie das Inventar sie meldet, z. B. `x86_64`, `amd64`), Benutzer und
+**IP-Adresse** (die „Öffentliche
+Kontaktadresse“ des GLPI-Agenten aus der Computer-Ansicht; bei mehreren Agenten die des letzten Kontakts, immer nur eine
+Adresse). Knöpfe: **CSV** und **PDF/Drucken**.
 
 ### CVE-Ansicht
 Knopf „CVE-Ansicht“: alle CVEs im Bestand, die schlimmsten zuerst, 50 pro Seite. Suche nach CVE-Nummer, Wörtern der

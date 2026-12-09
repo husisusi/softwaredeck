@@ -150,6 +150,104 @@ final class SoftwareRepository
     }
 
     /**
+     * "Public contact address" of computers: the address GLPI saw when the GLPI agent of the
+     * computer last contacted the server (table glpi_agents, field remote_addr; shown in the
+     * computer form under the agent). One address per computer: of several agents the one with
+     * the newest contact, of several values in the field the first valid IP address.
+     *
+     * Read-only. The ids come from getInstallations(), i.e. computers in the user's active
+     * entities; callers ask only with the right "Computer: read".
+     *
+     * @param list<int> $computerIds
+     * @return array<int, string> computer id => IP address
+     */
+    public function getPublicAddresses(array $computerIds): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $computerIds), static fn (int $i): bool => $i > 0)));
+        $out = [];
+        if ($ids === []) {
+            return $out;
+        }
+        try {
+            foreach (array_chunk($ids, 500) as $chunk) {
+                $it = $this->db->request([
+                    'SELECT' => ['items_id', 'remote_addr', 'last_contact'],
+                    'FROM'   => 'glpi_agents',
+                    'WHERE'  => ['itemtype' => 'Computer', 'items_id' => $chunk],
+                    'ORDER'  => ['last_contact DESC', 'id DESC'],
+                ]);
+                foreach ($it as $row) {
+                    $id = (int) $row['items_id'];
+                    if (isset($out[$id])) {
+                        continue; // an agent with a newer contact already gave the address
+                    }
+                    $ip = self::firstIp((string) ($row['remote_addr'] ?? ''));
+                    if ($ip !== '') {
+                        $out[$id] = $ip;
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            // GLPI without the field (very old schema): no addresses, the page still works
+            return [];
+        }
+        return $out;
+    }
+
+    /**
+     * Architecture of software versions as the inventory reported it (field "arch" of
+     * glpi_softwareversions, e.g. "x86_64", "i686", "amd64", "all"). Separate small query on
+     * purpose: if a GLPI schema had no such field, only this column stays empty - the report
+     * itself never fails because of it.
+     *
+     * @param list<int> $versionIds
+     * @return array<int, string> software version id => architecture
+     */
+    public function getVersionArchitectures(array $versionIds): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $versionIds), static fn (int $i): bool => $i > 0)));
+        $out = [];
+        if ($ids === []) {
+            return $out;
+        }
+        try {
+            foreach (array_chunk($ids, 500) as $chunk) {
+                foreach ($this->db->request([
+                    'SELECT' => ['id', 'arch'],
+                    'FROM'   => 'glpi_softwareversions',
+                    'WHERE'  => ['id' => $chunk],
+                ]) as $row) {
+                    $arch = self::cleanArch((string) ($row['arch'] ?? ''));
+                    if ($arch !== '') {
+                        $out[(int) $row['id']] = $arch;
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            return [];
+        }
+        return $out;
+    }
+
+    /** Architecture text for display: no control bytes, at most 30 characters. */
+    public static function cleanArch(string $value): string
+    {
+        return mb_substr(trim((string) preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $value)), 0, 30);
+    }
+
+    /** First valid IPv4/IPv6 address of a field such as "203.0.113.7" or "203.0.113.7, 10.0.0.2". */
+    public static function firstIp(string $value): string
+    {
+        foreach (preg_split('/[\s,;]+/', mb_substr($value, 0, 255)) ?: [] as $part) {
+            $part = trim($part, " \t[]");
+            if ($part !== '' && filter_var($part, FILTER_VALIDATE_IP) !== false) {
+                return $part;
+            }
+        }
+        return '';
+    }
+
+    /**
      * Every installation of ONE computer (tab on the computer), same
      * columns as getInstallations(). The computer must be visible to the
      * user (active entities); GLPI has checked the READ right on it before.
@@ -178,6 +276,7 @@ final class SoftwareRepository
             'glpi_computers.name AS computer',
             'glpi_computers.last_inventory_update',
             'glpi_softwareversions.name AS version',
+            'glpi_softwareversions.id AS softwareversions_id',
             'glpi_softwares.name AS software',
             'glpi_states.name AS state',
             'glpi_computertypes.name AS type',
