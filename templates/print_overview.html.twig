@@ -1,0 +1,235 @@
+{% import '@softwaredeck/partials/macros.html.twig' as sd %}
+{#
+   Management report of the start page: stand-alone print page, "Save as PDF" in the browser.
+   Page 1: big "up to date" number, overall bar, tiles, history, what to do first.
+   Then: the worst vulnerabilities and the software with something to do (or all software).
+#}
+{% set total = kpi.installations %}
+{% set pct = total > 0 ? (kpi.current * 100 / total)|round : 0 %}
+{% set grade = sd.pct_grade(pct, pct_good|default(75), pct_warn|default(50))|trim %}
+{% set overall = [
+   {status: 'current', color: 'success', count: kpi.current},
+   {status: 'outdated', color: 'warning', count: kpi.outdated},
+   {status: 'current_vuln', color: 'orange', count: kpi.current_vuln},
+   {status: 'critical', color: 'danger', count: kpi.red},
+   {status: 'accepted', color: 'info', count: kpi.accepted},
+   {status: 'unknown', color: 'secondary', count: kpi.unknown},
+] %}
+{% set overall_segments = [] %}
+{% for s in overall|filter(s => s.count > 0) %}
+   {% set overall_segments = overall_segments|merge([s|merge({percent: total > 0 ? (s.count * 100 / total)|round(1) : 0})]) %}
+{% endfor %}
+<!DOCTYPE html>
+<html lang="{{ lang|default('en') }}">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="robots" content="noindex, nofollow">
+   <title>{{ __('Software status report', 'softwaredeck') }} {{ generated_at }}</title>
+   <link rel="stylesheet" href="{{ css_url }}">
+   <style>
+      {{ source('@softwaredeck/partials/print.css')|raw }}
+      @page { @bottom-right { content: "{{ __('Page', 'softwaredeck')|e('css') }} " counter(page) " / " counter(pages); } }
+   </style>
+</head>
+<body class="sd-print sd-print--overview">
+   <div class="sd-toolbar sd-noprint">
+      <button type="button" id="sd-print-btn">{{ __('Save as PDF / print', 'softwaredeck') }}</button>
+      <a class="sd-toolbar__link" href="{{ toggle_url }}">{{ all ? __('Only software with something to do', 'softwaredeck') : __('With all software', 'softwaredeck') }}</a>
+      <span>{{ __('Tip: choose "Save as PDF" as printer.', 'softwaredeck') }}</span>
+   </div>
+   <div class="sd-page">
+      <header class="sd-rep-head">
+         <div class="sd-rep-head__brand">Softwaredeck</div>
+         <h1 class="sd-rep-title">{{ __('Software status report', 'softwaredeck') }}</h1>
+         <div class="sd-subtitle">
+            {{ __('As of', 'softwaredeck') }} {{ generated_at }}
+            {% if entity %} · {{ __('Entity', 'softwaredeck') }}: {{ entity }}{% endif %}
+            · {{ computers }} {{ __('computers', 'softwaredeck') }} · {{ kpi.installations }} {{ __('installations', 'softwaredeck') }} · {{ kpi.software }} {{ __('software products', 'softwaredeck') }}
+            {% if user %} · {{ __('created by', 'softwaredeck') }} {{ user }}{% endif %}
+         </div>
+      </header>
+      {% if filtered %}{{ sd.filter_chips(filters, options, null) }}{% endif %}
+
+      <section class="sd-rep-hero" data-sd-grade="{{ grade }}">
+         <div class="sd-rep-score sd-rep-score--{{ grade }}">
+            <div class="sd-rep-score__value">{{ pct }} %</div>
+            <div class="sd-rep-score__label">{{ __('of the installations are up to date', 'softwaredeck') }}</div>
+         </div>
+         <div class="sd-rep-hero__body">
+            <p class="sd-rep-verdict">
+               {{ __('%1$d of %2$d installations are up to date.', 'softwaredeck')|format(kpi.current, total) }}
+               {% if kpi.outdated + kpi.current_vuln > 0 %}{{ __('%d need an update.', 'softwaredeck')|format(kpi.outdated + kpi.current_vuln) }}{% endif %}
+               {% if kpi.red > 0 %}<strong class="sd-text-danger">{{ __('%d need action (end of life or security update missing).', 'softwaredeck')|format(kpi.red) }}</strong>{% endif %}
+               {% if cve_check and kpi.cve_installations > 0 %}<strong class="sd-text-danger">{{ __('%d installations may be affected by actively exploited vulnerabilities.', 'softwaredeck')|format(kpi.cve_installations) }}</strong>{% endif %}
+            </p>
+            {{ sd.compliance_bar(overall_segments) }}
+            {{ sd.legend(overall_segments) }}
+            <p class="sd-footnote">{{ __('Green from %1$d %%, amber from %2$d %%, red below (settings).', 'softwaredeck')|format(pct_good|default(75), pct_warn|default(50)) }}</p>
+         </div>
+      </section>
+
+      <div class="sd-kpis">
+         {{ sd.kpi(__('Update available', 'softwaredeck'), kpi.outdated, null, 'warning') }}
+         {{ sd.kpi(__('Action required', 'softwaredeck'), kpi.red, null, 'danger') }}
+         {% if kpi.current_vuln > 0 %}{{ sd.kpi(__('Up to date, vulnerability open', 'softwaredeck'), kpi.current_vuln, null, 'orange') }}{% endif %}
+         {% if kpi.accepted > 0 %}{{ sd.kpi(__('Accepted (exception)', 'softwaredeck'), kpi.accepted, null, 'info') }}{% endif %}
+         {% if cve_check %}
+            {{ sd.kpi(__('Exploited vulnerabilities', 'softwaredeck'), kpi.cve_installations, null, kpi.cve_installations > 0 ? 'cve' : 'success') }}
+            {% if kpi.cve_checked > 0 %}{{ sd.kpi(__('Installations with a critical CVE', 'softwaredeck'), kpi.cve_critical, null, kpi.cve_critical > 0 ? 'critical' : 'success') }}{% endif %}
+            {{ sd.kpi(__('Checked for vulnerabilities', 'softwaredeck'), kpi.cve_checked ~ ' / ' ~ kpi.software, null, null) }}
+         {% endif %}
+      </div>
+
+      {% if trend and trend.points >= 2 %}
+         <section class="sd-card sd-rep-trend">
+            <h2 class="sd-card__title">{{ __('History', 'softwaredeck') }} <span class="sd-muted">({{ trend.days }} {{ __('days', 'softwaredeck') }})</span></h2>
+            <div class="sd-trend">
+               {% for ch in trend.charts %}
+                  {% set c = ch.c %}
+                  {% set better = c.delta is not null and c.delta != 0 and ((ch.good == 'up') == (c.delta > 0)) %}
+                  <figure class="m-0">
+                     <figcaption>
+                        <div class="sd-trend__label">{{ ch.label }}</div>
+                        <div class="sd-trend__value">{{ c.current|number_format(c.current == c.current|round ? 0 : 1, ',', '.') }}{{ ch.unit }}
+                           {% if c.delta is not null and c.delta != 0 %}
+                              <span class="sd-badge sd-badge--{{ better ? 'success' : 'danger' }}" title="{{ __('Change since %s', 'softwaredeck')|format(c.first_date) }}">{{ c.delta > 0 ? '+' : '' }}{{ c.delta|number_format(c.delta == c.delta|round ? 0 : 1, ',', '.') }}{{ ch.unit }}</span>
+                           {% endif %}
+                        </div>
+                     </figcaption>
+                     <svg class="sd-trend__chart" viewBox="0 0 300 90" role="img" aria-label="{{ ch.label }}, {{ c.first_date }} – {{ c.last_date }}">
+                        <line class="sd-trend__grid" x1="34" y1="8" x2="294" y2="8"></line>
+                        <line class="sd-trend__grid" x1="34" y1="70" x2="294" y2="70"></line>
+                        <text class="sd-trend__axis" x="30" y="12" text-anchor="end">{{ c.ymax|number_format(0, ',', '.') }}{{ ch.unit }}</text>
+                        <text class="sd-trend__axis" x="30" y="73" text-anchor="end">0</text>
+                        <text class="sd-trend__axis" x="34" y="86">{{ c.first_date }}</text>
+                        <text class="sd-trend__axis" x="294" y="86" text-anchor="end">{{ c.last_date }}</text>
+                        <path class="sd-trend__line" d="{{ c.path }}"></path>
+                        {% if c.last %}<circle class="sd-trend__dot" cx="{{ c.last.x }}" cy="{{ c.last.y }}" r="4"></circle>{% endif %}
+                     </svg>
+                  </figure>
+               {% endfor %}
+            </div>
+         </section>
+      {% endif %}
+
+      {% if actions is not empty %}
+         <section class="sd-card sd-rep-actions">
+            <h2 class="sd-card__title">{{ __('What to do first?', 'softwaredeck') }} <span class="sd-muted">({{ actions|length }} {{ __('of', 'softwaredeck') }} {{ actions_total }})</span></h2>
+            <ol class="sd-actions">
+               {% for a in actions %}
+                  <li class="sd-actions__item">
+                     <span class="sd-actions__rank" aria-hidden="true">{{ loop.index }}</span>
+                     <div>
+                        <div class="sd-actions__title">
+                           <strong>{{ a.name }}</strong>
+                           {% if a.update > 0 and a.source == 'distro' %}
+                              – {{ __('install the security updates of the distribution on %d installations', 'softwaredeck')|format(a.update) }}
+                           {% elseif a.update > 0 and a.latest %}
+                              – {{ __('update %d installations to %s', 'softwaredeck')|format(a.update, a.latest) }}{% if a.source == 'inventory' %} *{% endif %}
+                           {% elseif a.open > 0 %}
+                              – {{ __('no fixed version yet: follow the vendor advisory (%d installations)', 'softwaredeck')|format(a.open) }}
+                           {% endif %}
+                        </div>
+                        <div class="sd-actions__why">
+                           {% if a.kev > 0 %}<span class="sd-badge sd-badge--cve">{{ a.kev }} × {{ __('actively exploited', 'softwaredeck') }}</span>{% endif %}
+                           {% if a.critical > 0 %}<span class="sd-cvss sd-cvss--critical"><span class="sd-cvss__label">{{ a.critical }} × {{ __('critical', 'softwaredeck') }}</span></span>{% endif %}
+                           {% if a.high > 0 %}<span class="sd-badge sd-badge--danger">{{ a.high }} × {{ __('high', 'softwaredeck') }}</span>{% endif %}
+                           {% if a.eol > 0 %}<span class="sd-badge sd-badge--danger">{{ a.eol }} × {{ __('end of life', 'softwaredeck') }}</span>{% endif %}
+                           {% if a.red - a.eol > 0 %}<span class="sd-badge sd-badge--danger">{{ a.red - a.eol }} × {{ __('security update missing', 'softwaredeck') }}</span>{% endif %}
+                           {% if a.open > 0 %}<span class="sd-badge sd-badge--orange">{{ a.open }} × {{ __('vulnerability open', 'softwaredeck') }}</span>{% endif %}
+                           {% if a.outdated > 0 %}<span class="sd-badge sd-badge--warning">{{ a.outdated }} × {{ __('update available', 'softwaredeck') }}</span>{% endif %}
+                        </div>
+                     </div>
+                  </li>
+               {% endfor %}
+            </ol>
+         </section>
+      {% endif %}
+
+      {% if cves is not empty %}
+         <section class="sd-card sd-rep-cves sd-rep-break">
+            <h2 class="sd-card__title">{{ __('The most serious vulnerabilities', 'softwaredeck') }}</h2>
+            <table class="sd-table">
+               <thead>
+                  <tr>
+                     <th>CVE</th>
+                     <th>CVSS</th>
+                     <th>{{ __('Exploited', 'softwaredeck') }}</th>
+                     <th>{{ __('Software', 'softwaredeck') }}</th>
+                     <th class="text-end">{{ __('Installations', 'softwaredeck') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for e in cves %}
+                     <tr>
+                        <td class="sd-nowrap"><strong>{{ e.cve }}</strong></td>
+                        <td class="sd-nowrap">{{ sd.cvss(e.score, e.severity, false) }}{% if e.score is null and e.severity %}{{ sd.sev_label(e.severity) }}{% endif %}</td>
+                        <td class="sd-nowrap">
+                           {% if e.kev %}<span class="sd-badge sd-badge--cve">{{ __('yes', 'softwaredeck') }}{{ e.ransomware ? ' · ' ~ __('ransomware', 'softwaredeck') : '' }}</span>
+                              {% if e.kev_due %}<div class="sd-muted">{{ __('fix by', 'softwaredeck') }} {{ e.kev_due }}</div>{% endif %}
+                           {% else %}–{% endif %}
+                        </td>
+                        <td>{{ e.software|join(', ') }}{% if e.more > 0 %} <span class="sd-muted">+{{ e.more }}</span>{% endif %}</td>
+                        <td class="text-end">{{ e.installations }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </section>
+      {% endif %}
+
+      <section class="sd-card sd-rep-list{{ cves is empty ? ' sd-rep-break' : '' }}">
+         <h2 class="sd-card__title">
+            {% if all %}{{ __('All software', 'softwaredeck') }}{% else %}{{ __('Software with something to do', 'softwaredeck') }}{% endif %}
+            <span class="sd-muted">({{ rows_total }}{% if not all %} {{ __('of', 'softwaredeck') }} {{ kpi.software }}{% endif %})</span>
+         </h2>
+         {% if rows is empty %}
+            <p class="sd-text-success"><strong>{{ __('Nothing to do: every rated installation is up to date.', 'softwaredeck') }}</strong></p>
+         {% else %}
+            <table class="sd-table sd-table--overview">
+               <thead>
+                  <tr>
+                     <th>{{ __('Software', 'softwaredeck') }}</th>
+                     <th class="text-end">{{ __('Installations', 'softwaredeck') }}</th>
+                     <th>{{ __('Latest', 'softwaredeck') }}</th>
+                     {% if cve_check %}<th>{{ __('Vulnerabilities', 'softwaredeck') }}</th>{% endif %}
+                     <th class="text-end sd-nowrap">{{ __('OK / update / red', 'softwaredeck') }}</th>
+                     <th class="sd-col-bar">{{ __('Status', 'softwaredeck') }}</th>
+                     <th class="text-end sd-nowrap">{{ __('Up to date', 'softwaredeck') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for item in rows %}
+                     <tr>
+                        <td>{{ item.name }}</td>
+                        <td class="text-end">{{ item.total }}</td>
+                        <td class="sd-nowrap">{{ item.latest ?? '–' }}{% if item.source == 'inventory' and item.latest %} *{% endif %}</td>
+                        {% if cve_check %}<td class="sd-nowrap">{{ sd.cve_cell(item, false) }}</td>{% endif %}
+                        <td class="text-end sd-nowrap">{{ sd.tally(item.tally) }}</td>
+                        <td class="sd-col-bar">{{ sd.compliance_bar(item.segments, 'small') }}</td>
+                        <td class="text-end sd-nowrap"><span class="sd-pct sd-text-{{ item.grade }}">{{ item.compliance }} %</span></td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+            {% if rows_total > rows|length %}
+               <p class="sd-footnote">{{ __('Only the first %1$d of %2$d rows are in this report; the CSV export has all of them.', 'softwaredeck')|format(rows|length, rows_total) }}</p>
+            {% endif %}
+            <p class="sd-footnote">* {{ __('Weak reference: the newest version found in GLPI (no exact version from the vendor or endoflife.date). It never makes anything red.', 'softwaredeck') }}
+               {{ __('"OK / update / red": installations up to date / update available or vulnerability open / action required.', 'softwaredeck') }}</p>
+         {% endif %}
+      </section>
+
+      <footer class="sd-rep-foot">
+         {% include '@softwaredeck/partials/eol_status.html.twig' %}
+         <p class="sd-footnote">
+            {{ __('Internal document: contains inventory data of your GLPI.', 'softwaredeck') }}
+            {% if totals_as_of %}{{ __('Inventory totals as of', 'softwaredeck') }} {{ totals_as_of }}.{% endif %}
+            {{ __('Created with Softwaredeck for GLPI.', 'softwaredeck') }}
+         </p>
+      </footer>
+   </div>
+   <script src="{{ js_url }}"></script>
+</body>
+</html>

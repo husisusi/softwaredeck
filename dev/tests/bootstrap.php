@@ -13,7 +13,7 @@ set_error_handler(static function (int $no, string $msg, string $file, int $line
 $GLOBALS['SD_ROOT'] = realpath($argv[1] ?? dirname(__DIR__, 2));
 define('GLPI_ROOT', '/tmp/glpi-test-root');
 define('GLPI_PLUGIN_DOC_DIR', sys_get_temp_dir() . '/sd-test-docs-' . getmypid());
-define('PLUGIN_SOFTWAREDECK_VERSION', '1.4.4');
+define('PLUGIN_SOFTWAREDECK_VERSION', '1.5.0');
 @mkdir(GLPI_PLUGIN_DOC_DIR, 0777, true);
 $CFG_GLPI = [];
 

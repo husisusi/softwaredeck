@@ -5,7 +5,7 @@ Das Plugin **liest nur**: Es schreibt nichts in die GLPI-Datenbank und schickt n
 Es lädt öffentliche Daten (Support-Enden, Sicherheitslücken, Versionslisten der Hersteller, Paketlisten der
 Distributionen) und vergleicht auf deinem Server.
 
-Version 1.4.4 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
+Version 1.5.0 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
 
 ---
 
@@ -74,6 +74,13 @@ Mindestversion). Nicht bewertete und akzeptierte stehen im Tooltip. Die Spalte i
 („Bewertungsregeln“) ändern. Dieselben Zahlen und Farben zeigen die Kachel „Up-to-date“ und der Bericht einer Software.
 Der Verlauf zeichnet einen Wert pro Tag auf, wenn die Übersicht **ohne Filter** geöffnet wird (sonst würde die Kurve springen).
 Die Inventar-Summen werden 5 Minuten aufgehoben; dann steht „Inventar-Summen vom HH:MM · neu lesen“.
+
+**PDF-Bericht:** Der Knopf **PDF-Bericht** oben rechts öffnet einen Bericht für die Leitung in einem neuen Tab; im
+Druckdialog „Als PDF speichern“ wählen. Seite 1: große Zahl „Up-to-date %“ (in der Grad-Farbe), ein Satz zum Stand,
+Gesamtbalken, Kacheln, Verlauf (nur ohne Filter) und „Was zuerst tun?“ (Top 10). Ab Seite 2: die 10 schwersten
+Sicherheitslücken (ausgenutzte zuerst, mit CISA-Frist) und die **Software mit Handlungsbedarf** (zuerst die meisten roten).
+Oben in der Leiste „Mit aller Software“ schaltet auf die ganze Liste um (höchstens 1500 Zeilen; alles steht im CSV).
+Dieselben Filter wie auf der Seite; gesetzte Filter stehen oben im Bericht. Seitenzahlen unten rechts.
 
 **Suche und Filter:** Oben steht immer das Suchfeld (Wörter müssen alle passen, `-wort` schließt aus, `"zwei Wörter"`
 genau so, `*` beliebig, eine CVE-Nummer zeigt die Software mit dieser CVE). Das **×** im Feld nimmt die Suche wieder

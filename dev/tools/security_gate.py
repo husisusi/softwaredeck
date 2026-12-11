@@ -202,10 +202,10 @@ for f in allfiles:
 
 # 11. setup.php
 setup = (root / 'setup.php').read_text(encoding='utf-8')
-if "'1.4.4'" not in setup: fail("setup.php: version is not 1.4.4")
+if "'1.5.0'" not in setup: fail("setup.php: version is not 1.5.0")
 if '11.0.0' not in setup or '12.0.99' not in setup: fail('setup.php: GLPI version range changed')
 readme = (root / 'README.md').read_text(encoding='utf-8')
-if '1.4.4' not in readme: fail('README.md: no 1.4.4')
+if '1.5.0' not in readme: fail('README.md: no 1.5.0')
 
 # 12. CVE records (CNA), tab, inventory cache, Ansible export
 cna = code_of(root / 'src/CnaFeed.php')
@@ -286,6 +286,23 @@ uc = code_of(root / 'src/Command/UpdateCommand.php')
 if 'BackgroundRunner::step()' not in uc: fail('UpdateCommand: must use the shared background step')
 if 'posix_geteuid() === 0' not in uc or "PHP_SAPI !== 'cli'" not in uc: fail('UpdateCommand: must refuse root and non-CLI')
 if re.search(r'\$(DB|_GET|_POST|_SESSION)\b|->(add|update|delete)\(', uc): fail('UpdateCommand: no database or request access')
+
+# print pages (PDF): stand-alone HTML only through printResponse() with CSP, read right checked first
+apc = (root / 'src/Controller/AbstractPageController.php').read_text(encoding='utf-8')
+m = re.search(r'protected static function printResponse\(string \$html\): Response\s*\{(.*?)\n    \}', apc, re.S)
+if not m or "'Content-Security-Policy', \"default-src 'none';" not in m.group(1) \
+        or "frame-ancestors 'self'" not in m.group(1) or "'X-Content-Type-Options', 'nosniff'" not in m.group(1):
+    fail('AbstractPageController::printResponse: CSP / nosniff headers missing')
+for f in sorted((root / 'src/Controller').glob('*.php')):
+    t = f.read_text(encoding='utf-8')
+    for rm in re.finditer(r"#\[Route\('([^']*/Print)'[^\n]*\n\s*public function (\w+)\([^)]*\): Response\s*\{(.*?)\n    \}", t, re.S):
+        body = rm.group(3)
+        if not body.lstrip().startswith('$this->checkReadRight();'):
+            fail(f'{rel(f)}: print route {rm.group(1)} must check the read right first')
+        if 'return self::printResponse(' not in body or 'new Response(' in body:
+            fail(f'{rel(f)}: print route {rm.group(1)} must answer through printResponse() (CSP)')
+if not re.search(r"#\[Route\('/Overview/Print'", (root / 'src/Controller/OverviewController.php').read_text(encoding='utf-8')):
+    fail('OverviewController: print route missing')
 
 print('\n'.join('NOTE  ' + n for n in notes))
 if bad:

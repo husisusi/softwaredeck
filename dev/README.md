@@ -39,6 +39,7 @@ only for quick checks.
 | `test_x36_new_cves_first.php` | new CVE records fetched at once, newest first; CVE view says "no version data" instead of "not affected" |
 | `test_x37_public_ip.php` | column "IP address" (public contact address of the GLPI agent): one valid IP per computer, newest agent, read-only query |
 | `test_x38_architecture.php` | column "Architecture" (software version field arch): separate read-only query, cleaned values, never breaks the report |
+| `test_x39_overview_pdf.php` | PDF report of the start page: rows (something to do / all), template contract, page numbers and breaks |
 | `test_x31_review_fixes.php` | code review: search independent of the rating, same release split in overview and report, trimmed comparisons, proxy login, inventory age |
 | `test_x30_family_prefix.php` | report finds the members of a family when the version sits in the middle of the name |
 | `test_x29_name_case.php` | "Git" / "git": names that differ only in case stay apart (MySQL compares without case) |

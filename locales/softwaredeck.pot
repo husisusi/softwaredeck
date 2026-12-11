@@ -7,10 +7,16 @@ msgstr ""
 msgid "\"Fix announced\": the fix is listed in the security data, but the package lists of the release do not offer it yet."
 msgstr ""
 
+msgid "\"OK / update / red\": installations up to date / update available or vulnerability open / action required."
+msgstr ""
+
 msgid "\"Up to date %\" green from"
 msgstr ""
 
 msgid "%1$d of %2$d installations"
+msgstr ""
+
+msgid "%1$d of %2$d installations are up to date."
 msgstr ""
 
 msgid "%1$d–%2$d of %3$d"
@@ -35,6 +41,15 @@ msgid "%d entries loaded."
 msgstr ""
 
 msgid "%d fix(es) announced by the distribution are not yet in the package lists of the release (no \"update missing\" until they are published)."
+msgstr ""
+
+msgid "%d installations may be affected by actively exploited vulnerabilities."
+msgstr ""
+
+msgid "%d need action (end of life or security update missing)."
+msgstr ""
+
+msgid "%d need an update."
 msgstr ""
 
 msgid "%d not rated"
@@ -100,10 +115,10 @@ msgstr ""
 msgid "active filters"
 msgstr ""
 
-msgid "actively exploited"
+msgid "Actively exploited"
 msgstr ""
 
-msgid "Actively exploited"
+msgid "actively exploited"
 msgstr ""
 
 msgid "actively exploited (CISA KEV)"
@@ -202,10 +217,10 @@ msgstr ""
 msgid "Architecture of the installed version, as reported by the inventory"
 msgstr ""
 
-msgid "As of"
+msgid "as of"
 msgstr ""
 
-msgid "as of"
+msgid "As of"
 msgstr ""
 
 msgid "At most %d exceptions are possible."
@@ -347,6 +362,9 @@ msgid "created by"
 msgstr ""
 
 msgid "Created in the report of a software (\"Accept risk…\"). At most 180 days; never valid for actively exploited vulnerabilities; void when a more serious vulnerability appears. Expired exceptions have no effect and are removed after 90 days."
+msgstr ""
+
+msgid "Created with Softwaredeck for GLPI."
 msgstr ""
 
 msgid "critical"
@@ -643,13 +661,16 @@ msgstr ""
 msgid "green from %1$d %%, amber from %2$d %%, red below (settings)"
 msgstr ""
 
+msgid "Green from %1$d %%, amber from %2$d %%, red below (settings)."
+msgstr ""
+
 msgid "hidden"
 msgstr ""
 
-msgid "High"
+msgid "high"
 msgstr ""
 
-msgid "high"
+msgid "High"
 msgstr ""
 
 msgid "High or worse"
@@ -676,16 +697,19 @@ msgstr ""
 msgid "install the security updates of the distribution on %d installations"
 msgstr ""
 
-msgid "installations"
+msgid "Installations"
 msgstr ""
 
-msgid "Installations"
+msgid "installations"
 msgstr ""
 
 msgid "installations affected"
 msgstr ""
 
 msgid "Installations in grace period"
+msgstr ""
+
+msgid "Installations with a critical CVE"
 msgstr ""
 
 msgid "installations with a critical CVE"
@@ -712,10 +736,13 @@ msgstr ""
 msgid "Installations: up to date / update available or vulnerability open / action required (end of life, security update missing)"
 msgstr ""
 
+msgid "installed"
+msgstr ""
+
 msgid "Installed"
 msgstr ""
 
-msgid "installed"
+msgid "Internal document: contains inventory data of your GLPI."
 msgstr ""
 
 msgid "Invalid endoflife.date product: %s"
@@ -775,10 +802,10 @@ msgstr ""
 msgid "Last inventory"
 msgstr ""
 
-msgid "Latest"
+msgid "latest"
 msgstr ""
 
-msgid "latest"
+msgid "Latest"
 msgstr ""
 
 msgid "Lifecycle data and inventory"
@@ -812,6 +839,9 @@ msgid "loading…"
 msgstr ""
 
 msgid "Low"
+msgstr ""
+
+msgid "Management report of this page (summary, what to do first, worst vulnerabilities, software with something to do) - save it as PDF in the print dialog"
 msgstr ""
 
 msgid "manual mapping"
@@ -1006,6 +1036,9 @@ msgstr ""
 msgid "Note: since 2026 the NVD adds version data to only part of the new CVEs. A vulnerability without version data cannot be assigned to a version here. \"0 CVE\" therefore does not mean \"safe\": please also follow the vendor security notices."
 msgstr ""
 
+msgid "Nothing to do: every rated installation is up to date."
+msgstr ""
+
 msgid "Nothing to update on this computer."
 msgstr ""
 
@@ -1024,7 +1057,13 @@ msgstr ""
 msgid "NVD vulnerability data not loaded yet."
 msgstr ""
 
+msgid "of"
+msgstr ""
+
 msgid "of computers"
+msgstr ""
+
+msgid "of the installations are up to date"
 msgstr ""
 
 msgid "of which EOL"
@@ -1064,6 +1103,12 @@ msgid "Only not checked exactly for vulnerabilities"
 msgstr ""
 
 msgid "Only software with %s."
+msgstr ""
+
+msgid "Only software with something to do"
+msgstr ""
+
+msgid "Only the first %1$d of %2$d rows are in this report; the CSV export has all of them."
 msgstr ""
 
 msgid "Only the first %d computers are listed."
@@ -1141,10 +1186,16 @@ msgstr ""
 msgid "packages with data"
 msgstr ""
 
+msgid "Page"
+msgstr ""
+
 msgid "Pages"
 msgstr ""
 
 msgid "PDF / print"
+msgstr ""
+
+msgid "PDF report"
 msgstr ""
 
 msgid "Per page"
@@ -1222,10 +1273,10 @@ msgstr ""
 msgid "Quick filter…"
 msgstr ""
 
-msgid "ransomware"
+msgid "Ransomware"
 msgstr ""
 
-msgid "Ransomware"
+msgid "ransomware"
 msgstr ""
 
 msgid "Rate Debian / Ubuntu packages with the fix versions of the distribution"
@@ -1429,10 +1480,16 @@ msgstr ""
 msgid "Software report: %s"
 msgstr ""
 
+msgid "Software status report"
+msgstr ""
+
 msgid "Software versions"
 msgstr ""
 
 msgid "Software versions settings"
+msgstr ""
+
+msgid "Software with something to do"
 msgstr ""
 
 msgid "Some programs cannot be rated (grey), see below."
@@ -1529,6 +1586,9 @@ msgid "The fix versions of this release do not apply to it, so no CVE verdict."
 msgstr ""
 
 msgid "The history starts now: one value per day is recorded when the overview is opened without filters. The charts appear from the second day on."
+msgstr ""
+
+msgid "The most serious vulnerabilities"
 msgstr ""
 
 msgid "The NVD does not know this product name, it cannot be checked exactly."
@@ -1687,10 +1747,10 @@ msgstr ""
 msgid "update %d installations to %s"
 msgstr ""
 
-msgid "update available"
+msgid "Update available"
 msgstr ""
 
-msgid "Update available"
+msgid "update available"
 msgstr ""
 
 msgid "Update NVD data now"
@@ -1744,10 +1804,10 @@ msgstr ""
 msgid "Version distribution"
 msgstr ""
 
-msgid "Versions"
+msgid "versions"
 msgstr ""
 
-msgid "versions"
+msgid "Versions"
 msgstr ""
 
 msgid "Vulnerabilities"
@@ -1792,6 +1852,9 @@ msgstr ""
 msgid "Where else in the inventory? (CVE view)"
 msgstr ""
 
+msgid "With all software"
+msgstr ""
+
 msgid "With CVE"
 msgstr ""
 
@@ -1814,6 +1877,9 @@ msgid "Without the exception"
 msgstr ""
 
 msgid "Yellow, not red: there is no security data for this package."
+msgstr ""
+
+msgid "yes"
 msgstr ""
 
 msgid "yes (CISA KEV)"

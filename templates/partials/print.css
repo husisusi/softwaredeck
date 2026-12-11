@@ -14,7 +14,11 @@ html, body { margin: 0; background: #ffffff; color: #1d273b; font: 14px/1.45 "In
 .sd-print .sd-card, .sd-print .sd-kpi { break-inside: avoid; }
 .sd-print .sd-machines { break-inside: auto; }
 .sd-print .sd-versions__row { break-inside: avoid; }
-@page { size: A4; margin: 12mm; }
+@page {
+   size: A4; margin: 12mm 12mm 15mm;
+   @bottom-left { content: "Softwaredeck"; font: 600 8pt "Inter", "Segoe UI", Arial, sans-serif; color: #5f6b7a; }
+   @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Inter", "Segoe UI", Arial, sans-serif; color: #5f6b7a; }
+}
 @media print {
    .sd-noprint { display: none !important; }
    .sd-print .sd-page { padding: 0; max-width: none; }
@@ -24,3 +28,37 @@ html, body { margin: 0; background: #ffffff; color: #1d273b; font: 14px/1.45 "In
 .sd-print .sd-kpis { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.5rem; }
 .sd-print .sd-kpi { padding: 0.6rem 0.75rem; }
 .sd-print .sd-kpi__value { font-size: 1.5rem; }
+
+/* icons are not loaded on the print page: "actively exploited" gets a small text mark instead of the flame */
+.sd-print .sd-flame .ti-flame::before { content: "KEV"; font: 700 8pt/1 "Inter", "Segoe UI", Arial, sans-serif; color: #fff;
+   background: #c92a2a; padding: 1px 3px; border-radius: 1px; }
+.sd-print .ti:not(.ti-flame) { display: none; }
+.sd-toolbar__link { color: #fff; text-decoration: underline; }
+
+/* management report of the start page */
+.sd-print--overview .sd-rep-head { border-bottom: 3px solid #1d273b; padding-bottom: 0.6rem; margin-bottom: 1rem; }
+.sd-print--overview .sd-rep-head__brand { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #5f6b7a; }
+.sd-print--overview .sd-rep-title { font-size: 1.7rem; font-weight: 700; margin: 0.15rem 0 0.25rem; letter-spacing: -0.01em; }
+.sd-print--overview .sd-rep-hero { display: grid; grid-template-columns: 210px 1fr; gap: 1.25rem; align-items: center;
+   border: 1px solid var(--sd-border); padding: 1rem 1.25rem; margin-bottom: 1rem; break-inside: avoid; }
+.sd-print--overview .sd-rep-score { text-align: center; padding: 0.8rem 0.5rem; border: 2px solid currentColor; }
+.sd-print--overview .sd-rep-score--success { color: #2b8a3e; background: #ebfbee; }
+.sd-print--overview .sd-rep-score--warning { color: #b35c00; background: #fff4e6; }
+.sd-print--overview .sd-rep-score--danger  { color: #c92a2a; background: #fff5f5; }
+.sd-print--overview .sd-rep-score__value { font: 700 3rem/1 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; letter-spacing: -0.03em; }
+.sd-print--overview .sd-rep-score__label { font-size: 0.8rem; margin-top: 0.35rem; color: #1d273b; }
+.sd-print--overview .sd-rep-verdict { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.sd-print--overview .sd-rep-verdict strong { display: block; }
+.sd-print--overview .sd-card { border: 1px solid var(--sd-border); padding: 0.75rem 1rem; margin-bottom: 1rem; }
+.sd-print--overview .sd-kpis { margin-bottom: 1rem; }
+.sd-print--overview .sd-trend { grid-template-columns: repeat(4, 1fr); gap: 0.5rem 1rem; }
+.sd-print--overview .sd-trend__chart { min-width: 0; max-width: none; }
+.sd-print--overview .sd-trend__label { font-size: 0.75rem; }
+.sd-print--overview .sd-trend__value { font-size: 1.1rem; }
+.sd-print--overview .sd-actions__item { break-inside: avoid; }
+.sd-print--overview .sd-rep-list { break-inside: auto; }
+.sd-print--overview .sd-rep-list tr { break-inside: avoid; }
+.sd-print--overview .sd-rep-foot { margin-top: 1rem; border-top: 1px solid var(--sd-border); padding-top: 0.5rem; }
+@media print {
+   .sd-print--overview .sd-rep-break { break-before: page; }
+}

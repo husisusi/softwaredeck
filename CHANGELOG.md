@@ -2,6 +2,18 @@
 
 All notable changes of Softwaredeck. Versions follow `setup.php` (`PLUGIN_SOFTWAREDECK_VERSION`).
 
+## 1.5.0
+
+* **PDF report of the start page** (button "PDF report", opens a print page; "Save as PDF" in the print dialog):
+  page 1 with the big "up to date %" in its grade colour, one sentence on the state, the overall bar, tiles, the history
+  (only without filters) and "What to do first?" (top 10); then the 10 most serious vulnerabilities (exploited first,
+  with the CISA due date) and the software with something to do (most red first). "With all software" in the toolbar
+  switches to the whole list (at most 1500 rows, the CSV has all). Same rights, filters and data as the page.
+* Both print pages (report of a software, PDF report) show page numbers at the bottom; "actively exploited" is a
+  small "KEV" mark in print (the icon font is not loaded there).
+* Security gate: every print route checks the read right first and answers only through the shared response with the
+  Content-Security-Policy.
+
 ## 1.4.4
 
 * Report (and the "Softwaredeck" tab of a software): new column **Architecture** next to "Version" in the computer list,

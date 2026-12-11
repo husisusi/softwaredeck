@@ -64,25 +64,11 @@ final class ReportController extends AbstractPageController
         $repo    = new SoftwareRepository();
         $options = $repo->getFilterOptions();
 
-        global $CFG_GLPI;
         $html = TemplateRenderer::getInstance()->render('@softwaredeck/print.html.twig', $this->buildParams($filters, $repo) + [
             'filters'   => $filters,
             'options'   => $options,
-            'user'      => (string) ($_SESSION['glpiname'] ?? ''),
-            'lang'      => substr((string) ($_SESSION['glpilanguage'] ?? 'en'), 0, 2),
-            'js_url'    => ($CFG_GLPI['root_doc'] ?? '') . self::BASE . '/js/print.js',
-            'css_url'   => ($CFG_GLPI['root_doc'] ?? '') . self::BASE . '/css/softwaredeck.css',
-        ]);
-
-        $response = new Response($html);
-        $response->headers->set('Content-Type', 'text/html; charset=UTF-8');
-        $response->headers->set('X-Content-Type-Options', 'nosniff');
-        $response->headers->set('Cache-Control', 'no-store, private');
-        $response->headers->set('Referrer-Policy', 'no-referrer');
-        // The print page is stand-alone: only its own script and style are allowed.
-        $response->headers->set('Content-Security-Policy', "default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'");
-        $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
-        return $response;
+        ] + self::printParams());
+        return self::printResponse($html);
     }
 
     /**

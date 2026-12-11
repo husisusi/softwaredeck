@@ -20,6 +20,7 @@
             <a class="btn btn-outline-secondary" href="{{ sd_urls.computers }}"><i class="ti ti-device-desktop" aria-hidden="true"></i> {{ __('Computer view', 'softwaredeck') }}</a>
             <a class="btn btn-outline-secondary" href="{{ sd_urls.cves }}"><i class="ti ti-shield-search" aria-hidden="true"></i> {{ __('CVE view', 'softwaredeck') }}</a>
          {% endif %}
+         <a class="btn btn-outline-secondary" href="{{ print_url }}" target="_blank" rel="noopener" title="{{ __('Management report of this page (summary, what to do first, worst vulnerabilities, software with something to do) - save it as PDF in the print dialog', 'softwaredeck') }}"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> {{ __('PDF report', 'softwaredeck') }}</a>
          <a class="btn btn-outline-secondary" href="{{ csv_url }}" download><i class="ti ti-file-spreadsheet" aria-hidden="true"></i> {{ __('CSV export', 'softwaredeck') }}</a>
          {% if sd_can_config %}
             <a class="btn btn-ghost-secondary" href="{{ sd_urls.config }}"><i class="ti ti-settings" aria-hidden="true"></i> {{ __('Settings', 'softwaredeck') }}</a>

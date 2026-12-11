@@ -91,6 +91,7 @@ abstract class AbstractPageController extends AbstractController
                 'overview' => self::url('/Overview'),
                 'report'   => self::url('/Report'),
                 'print'    => self::url('/Report/Print'),
+                'overview_print' => self::url('/Overview/Print'),
                 'config'   => self::url('/Config'),
                 'computers' => self::url('/Computers'),
                 'cves'      => self::url('/Cves'),
@@ -104,6 +105,35 @@ abstract class AbstractPageController extends AbstractController
             TemplateRenderer::getInstance()->display($template, $params);
             Html::footer();
         });
+    }
+
+    /**
+     * Stand-alone print page (PDF via the print dialog of the browser): no GLPI frame, only the
+     * plugin's own script and style are allowed (Content-Security-Policy), not cached, not framed
+     * by other sites.
+     */
+    protected static function printResponse(string $html): Response
+    {
+        $response = new Response($html);
+        $response->headers->set('Content-Type', 'text/html; charset=UTF-8');
+        $response->headers->set('X-Content-Type-Options', 'nosniff');
+        $response->headers->set('Cache-Control', 'no-store, private');
+        $response->headers->set('Referrer-Policy', 'no-referrer');
+        $response->headers->set('Content-Security-Policy', "default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'");
+        $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+        return $response;
+    }
+
+    /** @return array{user:string, lang:string, js_url:string, css_url:string} common values of the print pages */
+    protected static function printParams(): array
+    {
+        global $CFG_GLPI;
+        return [
+            'user'    => (string) ($_SESSION['glpiname'] ?? ''),
+            'lang'    => substr((string) ($_SESSION['glpilanguage'] ?? 'en'), 0, 2),
+            'js_url'  => ($CFG_GLPI['root_doc'] ?? '') . self::BASE . '/js/print.js',
+            'css_url' => ($CFG_GLPI['root_doc'] ?? '') . self::BASE . '/css/softwaredeck.css',
+        ];
     }
 
     /**
