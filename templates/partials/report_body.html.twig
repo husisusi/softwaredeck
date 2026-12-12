@@ -67,6 +67,16 @@
    {% endif %}
 </section>
 
+{# counts for the status buttons above the computer list #}
+{% set mf = {
+   'notok': r.machines|filter(m => 'notok' in m.flags|default([]))|length,
+   'red': r.machines|filter(m => 'red' in m.flags|default([]))|length,
+   'kev': r.machines|filter(m => 'kev' in m.flags|default([]))|length,
+   'critical': r.machines|filter(m => 'critical' in m.flags|default([]))|length,
+   'cve': r.machines|filter(m => 'cve' in m.flags|default([]))|length,
+   'ok': r.machines|filter(m => 'ok' in m.flags|default([]))|length,
+   'old': r.machines|filter(m => 'old' in m.flags|default([]))|length,
+} %}
 {% if not can_computer %}
 <section class="sd-card sd-machines">
    <h2 class="sd-card__title">{{ __('Computers', 'softwaredeck') }}</h2>
@@ -77,10 +87,48 @@
    <div class="sd-card__titlebar">
       <h2 class="sd-card__title">{{ in_tab|default(false) ? __('Computers that need an update', 'softwaredeck') : __('Computers', 'softwaredeck') }} <span class="sd-muted">({{ r.machines|length }}{% if in_tab|default(false) %} / {{ machines_all|default(0) }}{% endif %})</span></h2>
       {% if not print_mode|default(false) %}
-         <input type="search" data-sd-clear-label="{{ __('Clear filter', 'softwaredeck') }}" class="form-control sd-quickfilter sd-noprint" data-sd-filter="#sd-machines-table"
+         <input type="search" data-sd-clear-label="{{ __('Clear filter', 'softwaredeck') }}" class="form-control sd-quickfilter sd-noprint" data-sd-filter="#sd-machines-table" data-sd-filter-local
                 placeholder="{{ __('Quick filter…', 'softwaredeck') }}" aria-label="{{ __('Quick filter…', 'softwaredeck') }}">
       {% endif %}
    </div>
+   {% if not print_mode|default(false) and r.machines is not empty %}
+      {# status buttons and copy buttons: shown by the script only (without JavaScript they would do nothing) #}
+
+      <div class="sd-mfilter sd-noprint" data-sd-js-only hidden>
+         <div class="sd-segmented" role="group" aria-label="{{ __('Show', 'softwaredeck') }}" data-sd-remember="machflag">
+            {% for b in [
+               {'flag': '', 'label': __('All', 'softwaredeck'), 'n': r.machines|length},
+               {'flag': 'notok', 'label': __('Not up to date', 'softwaredeck'), 'n': mf.notok},
+               {'flag': 'red', 'label': __('Action required', 'softwaredeck'), 'n': mf.red},
+               {'flag': 'kev', 'label': __('Exploited', 'softwaredeck'), 'n': mf.kev},
+               {'flag': 'critical', 'label': __('Critical', 'softwaredeck'), 'n': mf.critical},
+               {'flag': 'cve', 'label': __('With CVE', 'softwaredeck'), 'n': mf.cve},
+               {'flag': 'ok', 'label': __('Up to date', 'softwaredeck'), 'n': mf.ok},
+               {'flag': 'old', 'label': __('Inventory too old', 'softwaredeck'), 'n': mf.old},
+            ] %}
+               {% if b.flag in ['', 'notok'] or b.n > 0 %}
+                  <button type="button" class="sd-segmented__btn" data-sd-filter="#sd-machines-table" data-sd-filter-local data-sd-flag="{{ b.flag }}"
+                          aria-pressed="{{ b.flag == '' ? 'true' : 'false' }}">{{ b.label }} <span class="sd-muted">{{ b.n }}</span></button>
+               {% endif %}
+            {% endfor %}
+         </div>
+         <span class="sd-muted sd-tabfilter__count" data-sd-filter-count="#sd-machines-table" data-sd-filter-local aria-live="polite"
+               data-sd-count-text="{{ __('%1$s of %2$s computers', 'softwaredeck') }}"></span>
+         <span class="sd-tabfilter__actions">
+            <button type="button" class="btn btn-sm btn-link" data-sd-filter-reset="#sd-machines-table" data-sd-filter-local hidden>
+               <i class="ti ti-filter-off" aria-hidden="true"></i> {{ __('Reset filter', 'softwaredeck') }}</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-sd-copy="#sd-machines-table" data-sd-filter-local data-sd-copy-attr="data-sd-name"
+                    data-sd-copied-text="{{ __('%s computer name(s) copied', 'softwaredeck') }}" data-sd-copy-failed="{{ __('Copying is not allowed by the browser.', 'softwaredeck') }}"
+                    title="{{ __('Copy the names of the computers shown (one per line), e.g. for Ansible, Rundeck or a ticket', 'softwaredeck') }}">
+               <i class="ti ti-copy" aria-hidden="true"></i> {{ __('Copy computer names', 'softwaredeck') }}</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-sd-copy="#sd-machines-table" data-sd-filter-local data-sd-copy-attr="data-sd-ip"
+                    data-sd-copied-text="{{ __('%s IP address(es) copied', 'softwaredeck') }}" data-sd-copy-failed="{{ __('Copying is not allowed by the browser.', 'softwaredeck') }}"
+                    title="{{ __('Copy the IP addresses of the computers shown (one per line; computers without an address are left out)', 'softwaredeck') }}">
+               <i class="ti ti-network" aria-hidden="true"></i> {{ __('Copy IP addresses', 'softwaredeck') }}</button>
+            <span class="sd-muted sd-tabfilter__copied" data-sd-copy-status aria-live="polite"></span>
+         </span>
+      </div>
+   {% endif %}
    {% if in_tab|default(false) %}
       <p class="sd-muted">{{ __('Only computers that need something, the most urgent first, at most %d. The full report lists every computer.', 'softwaredeck')|format(machines_max|default(200)) }}</p>
    {% endif %}
@@ -105,7 +153,7 @@
          </thead>
          <tbody>
             {% for m in r.machines %}
-               <tr data-sd-text="{{ (m.name ~ ' ' ~ m.version ~ ' ' ~ m.arch|default('') ~ ' ' ~ m.user|default('') ~ ' ' ~ m.ip|default('') ~ ' ' ~ m.os ~ ' ' ~ m.entity ~ (m.cve_risk ? ' cve' : '') ~ (m.cve_sev != 'none' ? ' ' ~ m.cve_sev : ''))|lower }}">
+               <tr data-sd-flags="{{ m.flags|default([])|join(' ') }}" data-sd-name="{{ m.name }}" data-sd-ip="{{ m.ip|default('') }}" data-sd-text="{{ (m.name ~ ' ' ~ m.version ~ ' ' ~ m.arch|default('') ~ ' ' ~ m.user|default('') ~ ' ' ~ m.ip|default('') ~ ' ' ~ m.os ~ ' ' ~ m.entity ~ (m.cve_risk ? ' cve' : '') ~ (m.cve_sev != 'none' ? ' ' ~ m.cve_sev : ''))|lower }}">
                   <td>
                      {% if can_computer and not print_mode|default(false) %}
                         <a href="{{ computer_url }}{{ m.id }}" class="sd-link">{{ m.name }}</a>

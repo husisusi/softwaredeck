@@ -22,6 +22,9 @@ msgstr "%1$d von %2$d Installationen sind aktuell."
 msgid "%1$d–%2$d of %3$d"
 msgstr "%1$d–%2$d von %3$d"
 
+msgid "%1$s of %2$s computers"
+msgstr "%1$s von %2$s Rechnern"
+
 msgid "%1$s of %2$s programs"
 msgstr "%1$s von %2$s Programmen"
 
@@ -64,11 +67,17 @@ msgstr "%d Up-to-date"
 msgid "%d update available or vulnerability open"
 msgstr "%d Update verfügbar oder Lücke offen"
 
+msgid "%s computer name(s) copied"
+msgstr "%s Rechnername(n) kopiert"
+
 msgid "%s gets no free security updates any more (since %s)."
 msgstr "%s bekommt keine kostenlosen Sicherheitsupdates mehr (seit %s)."
 
 msgid "%s has fixes that are not installed here: update to %s."
 msgstr "%s hat Fixes, die hier fehlen: Update auf %s."
+
+msgid "%s IP address(es) copied"
+msgstr "%s IP-Adresse(n) kopiert"
 
 msgid "%s name(s) copied"
 msgstr "%s Name(n) kopiert"
@@ -115,17 +124,17 @@ msgstr "Handlungsbedarf (Installationen)"
 msgid "active filters"
 msgstr "aktive Filter"
 
-msgid "Actively exploited"
-msgstr "Aktiv ausgenutzt"
-
 msgid "actively exploited"
 msgstr "aktiv ausgenutzt"
 
-msgid "actively exploited (CISA KEV)"
-msgstr "aktiv ausgenutzt (CISA KEV)"
+msgid "Actively exploited"
+msgstr "Aktiv ausgenutzt"
 
 msgid "Actively exploited (CISA KEV)"
 msgstr "Aktiv ausgenutzt (CISA KEV)"
+
+msgid "actively exploited (CISA KEV)"
+msgstr "aktiv ausgenutzt (CISA KEV)"
 
 msgid "Actively exploited (CISA KEV), but the NVD has no version data: possibly affected."
 msgstr "Aktiv ausgenutzt (CISA KEV), aber die NVD hat keine Versionsdaten: möglicherweise betroffen."
@@ -139,11 +148,11 @@ msgstr "Laut CISA KEV aktiv ausgenutzt, aber die NVD hat dazu keine Versionsdate
 msgid "Actively exploited only"
 msgstr "Nur aktiv ausgenutzte"
 
-msgid "Actively exploited vulnerabilities (CISA KEV)"
-msgstr "Aktiv ausgenutzte Sicherheitslücken (CISA KEV)"
-
 msgid "actively exploited vulnerabilities (CISA KEV)"
 msgstr "aktiv ausgenutzte Lücken (CISA KEV)"
+
+msgid "Actively exploited vulnerabilities (CISA KEV)"
+msgstr "Aktiv ausgenutzte Sicherheitslücken (CISA KEV)"
 
 msgid "actively exploited vulnerability (CISA KEV) affects this version"
 msgstr "aktiv ausgenutzte Sicherheitslücke (CISA KEV) betrifft diese Version"
@@ -217,10 +226,10 @@ msgstr "Architektur"
 msgid "Architecture of the installed version, as reported by the inventory"
 msgstr "Architektur der installierten Version, wie sie das Inventar meldet"
 
-msgid "as of"
+msgid "As of"
 msgstr "Stand"
 
-msgid "As of"
+msgid "as of"
 msgstr "Stand"
 
 msgid "At most %d exceptions are possible."
@@ -307,10 +316,10 @@ msgstr "Rechner"
 msgid "Computer view"
 msgstr "Rechner-Sicht"
 
-msgid "computers"
+msgid "Computers"
 msgstr "Rechner"
 
-msgid "Computers"
+msgid "computers"
 msgstr "Rechner"
 
 msgid "computers (CISA KEV)"
@@ -349,8 +358,20 @@ msgstr "Rechner, möglicherweise betroffen (CISA KEV)"
 msgid "Considered: the %d most urgent software products of the overview (with the same filters). Up-to-date versions, accepted risks and versions within the grace period count as no or low priority."
 msgstr "Berücksichtigt: die %d dringendsten Software-Produkte der Übersicht (mit denselben Filtern). Aktuelle Versionen, akzeptierte Risiken und Versionen in der Karenzzeit zählen nicht oder nur gering."
 
+msgid "Copy computer names"
+msgstr "Rechnernamen kopieren"
+
+msgid "Copy IP addresses"
+msgstr "IP-Adressen kopieren"
+
 msgid "Copy names"
 msgstr "Namen kopieren"
+
+msgid "Copy the IP addresses of the computers shown (one per line; computers without an address are left out)"
+msgstr "Die IP-Adressen der angezeigten Rechner kopieren (eine pro Zeile; Rechner ohne Adresse fallen weg)"
+
+msgid "Copy the names of the computers shown (one per line), e.g. for Ansible, Rundeck or a ticket"
+msgstr "Die Namen der angezeigten Rechner kopieren (einer pro Zeile), z. B. für Ansible, Rundeck oder ein Ticket"
 
 msgid "Copy the names of the programs shown (one per line), e.g. for apt or a ticket"
 msgstr "Namen der angezeigten Programme kopieren (einer je Zeile), z. B. für apt oder ein Ticket"
@@ -517,10 +538,10 @@ msgstr "Frist der CISA für diese aktiv ausgenutzte Sicherheitslücke (US-Bundes
 msgid "e.g. linux, windows 11, ubuntu 22.04 -mint"
 msgstr "z. B. linux, windows 11, ubuntu 22.04 -mint"
 
-msgid "End of life"
+msgid "end of life"
 msgstr "End of Life"
 
-msgid "end of life"
+msgid "End of life"
 msgstr "End of Life"
 
 msgid "End of life / too old"
@@ -667,11 +688,11 @@ msgstr "Grün ab %1$d %%, orange ab %2$d %%, darunter rot (Einstellungen)."
 msgid "hidden"
 msgstr "ausgeblendet"
 
-msgid "high"
-msgstr "hoch"
-
 msgid "High"
 msgstr "Hoch"
+
+msgid "high"
+msgstr "hoch"
 
 msgid "High or worse"
 msgstr "Hoch oder schlimmer"
@@ -697,10 +718,10 @@ msgstr "unvollständig"
 msgid "install the security updates of the distribution on %d installations"
 msgstr "Sicherheitsupdates der Distribution auf %d Installationen einspielen"
 
-msgid "Installations"
+msgid "installations"
 msgstr "Installationen"
 
-msgid "installations"
+msgid "Installations"
 msgstr "Installationen"
 
 msgid "installations affected"
@@ -736,11 +757,11 @@ msgstr "Installationen ohne Fix der Distribution"
 msgid "Installations: up to date / update available or vulnerability open / action required (end of life, security update missing)"
 msgstr "Installationen: Up-to-date / Update verfügbar oder Lücke offen / Handlungsbedarf (End of Life, Sicherheitsupdate fehlt)"
 
-msgid "installed"
-msgstr "installiert"
-
 msgid "Installed"
 msgstr "Installiert"
+
+msgid "installed"
+msgstr "installiert"
 
 msgid "Internal document: contains inventory data of your GLPI."
 msgstr "Internes Dokument: enthält Inventardaten Ihres GLPI."
@@ -802,11 +823,11 @@ msgstr "Letzter Download fehlgeschlagen:"
 msgid "Last inventory"
 msgstr "Letztes Inventar"
 
-msgid "latest"
-msgstr "neueste"
-
 msgid "Latest"
 msgstr "Neueste"
+
+msgid "latest"
+msgstr "neueste"
 
 msgid "Lifecycle data and inventory"
 msgstr "Lebenszyklus-Daten und Inventar"
@@ -1032,6 +1053,9 @@ msgstr "Von der NVD noch nicht bewertet"
 
 msgid "Not rated:"
 msgstr "Nicht bewertet:"
+
+msgid "Not up to date"
+msgstr "Nicht aktuell"
 
 msgid "Note: since 2026 the NVD adds version data to only part of the new CVEs. A vulnerability without version data cannot be assigned to a version here. \"0 CVE\" therefore does not mean \"safe\": please also follow the vendor security notices."
 msgstr "Hinweis: Die NVD ergänzt seit 2026 nur noch bei einem Teil der neuen CVEs Versionsdaten. Eine Lücke ohne Versionsdaten kann hier keiner Version zugeordnet werden. „0 CVE“ heißt deshalb nicht „sicher“: Bitte zusätzlich die Sicherheitshinweise der Hersteller beachten."
@@ -1345,11 +1369,11 @@ msgstr "Release-Support"
 msgid "release unknown"
 msgstr "Release unbekannt"
 
-msgid "Released"
-msgstr "Veröffentlicht"
-
 msgid "released"
 msgstr "veröffentlicht"
+
+msgid "Released"
+msgstr "Veröffentlicht"
 
 msgid "Releases"
 msgstr "Releases"
@@ -1417,10 +1441,10 @@ msgstr "sicherheitskritisch"
 msgid "Security relevant software"
 msgstr "Sicherheitskritische Software"
 
-msgid "security update missing"
+msgid "Security update missing"
 msgstr "Sicherheitsupdate fehlt"
 
-msgid "Security update missing"
+msgid "security update missing"
 msgstr "Sicherheitsupdate fehlt"
 
 msgid "Security updates of the distribution (Debian / Ubuntu)"
@@ -1747,10 +1771,10 @@ msgstr "Up-to-date, aber Lücke offen"
 msgid "update %d installations to %s"
 msgstr "%d Installationen auf %s aktualisieren"
 
-msgid "Update available"
+msgid "update available"
 msgstr "Update verfügbar"
 
-msgid "update available"
+msgid "Update available"
 msgstr "Update verfügbar"
 
 msgid "Update NVD data now"
@@ -1804,10 +1828,10 @@ msgstr "Versionscheck"
 msgid "Version distribution"
 msgstr "Versionsverteilung"
 
-msgid "versions"
+msgid "Versions"
 msgstr "Versionen"
 
-msgid "Versions"
+msgid "versions"
 msgstr "Versionen"
 
 msgid "Vulnerabilities"
@@ -1833,6 +1857,9 @@ msgstr "Die Daten zu Sicherheitslücken werden noch geladen. Öffne den ganzen B
 
 msgid "Vulnerability data is up to date."
 msgstr "Daten zu Sicherheitslücken sind auf dem neuesten Stand."
+
+msgid "Vulnerability open"
+msgstr "Lücke offen"
 
 msgid "vulnerability open"
 msgstr "Lücke offen"

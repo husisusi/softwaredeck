@@ -205,4 +205,41 @@
       <tr id="tf-x" data-sd-name="Mystery Tool" data-sd-text="mystery tool 1.0 unknown" data-sd-flags="unknown"><td>Mystery Tool</td><td>1.0</td></tr>
     </tbody></table>
   </details>
-</div><script src="softwaredeck.js"></script></body></html>
+</div>
+<!-- computer list of a report as partials/report_body.html.twig renders it: status buttons, copy names / IPs -->
+<div class="sd-page" id="mf-page">
+<section class="sd-card sd-machines">
+   <div class="sd-card__titlebar">
+      <h2 class="sd-card__title">Computer <span class="sd-muted">(5)</span></h2>
+      <input type="search" data-sd-clear-label="Filter leeren" class="form-control sd-quickfilter sd-noprint" data-sd-filter="#sd-machines-table" data-sd-filter-local id="mf-q">
+   </div>
+   <div class="sd-mfilter sd-noprint" data-sd-js-only hidden id="mf-bar">
+      <div class="sd-segmented" role="group" aria-label="Anzeigen" data-sd-remember="machflag">
+         <button type="button" class="sd-segmented__btn" data-sd-filter="#sd-machines-table" data-sd-filter-local data-sd-flag="" aria-pressed="true" id="mf-all">Alle <span class="sd-muted">5</span></button>
+         <button type="button" class="sd-segmented__btn" data-sd-filter="#sd-machines-table" data-sd-filter-local data-sd-flag="notok" aria-pressed="false" id="mf-notok">Nicht aktuell <span class="sd-muted">3</span></button>
+         <button type="button" class="sd-segmented__btn" data-sd-filter="#sd-machines-table" data-sd-filter-local data-sd-flag="red" aria-pressed="false" id="mf-red">Handlungsbedarf <span class="sd-muted">1</span></button>
+         <button type="button" class="sd-segmented__btn" data-sd-filter="#sd-machines-table" data-sd-filter-local data-sd-flag="ok" aria-pressed="false" id="mf-ok">Up-to-date <span class="sd-muted">2</span></button>
+      </div>
+      <span class="sd-muted sd-tabfilter__count" data-sd-filter-count="#sd-machines-table" data-sd-filter-local aria-live="polite" data-sd-count-text="%1$s von %2$s Rechnern" id="mf-count"></span>
+      <span class="sd-tabfilter__actions">
+         <button type="button" class="btn btn-sm btn-link" data-sd-filter-reset="#sd-machines-table" data-sd-filter-local hidden id="mf-reset">Filter zurücksetzen</button>
+         <button type="button" class="btn btn-sm btn-outline-secondary" data-sd-copy="#sd-machines-table" data-sd-filter-local data-sd-copy-attr="data-sd-name" data-sd-copied-text="%s Rechnername(n) kopiert" data-sd-copy-failed="nicht erlaubt" id="mf-copy-names">Rechnernamen kopieren</button>
+         <button type="button" class="btn btn-sm btn-outline-secondary" data-sd-copy="#sd-machines-table" data-sd-filter-local data-sd-copy-attr="data-sd-ip" data-sd-copied-text="%s IP-Adresse(n) kopiert" data-sd-copy-failed="nicht erlaubt" id="mf-copy-ips">IP-Adressen kopieren</button>
+         <button type="button" class="btn btn-sm btn-outline-secondary" data-sd-copy="#sd-machines-table" data-sd-filter-local data-sd-copy-attr="data-sd-text" data-sd-copied-text="%s" id="mf-copy-bad">nicht erlaubtes Attribut</button>
+         <span class="sd-muted sd-tabfilter__copied" data-sd-copy-status aria-live="polite" id="mf-copied"></span>
+      </span>
+   </div>
+   <table class="table table-hover table-sm sd-table sd-table--zebra" id="sd-machines-table"><thead><tr><th>Computer</th><th>Version</th><th>IP-Adresse</th></tr></thead><tbody>
+      <tr id="mf-1" data-sd-flags="red notok cve kev" data-sd-name="PC-ACC-01" data-sd-ip="10.1.0.11" data-sd-text="pc-acc-01 15.80.1 10.1.0.11"><td><a href="#" class="sd-link">PC-ACC-01</a></td><td>15.80.1</td><td class="sd-ip">10.1.0.11</td></tr>
+      <tr id="mf-2" data-sd-flags="update notok" data-sd-name="PC-HR-07" data-sd-ip="" data-sd-text="pc-hr-07 15.84.3"><td>PC-HR-07</td><td>15.84.3</td><td class="sd-ip">–</td></tr>
+      <tr id="mf-3" data-sd-flags="update notok old" data-sd-name="NB-SALES-3" data-sd-ip="2001:db8::7" data-sd-text="nb-sales-3 15.84.5 2001:db8::7"><td>NB-SALES-3</td><td>15.84.5</td><td class="sd-ip">2001:db8::7</td></tr>
+      <tr id="mf-4" data-sd-flags="ok" data-sd-name="PC-IT-02" data-sd-ip="10.1.0.42" data-sd-text="pc-it-02 15.84.7 10.1.0.42"><td>PC-IT-02</td><td>15.84.7</td><td class="sd-ip">10.1.0.42</td></tr>
+      <tr id="mf-5" data-sd-flags="ok" data-sd-name="PC-IT-03" data-sd-ip="10.1.0.43" data-sd-text="pc-it-03 15.84.7 10.1.0.43"><td>PC-IT-03</td><td>15.84.7</td><td class="sd-ip">10.1.0.43</td></tr>
+   </tbody></table>
+   <p><a href="/plugins/softwaredeck/Report?software=TeamViewer" id="ld-report">Bericht</a>
+      <a href="/plugins/softwaredeck/Overview/Csv" id="ld-csv">CSV</a>
+      <a href="/plugins/softwaredeck/Report?software=X" download id="ld-dl">Download</a>
+      <a href="/front/computer.php" id="ld-glpi">GLPI</a></p>
+</section>
+</div>
+<script src="softwaredeck.js"></script></body></html>

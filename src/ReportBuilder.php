@@ -565,6 +565,13 @@ final class ReportBuilder
                 'last_inventory' => $ts !== false ? date('Y-m-d H:i', $ts) : '',
                 'inventory_old'  => $isOld,
             ];
+            $machines[count($machines) - 1]['flags'] = self::machineFlags(
+                (string) $machines[count($machines) - 1]['status'],
+                (bool) ($eval['cve_risk'] ?? false),
+                (int) ($eval['cve_count'] ?? 0),
+                (string) ($eval['cve_sev'] ?? Cvss::NONE),
+                $isOld
+            );
         }
         // problems first (critical CVEs, exploited CVEs, red, yellow), then name
         $rank = [VersionEvaluator::EOL => 0, VersionEvaluator::BELOW_MIN => 0, VersionEvaluator::SECURITY => 0, VersionEvaluator::OUTDATED => 1, VersionEvaluator::CURRENT_VULN => 1, VersionEvaluator::ACCEPTED => 2, VersionEvaluator::UNKNOWN => 2, VersionEvaluator::CURRENT => 3];
@@ -1213,7 +1220,8 @@ final class ReportBuilder
         }
         foreach ($pcs as &$p) {
             usort($p['problems'], static fn (array $a, array $b): int => [$b['weight'], $a['software']] <=> [$a['weight'], $b['software']]);
-            $p['text'] = implode(' ', array_unique(array_column($p['problems'], 'software')));
+            $p['text']  = implode(' ', array_unique(array_column($p['problems'], 'software')));
+            $p['flags'] = self::computerFlags($p);
         }
         unset($p);
         $list = array_values($pcs);
@@ -1225,6 +1233,60 @@ final class ReportBuilder
             'kev'           => count(array_filter($list, static fn ($p) => $p['kev'] > 0)),
             'critical'      => count(array_filter($list, static fn ($p) => $p['critical'] > 0)),
         ]];
+    }
+
+    /**
+     * Filter flags of one row of a report's computer list (buttons above the list):
+     * ok | update + notok | red + notok | accepted | unknown, and kev, cve, critical, old.
+     *
+     * @return list<string>
+     */
+    public static function machineFlags(string $status, bool $cveRisk, int $cveCount, string $cveSev, bool $old): array
+    {
+        if ($status === VersionEvaluator::CURRENT) {
+            $f = ['ok'];
+        } elseif (in_array($status, VersionEvaluator::RED, true)) {
+            $f = ['red', 'notok'];
+        } elseif (in_array($status, [VersionEvaluator::OUTDATED, VersionEvaluator::CURRENT_VULN], true)) {
+            $f = ['update', 'notok'];
+        } elseif ($status === VersionEvaluator::ACCEPTED) {
+            $f = ['accepted'];
+        } else {
+            $f = ['unknown'];
+        }
+        if ($cveRisk) {
+            $f[] = 'kev';
+        }
+        if ($cveRisk || $cveCount > 0) {
+            $f[] = 'cve';
+        }
+        if ($cveSev === Cvss::CRITICAL) {
+            $f[] = 'critical';
+        }
+        if ($old) {
+            $f[] = 'old';
+        }
+        return $f;
+    }
+
+    /**
+     * Filter flags of one row of the computer view: red, kev, critical, open, update, old.
+     *
+     * @param array<string, mixed> $pc
+     * @return list<string>
+     */
+    public static function computerFlags(array $pc): array
+    {
+        $f = [];
+        foreach (['red' => 'red', 'kev' => 'kev', 'critical' => 'critical', 'open' => 'open', 'outdated' => 'update'] as $field => $flag) {
+            if ((int) ($pc[$field] ?? 0) > 0) {
+                $f[] = $flag;
+            }
+        }
+        if (!empty($pc['inventory_old'])) {
+            $f[] = 'old';
+        }
+        return $f;
     }
 
     /**

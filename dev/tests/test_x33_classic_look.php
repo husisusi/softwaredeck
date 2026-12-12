@@ -8,7 +8,9 @@ T::test('classic look: block at the end, square corners, solid square bars, puls
     T::ok($pos !== false, 'classic block present');
     $tail = substr($css, (int) $pos);
     T::ok(str_contains($tail, '--sd-radius: 2px;'), 'small radius');
-    T::ok(!str_contains($tail, '999px') && !str_contains($tail, '50%;'), 'nothing round in the classic block');
+    // the only round thing: the loading circle (like GLPI's spinner), on request
+    $noLoading = preg_replace('/\.sd-loading__circle \{[^}]*\}/', '', $tail);
+    T::ok(!str_contains($noLoading, '999px') && !str_contains($noLoading, '50%;'), 'nothing round in the classic block');
     T::ok(!str_contains($tail, 'repeating-linear-gradient') && !str_contains($tail, '.sd-bar::after'), 'no lines inside the bars');
     T::ok(str_contains($tail, '.sd-page .sd-bar { height: 1.25rem; gap: 0; }'), 'segments without gaps');
     T::ok(str_contains($tail, '.sd-bg-success   { background: color-mix(in srgb, var(--sd-success) 72%, #fff); }'), 'fill a little lighter than the base colour');

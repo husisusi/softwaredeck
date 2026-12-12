@@ -3,6 +3,8 @@
  *
  * 1. Quick filter for tables: <input data-sd-filter="#table-id">, rows carry data-sd-text;
  *    optional buttons data-sd-flag (rows carry data-sd-flags), two-tone rows (sd-table--zebra).
+ *    Copy buttons data-sd-copy (+ data-sd-copy-attr: data-sd-name or data-sd-ip) copy the
+ *    values of the rows shown, one per line.
  * 2. Background download of the vulnerability data: <div id="sd-feed" data-url="...">.
  *    Calls the plugin's "Feed/Step" URL one request after the other; every call
  *    does at most one request to the NVD on the server (see FeedController).
@@ -11,6 +13,7 @@
  *    in the browser (localStorage, only the value "1" = collapsed, nothing else).
  * 4. Content that GLPI adds later (the Softwaredeck tab on software and computers is
  *    loaded by AJAX): a MutationObserver binds 1. and 3. inside new .sd-page elements.
+ * 6. Loading indicator: a turning circle in the middle while a plugin page is being built.
  *
  * Pure DOM, text is written with textContent only, no innerHTML: no XSS risk
  * from table content or from server answers.
@@ -295,6 +298,11 @@
       btn.dataset.sdBound = '1';
       btn.addEventListener('click', function () {
          var sel = btn.getAttribute('data-sd-copy');
+         // which value of the shown rows: data-sd-name (default) or data-sd-ip
+         var attr = btn.getAttribute('data-sd-copy-attr') || 'data-sd-name';
+         if (attr !== 'data-sd-name' && attr !== 'data-sd-ip') {
+            return;
+         }
          var root = filterRoot(btn);
          var names = [];
          var seen = {};
@@ -310,7 +318,7 @@
                return;
             }
             table.querySelectorAll('tbody tr').forEach(function (row) {
-               var n = row.getAttribute('data-sd-name') || '';
+               var n = (row.getAttribute(attr) || '').trim();
                if (!row.hidden && n !== '' && !seen[n]) {
                   seen[n] = true;
                   names.push(n);
@@ -705,7 +713,93 @@
       });
    }
 
+   // ---- 6. loading indicator (a turning circle in the middle, like GLPI) ----
+   // Plugin pages are built on the server and can take a few seconds (big inventories).
+   // On a click on a link or a form that opens one of them (also from the GLPI menu) a
+   // circle appears in the middle of the screen until the next page is there: no text,
+   // no box, transparent background - the page stays visible.
+
+   var LOADING_PATH = /\/plugins\/softwaredeck\/(Overview|Report|Computers|Cves|Config|Exception(\/Delete)?)\/?$/;
+   var loadingTimer = null;
+   var loadingBox = null;
+
+   function opensPluginPage(url) {
+      var u;
+      try {
+         u = new URL(url, window.location.href);
+      } catch (e) {
+         return false;
+      }
+      if (u.origin !== window.location.origin || !LOADING_PATH.test(u.pathname)) {
+         return false;
+      }
+      // only the anchor changes: no new page
+      return !(u.pathname === window.location.pathname && u.search === window.location.search && u.hash !== '');
+   }
+
+   function showLoading() {
+      if (loadingTimer !== null || !document.body) {
+         return;
+      }
+      // short loads should not flash: the circle comes after a moment
+      loadingTimer = window.setTimeout(function () {
+         if (!loadingBox) {
+            // only the circle, no text and no box, on a transparent layer (as GLPI / Tabler "spinner-border");
+            // screen readers get the state from role="status" and the label
+            loadingBox = document.createElement('div');
+            loadingBox.className = 'sd-loading';
+            var circle = document.createElement('div');
+            circle.className = 'sd-loading__circle';
+            circle.setAttribute('role', 'status');
+            circle.setAttribute('aria-label', (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('de') === 0 ? 'Wird geladen' : 'Loading');
+            loadingBox.appendChild(circle);
+            document.body.appendChild(loadingBox);
+         }
+         loadingBox.hidden = false;
+      }, 150);
+      // safety: a link that gives a file instead of a page never unloads this page
+      window.setTimeout(hideLoading, 60000);
+   }
+
+   function hideLoading() {
+      if (loadingTimer !== null) {
+         window.clearTimeout(loadingTimer);
+         loadingTimer = null;
+      }
+      if (loadingBox) {
+         loadingBox.hidden = true;
+      }
+   }
+
+   function bindLoading() {
+      document.addEventListener('click', function (ev) {
+         if (ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) {
+            return;
+         }
+         var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+         if (!a || a.hasAttribute('download') || a.hasAttribute('data-sd-no-loading')
+            || (a.target && a.target !== '_self')) {
+            return;
+         }
+         if (opensPluginPage(a.href)) {
+            showLoading();
+         }
+      });
+      document.addEventListener('submit', function (ev) {
+         var form = ev.target;
+         if (ev.defaultPrevented || !form || form.tagName !== 'FORM' || (form.target && form.target !== '_self')) {
+            return;
+         }
+         if (opensPluginPage(form.getAttribute('action') || window.location.href)) {
+            showLoading();
+         }
+      });
+      // back/forward from the browser cache: the old page comes back, without the circle
+      window.addEventListener('pageshow', hideLoading);
+   }
+
    function init() {
+      bindLoading();
       bindAll(document);
       bindSlash();
       var feed = document.getElementById('sd-feed');

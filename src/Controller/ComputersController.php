@@ -110,8 +110,12 @@ final class ComputersController extends AbstractPageController
             $reportLinks[$i['name']] = self::url('/Report', $filters->toQuery(['software' => $i['name'], 'search' => '', 'show' => '']));
         }
 
+        // public contact address of the GLPI agent (only for the computers shown, read-only)
+        $shown = array_slice($view['computers'], 0, self::MAX_SHOWN);
+        $shown = ReportBuilder::withAddresses($shown, $repo->getPublicAddresses(array_column($shown, 'id')));
+
         return $this->renderPage(__('Computers to update', 'softwaredeck'), '@softwaredeck/computers.html.twig', [
-            'computers'    => array_slice($view['computers'], 0, self::MAX_SHOWN),
+            'computers'    => $shown,
             'total'        => count($view['computers']),
             'pc_kpi'       => $view['kpi'],
             'families'     => count($wanted),

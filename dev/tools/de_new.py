@@ -509,4 +509,13 @@ NEW_DE = [
     ('PDF report', 'PDF-Bericht'),
     ('Management report of this page (summary, what to do first, worst', 'Bericht dieser Seite für die Leitung (Zusammenfassung, Was zuerst tun?, schwerste Lücken, Software mit Handlungsbedarf) – im Druckdialog als PDF speichern'),
     ('of', 'von'),
+    ('%1$s of %2$s computers', '%1$s von %2$s Rechnern'),
+    ('%s IP address(es) copied', '%s IP-Adresse(n) kopiert'),
+    ('%s computer name(s) copied', '%s Rechnername(n) kopiert'),
+    ('Copy IP addresses', 'IP-Adressen kopieren'),
+    ('Copy computer names', 'Rechnernamen kopieren'),
+    ('Copy the IP addresses of the computers shown (one per line', 'Die IP-Adressen der angezeigten Rechner kopieren (eine pro Zeile; Rechner ohne Adresse fallen weg)'),
+    ('Copy the names of the computers shown (one per line), e.g. for', 'Die Namen der angezeigten Rechner kopieren (einer pro Zeile), z. B. für Ansible, Rundeck oder ein Ticket'),
+    ('Not up to date', 'Nicht aktuell'),
+    ('Vulnerability open', 'Lücke offen'),
 ]

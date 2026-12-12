@@ -22,6 +22,9 @@ msgstr ""
 msgid "%1$d–%2$d of %3$d"
 msgstr ""
 
+msgid "%1$s of %2$s computers"
+msgstr ""
+
 msgid "%1$s of %2$s programs"
 msgstr ""
 
@@ -64,10 +67,16 @@ msgstr ""
 msgid "%d update available or vulnerability open"
 msgstr ""
 
+msgid "%s computer name(s) copied"
+msgstr ""
+
 msgid "%s gets no free security updates any more (since %s)."
 msgstr ""
 
 msgid "%s has fixes that are not installed here: update to %s."
+msgstr ""
+
+msgid "%s IP address(es) copied"
 msgstr ""
 
 msgid "%s name(s) copied"
@@ -115,16 +124,16 @@ msgstr ""
 msgid "active filters"
 msgstr ""
 
-msgid "Actively exploited"
-msgstr ""
-
 msgid "actively exploited"
 msgstr ""
 
-msgid "actively exploited (CISA KEV)"
+msgid "Actively exploited"
 msgstr ""
 
 msgid "Actively exploited (CISA KEV)"
+msgstr ""
+
+msgid "actively exploited (CISA KEV)"
 msgstr ""
 
 msgid "Actively exploited (CISA KEV), but the NVD has no version data: possibly affected."
@@ -139,10 +148,10 @@ msgstr ""
 msgid "Actively exploited only"
 msgstr ""
 
-msgid "Actively exploited vulnerabilities (CISA KEV)"
+msgid "actively exploited vulnerabilities (CISA KEV)"
 msgstr ""
 
-msgid "actively exploited vulnerabilities (CISA KEV)"
+msgid "Actively exploited vulnerabilities (CISA KEV)"
 msgstr ""
 
 msgid "actively exploited vulnerability (CISA KEV) affects this version"
@@ -217,10 +226,10 @@ msgstr ""
 msgid "Architecture of the installed version, as reported by the inventory"
 msgstr ""
 
-msgid "as of"
+msgid "As of"
 msgstr ""
 
-msgid "As of"
+msgid "as of"
 msgstr ""
 
 msgid "At most %d exceptions are possible."
@@ -307,10 +316,10 @@ msgstr ""
 msgid "Computer view"
 msgstr ""
 
-msgid "computers"
+msgid "Computers"
 msgstr ""
 
-msgid "Computers"
+msgid "computers"
 msgstr ""
 
 msgid "computers (CISA KEV)"
@@ -349,7 +358,19 @@ msgstr ""
 msgid "Considered: the %d most urgent software products of the overview (with the same filters). Up-to-date versions, accepted risks and versions within the grace period count as no or low priority."
 msgstr ""
 
+msgid "Copy computer names"
+msgstr ""
+
+msgid "Copy IP addresses"
+msgstr ""
+
 msgid "Copy names"
+msgstr ""
+
+msgid "Copy the IP addresses of the computers shown (one per line; computers without an address are left out)"
+msgstr ""
+
+msgid "Copy the names of the computers shown (one per line), e.g. for Ansible, Rundeck or a ticket"
 msgstr ""
 
 msgid "Copy the names of the programs shown (one per line), e.g. for apt or a ticket"
@@ -517,10 +538,10 @@ msgstr ""
 msgid "e.g. linux, windows 11, ubuntu 22.04 -mint"
 msgstr ""
 
-msgid "End of life"
+msgid "end of life"
 msgstr ""
 
-msgid "end of life"
+msgid "End of life"
 msgstr ""
 
 msgid "End of life / too old"
@@ -667,10 +688,10 @@ msgstr ""
 msgid "hidden"
 msgstr ""
 
-msgid "high"
+msgid "High"
 msgstr ""
 
-msgid "High"
+msgid "high"
 msgstr ""
 
 msgid "High or worse"
@@ -697,10 +718,10 @@ msgstr ""
 msgid "install the security updates of the distribution on %d installations"
 msgstr ""
 
-msgid "Installations"
+msgid "installations"
 msgstr ""
 
-msgid "installations"
+msgid "Installations"
 msgstr ""
 
 msgid "installations affected"
@@ -736,10 +757,10 @@ msgstr ""
 msgid "Installations: up to date / update available or vulnerability open / action required (end of life, security update missing)"
 msgstr ""
 
-msgid "installed"
+msgid "Installed"
 msgstr ""
 
-msgid "Installed"
+msgid "installed"
 msgstr ""
 
 msgid "Internal document: contains inventory data of your GLPI."
@@ -802,10 +823,10 @@ msgstr ""
 msgid "Last inventory"
 msgstr ""
 
-msgid "latest"
+msgid "Latest"
 msgstr ""
 
-msgid "Latest"
+msgid "latest"
 msgstr ""
 
 msgid "Lifecycle data and inventory"
@@ -1031,6 +1052,9 @@ msgid "Not rated by the NVD yet"
 msgstr ""
 
 msgid "Not rated:"
+msgstr ""
+
+msgid "Not up to date"
 msgstr ""
 
 msgid "Note: since 2026 the NVD adds version data to only part of the new CVEs. A vulnerability without version data cannot be assigned to a version here. \"0 CVE\" therefore does not mean \"safe\": please also follow the vendor security notices."
@@ -1345,10 +1369,10 @@ msgstr ""
 msgid "release unknown"
 msgstr ""
 
-msgid "Released"
+msgid "released"
 msgstr ""
 
-msgid "released"
+msgid "Released"
 msgstr ""
 
 msgid "Releases"
@@ -1417,10 +1441,10 @@ msgstr ""
 msgid "Security relevant software"
 msgstr ""
 
-msgid "security update missing"
+msgid "Security update missing"
 msgstr ""
 
-msgid "Security update missing"
+msgid "security update missing"
 msgstr ""
 
 msgid "Security updates of the distribution (Debian / Ubuntu)"
@@ -1747,10 +1771,10 @@ msgstr ""
 msgid "update %d installations to %s"
 msgstr ""
 
-msgid "Update available"
+msgid "update available"
 msgstr ""
 
-msgid "update available"
+msgid "Update available"
 msgstr ""
 
 msgid "Update NVD data now"
@@ -1804,10 +1828,10 @@ msgstr ""
 msgid "Version distribution"
 msgstr ""
 
-msgid "versions"
+msgid "Versions"
 msgstr ""
 
-msgid "Versions"
+msgid "versions"
 msgstr ""
 
 msgid "Vulnerabilities"
@@ -1832,6 +1856,9 @@ msgid "Vulnerability data is still being downloaded. Open the full report to con
 msgstr ""
 
 msgid "Vulnerability data is up to date."
+msgstr ""
+
+msgid "Vulnerability open"
 msgstr ""
 
 msgid "vulnerability open"

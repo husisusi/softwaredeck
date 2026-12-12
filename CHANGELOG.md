@@ -2,6 +2,20 @@
 
 All notable changes of Softwaredeck. Versions follow `setup.php` (`PLUGIN_SOFTWAREDECK_VERSION`).
 
+## 1.6.0
+
+* **Loading indicator:** a turning circle in the middle of the screen while a plugin page is being built (opening it
+  from the GLPI menu, filtering, paging, sorting, opening a report) - no text, no box, transparent background, like
+  GLPI's own spinner (Tabler "spinner-border"). Not for downloads (CSV, Ansible) or the PDF report (new tab); gone again
+  when the browser goes back to a page.
+* **Computer list of a report** (and of the "Softwaredeck" tab of a software): buttons **All / Not up to date / Action
+  required / Exploited / Critical / With CVE / Up to date / Inventory too old** (only those with hits), together with the
+  quick filter; the choice is remembered in the browser. **Copy computer names** and **Copy IP addresses** copy exactly the
+  rows shown, one per line (computers without an address are left out).
+* **Computer view:** new column **IP address** (public contact address of the GLPI agent), the same buttons (Action
+  required, Exploited, Critical, Vulnerability open, Update available, Inventory too old) and the two copy buttons.
+* The quick filters also find IP addresses.
+
 ## 1.5.0
 
 * **PDF report of the start page** (button "PDF report", opens a print page; "Save as PDF" in the print dialog):

@@ -5,7 +5,7 @@ Das Plugin **liest nur**: Es schreibt nichts in die GLPI-Datenbank und schickt n
 Es lädt öffentliche Daten (Support-Enden, Sicherheitslücken, Versionslisten der Hersteller, Paketlisten der
 Distributionen) und vergleicht auf deinem Server.
 
-Version 1.5.0 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
+Version 1.6.0 · Autor: Husisusi · <https://github.com/husisusi/softwaredeck> · Lizenz: GPL-3.0-or-later
 
 ---
 
@@ -98,6 +98,11 @@ Fixes der Distribution je Release, unten die Rechnerliste mit **Architektur** (w
 **IP-Adresse** (die „Öffentliche
 Kontaktadresse“ des GLPI-Agenten aus der Computer-Ansicht; bei mehreren Agenten die des letzten Kontakts, immer nur eine
 Adresse). Knöpfe: **CSV** und **PDF/Drucken**.
+Über der Rechnerliste stehen Knöpfe zum Filtern: **Alle**, **Nicht aktuell** (Update verfügbar, Lücke offen oder
+Handlungsbedarf), **Handlungsbedarf**, **Ausgenutzt**, **Kritisch**, **Mit CVE**, **Up-to-date**, **Inventar zu alt**
+(nur die mit Treffern). Sie wirken zusammen mit dem Schnellfilter (der auch IP-Adressen findet); die Wahl wird im Browser
+gemerkt. **Rechnernamen kopieren** und **IP-Adressen kopieren** kopieren genau die **angezeigten** Zeilen in die
+Zwischenablage, eine pro Zeile (Rechner ohne Adresse fallen bei den IPs weg) – z. B. für Ansible, Rundeck oder ein Ticket.
 
 ### CVE-Ansicht
 Knopf „CVE-Ansicht“: alle CVEs im Bestand, die schlimmsten zuerst, 50 pro Seite. Suche nach CVE-Nummer, Wörtern der
@@ -111,7 +116,9 @@ noch ohne Versionen“ (meist eine neue CVE, Daten kommen mit dem nächsten Hint
 Plugins“ – beides ist keine Entwarnung.
 
 ### Rechner-Sicht
-Knopf „Rechner-Sicht“: Rechner mit den dringendsten Updates zuerst, mit Benutzer und Schnellfilter. Sortiert wird nach
+Knopf „Rechner-Sicht“: Rechner mit den dringendsten Updates zuerst, mit Benutzer, **IP-Adresse** und Schnellfilter.
+Darüber dieselben Knöpfe wie im Bericht (Handlungsbedarf, Ausgenutzt, Kritisch, Lücke offen, Update verfügbar, Inventar
+zu alt) und **Rechnernamen kopieren** / **IP-Adressen kopieren** für die angezeigten Rechner. Sortiert wird nach
 Punkten je Rechner: aktiv ausgenutzte Lücke 1000, kritische Lücke 100, hohe Lücke 20, rot 10, orange 5, gelb 1 (je
 betroffener Software; Ausnahmen und Karenzzeit zählen nicht).
 Knopf **„Ansible-Inventar“**: INI-Datei mit Gruppen `sd_kev` (aktiv ausgenutzt), `sd_critical`, `sd_red`, `sd_open`,
@@ -127,6 +134,11 @@ Bei jeder Software und jedem Computer gibt es den Reiter „Softwaredeck“ (nur
   - **Quelle nicht geprüft** (nur Debian/Ubuntu): Pakete, für die nur die neueste Version im GLPI spricht, weil Softwaredeck die Paketlisten ihrer Quelle nicht lädt (Docker, Mozilla, Zentyal, Backports, von Hand installiert). Sie zählen **nicht** als „Up-to-date“. Auf dem Computer mit `apt list --upgradable` prüfen.
 
 Lange Listen (Reiter, Rechner-Sicht, Rechnerliste im Bericht, CVE-Ansicht) sind **zweifarbig** (jede zweite Zeile leicht abgesetzt), auch nach Filtern und Sortieren. Jedes Suchfeld des Plugins hat ein **×** zum Leeren und markiert die Treffer.
+
+**Ladeanzeige:** Beim Öffnen einer Plugin-Seite (auch aus dem GLPI-Menü), beim Filtern, Blättern und Sortieren erscheint
+nach einem kurzen Moment ein drehender Kreis in der Mitte, bis die Seite da ist – ohne Text, mit durchsichtigem
+Hintergrund (wie in GLPI).
+Downloads (CSV, Ansible) und der PDF-Bericht (neuer Tab) zeigen ihn nicht.
 
 Der Reiter startet keinen Download. Abschaltbar in den Einstellungen („Reiter und Geschwindigkeit“).
 

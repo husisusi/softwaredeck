@@ -558,3 +558,19 @@ th.text-end .sd-sortbtn { justify-content: flex-end; }
 
 /* public contact address (IP) in the computer list of a report */
 .sd-page .sd-ip { font-family: var(--sd-mono); font-variant-numeric: tabular-nums; }
+
+/* loading indicator (public/js/softwaredeck.js, part 6): only a turning circle in the middle, no text, no box,
+   transparent background - like GLPI's own (Tabler "spinner-border"). Not inside .sd-page: it is also shown on GLPI
+   pages (click in the menu). The layer lets clicks through. */
+.sd-loading { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center;
+   background: transparent; pointer-events: none; }
+.sd-loading[hidden] { display: none; }
+.sd-loading__circle { width: 3rem; height: 3rem; border-radius: 50%; border: 0.25rem solid var(--tblr-primary, #206bc4);
+   border-right-color: transparent; animation: sd-spin 0.75s linear infinite; }
+@keyframes sd-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sd-loading__circle { animation-duration: 1.6s; } }
+@media print { .sd-loading { display: none !important; } }
+
+/* status and copy buttons above the computer lists (report, software tab, computer view) */
+.sd-page .sd-mfilter { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin: 0 0 0.75rem; }
+.sd-page .sd-mfilter[hidden] { display: none !important; }
