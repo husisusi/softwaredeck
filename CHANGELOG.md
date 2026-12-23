@@ -2,6 +2,21 @@
 
 All notable changes of Softwaredeck. Versions follow `setup.php` (`PLUGIN_SOFTWAREDECK_VERSION`).
 
+## 1.6.1
+
+* **Fix: Java patch releases.** A fourth version number of Java 9 and newer is a patch release (JEP 322):
+  "17.0.21.1+2" is 17.0.21 patch 1, newer than 17.0.21. Softwaredeck cut Java versions after the third number, so
+  Microsoft Build of OpenJDK 17.0.21.1+2 was reported with a vulnerability whose last affected version is 17.0.21, and
+  a fix published as "17.0.21.1" was read as 17.0.21 (an unpatched 17.0.21 could have passed as fixed).
+  * Versions from the vulnerability data and from the vendor lists keep the fourth number.
+  * An installed version keeps it when a "+" follows ("17.0.21.1+2", also Debian/Ubuntu packages). Without "+"
+    ("17.0.9.9") it stays an installer build number as before (Temurin MSI), which errs on the safe side.
+  * Windows installers that write "17.0.21.1" or "17.0.21.12" as version: the patch release is taken from the
+    software name ("Microsoft Build of OpenJDK 17.0.21.1+2 (x64)") when the first three numbers are the same. The
+    version is still shown as GLPI has it.
+  * "Fixed in" for Java 9 and newer now names the next possible version "≥ 17.0.21.1" (a patch release can fix
+    it) instead of "≥ 17.0.22"; Java 8 stays "≥ 8u392". The hint text says so.
+
 ## 1.6.0
 
 * **Loading indicator:** a turning circle in the middle of the screen while a plugin page is being built (opening it

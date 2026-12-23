@@ -357,12 +357,17 @@ final class VulnMatcher
             return ['text' => null, 'parts' => null, 'gt' => false];
         }
         // Java: the NVD names the LAST AFFECTED update ("21.0.13"). "> 21.0.13" is read as
-        // "21.0.13 is the fix" by mistake, so the next update is shown instead: "≥ 21.0.14".
-        // Only the text changes, "parts" and "gt" (used to order the fixes) stay as they are.
+        // "21.0.13 is the fix" by mistake, so the next possible version is shown instead.
+        // Java 9+ can fix it in a patch release ("21.0.13.1", JEP 322): "≥ 21.0.13.1".
+        // Java 8 has none: "≥ 8u392". Only the text changes, "parts" and "gt" (used to
+        // order the fixes) stay as they are.
         if ($style === VersionUtil::STYLE_JAVA && $fixed['gt'] && $fixed['parts'] !== []) {
             $next = $fixed['parts'];
-            $last = count($next) - 1;
-            $next[$last]++;
+            if (($next[0] ?? 0) >= 9 && count($next) === 3) {
+                $next[] = 1;
+            } else {
+                $next[count($next) - 1]++;
+            }
             return [
                 'text'  => '≥ ' . VersionUtil::format($next, $style),
                 'parts' => $fixed['parts'],
@@ -386,7 +391,8 @@ final class VulnMatcher
     private function parse(string $text, string $style): ?array
     {
         if (!array_key_exists($text, $this->parsed[$style] ?? [])) {
-            $this->parsed[$style][$text] = VersionUtil::parse($text, $style);
+            // versions from the CVE data: a fourth Java number is a patch release, never a build
+            $this->parsed[$style][$text] = VersionUtil::parse($text, $style, true);
         }
         return $this->parsed[$style][$text];
     }

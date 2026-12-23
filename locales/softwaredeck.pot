@@ -148,10 +148,10 @@ msgstr ""
 msgid "Actively exploited only"
 msgstr ""
 
-msgid "actively exploited vulnerabilities (CISA KEV)"
+msgid "Actively exploited vulnerabilities (CISA KEV)"
 msgstr ""
 
-msgid "Actively exploited vulnerabilities (CISA KEV)"
+msgid "actively exploited vulnerabilities (CISA KEV)"
 msgstr ""
 
 msgid "actively exploited vulnerability (CISA KEV) affects this version"
@@ -226,10 +226,10 @@ msgstr ""
 msgid "Architecture of the installed version, as reported by the inventory"
 msgstr ""
 
-msgid "As of"
+msgid "as of"
 msgstr ""
 
-msgid "as of"
+msgid "As of"
 msgstr ""
 
 msgid "At most %d exceptions are possible."
@@ -316,10 +316,10 @@ msgstr ""
 msgid "Computer view"
 msgstr ""
 
-msgid "Computers"
+msgid "computers"
 msgstr ""
 
-msgid "computers"
+msgid "Computers"
 msgstr ""
 
 msgid "computers (CISA KEV)"
@@ -388,10 +388,10 @@ msgstr ""
 msgid "Created with Softwaredeck for GLPI."
 msgstr ""
 
-msgid "critical"
+msgid "Critical"
 msgstr ""
 
-msgid "Critical"
+msgid "critical"
 msgstr ""
 
 msgid "Critical only"
@@ -718,10 +718,10 @@ msgstr ""
 msgid "install the security updates of the distribution on %d installations"
 msgstr ""
 
-msgid "installations"
+msgid "Installations"
 msgstr ""
 
-msgid "Installations"
+msgid "installations"
 msgstr ""
 
 msgid "installations affected"
@@ -757,10 +757,10 @@ msgstr ""
 msgid "Installations: up to date / update available or vulnerability open / action required (end of life, security update missing)"
 msgstr ""
 
-msgid "Installed"
+msgid "installed"
 msgstr ""
 
-msgid "installed"
+msgid "Installed"
 msgstr ""
 
 msgid "Internal document: contains inventory data of your GLPI."
@@ -796,7 +796,7 @@ msgstr ""
 msgid "It gets no security updates from this release: check whether it is still needed (apt autoremove / apt purge) or replace it."
 msgstr ""
 
-msgid "Java: the NVD names the last affected update, the fix is in the next newer one. Only the first three numbers count (21.0.13.1 equals 21.0.13)."
+msgid "Java: the NVD names the last affected update, every newer version has the fix: a patch release like 21.0.13.1 or the next update like 21.0.14."
 msgstr ""
 
 msgid "Keep the inventory totals for 5 minutes (faster pages)"
@@ -1342,10 +1342,10 @@ msgstr ""
 msgid "Red: the release line gets no more updates (end of life)."
 msgstr ""
 
-msgid "reference"
+msgid "Reference"
 msgstr ""
 
-msgid "Reference"
+msgid "reference"
 msgstr ""
 
 msgid "Reference released"
@@ -1756,10 +1756,10 @@ msgstr ""
 msgid "Unknown exception."
 msgstr ""
 
-msgid "up to date"
+msgid "Up to date"
 msgstr ""
 
-msgid "Up to date"
+msgid "up to date"
 msgstr ""
 
 msgid "Up to date %"
@@ -1828,10 +1828,10 @@ msgstr ""
 msgid "Version distribution"
 msgstr ""
 
-msgid "Versions"
+msgid "versions"
 msgstr ""
 
-msgid "versions"
+msgid "Versions"
 msgstr ""
 
 msgid "Vulnerabilities"

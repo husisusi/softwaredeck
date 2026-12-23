@@ -13,22 +13,25 @@ function java_items(): array
     ])];
 }
 
-T::test('Java: "fixed in" names the NEXT update, not the last affected one', function () {
+T::test('Java: "fixed in" names the next possible version, not the last affected one', function () {
     $m    = matcher_for(java_items(), ['oracle:jdk', 'oracle:jre']);
     $java = $m->product('openjdk-21-jre-headless');
-    foreach (['21.0.13.1+2-1~24.04.1', '21.0.13.1+2-1~deb13u1', '21.0.12.1+1-1~24.04.4', '21.0.13'] as $v) {
+    foreach (['21.0.12.1+1-1~24.04.4', '21.0.13'] as $v) {
         $f = $m->scan($java, $v);
         T::eq($f[0]['cve'] ?? null, 'CVE-2026-114938', $v);
-        T::eq($f[0]['fixed'] ?? null, '≥ 21.0.14', $v . ': display text');
+        // Java 9+ can fix it in a patch release (JEP 322): 21.0.13.1 is the next possible version
+        T::eq($f[0]['fixed'] ?? null, '≥ 21.0.13.1', $v . ': display text');
         // ordering data is NOT changed: still "last affected version" + "greater than"
         T::eq($f[0]['fixed_parts'] ?? null, [21, 0, 13], $v . ': parts');
         T::eq($f[0]['fixed_gt'] ?? null, true, $v . ': gt');
     }
-    T::eq($m->scan($java, '21.0.14'), [], '21.0.14 is clean');
-    T::eq($m->scan($java, '21.0.14.1+3-1~24.04.1'), [], 'fourth number ignored, 21.0.14 is clean');
+    // the patch release 21.0.13.1 ("+" = build follows) is newer than the last affected 21.0.13
+    foreach (['21.0.13.1+2-1~24.04.1', '21.0.13.1+2-1~deb13u1', '21.0.14', '21.0.14.1+3-1~24.04.1'] as $v) {
+        T::eq($m->scan($java, $v), [], $v . ' is clean');
+    }
     // another line of the same list
     $f = $m->scan($java, '17.0.20');
-    T::eq($f[0]['fixed'] ?? null, '≥ 17.0.22', '17.0.21 is the last affected one of line 17');
+    T::eq($f[0]['fixed'] ?? null, '≥ 17.0.21.1', '17.0.21 is the last affected one of line 17');
 });
 
 T::test('Java 8: next update after the last affected one', function () {
@@ -70,7 +73,8 @@ T::test('ReportBuilder: newest version with an open serious CVE is "up to date, 
     $v = $it['versions'][0];
     T::eq($v['status'], VersionEvaluator::CURRENT_VULN);
     T::eq($v['color'], 'orange');
-    T::eq($v['cve_update_to'], '≥ 21.0.14');
+    // '21.0.13.1' without "+" and without a hint in the name may be an installer build number: safe side
+    T::eq($v['cve_update_to'], '≥ 21.0.13.1');
     T::eq($v['dpkg'], false);
     T::eq($it['counts'][VersionEvaluator::CURRENT_VULN], 3);
     T::eq($it['counts'][VersionEvaluator::CURRENT], 0);

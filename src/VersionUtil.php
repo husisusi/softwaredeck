@@ -26,6 +26,12 @@ if (!defined('GLPI_ROOT')) {
  *  - java:    major.minor.update, old and new notations are unified:
  *             "1.8.0_391", "8u391", "8.0.3910.11" (Oracle MSI), "8.0.392.8"
  *             (Temurin MSI) -> [8,0,391 or 392];  "17.0.9+9", "17.0.9.9" -> [17,0,9].
+ *             Java 9 and newer can have a fourth number, the patch release
+ *             (JEP 322: "17.0.21.1+2" = 17.0.21 patch 1, build 2) -> [17,0,21,1].
+ *             It counts when a "+" follows it, or when the text comes from the
+ *             vendor or the vulnerability data ($upstream). Without that it is
+ *             read as an installer build number ("17.0.9.9" = 17.0.9 build 9, Temurin
+ *             MSI), which errs on the safe side (older, so rather affected).
  */
 final class VersionUtil
 {
@@ -36,7 +42,7 @@ final class VersionUtil
     /**
      * @return list<int>|null null when the text contains no usable version
      */
-    public static function parse(string $version, string $style = self::STYLE_DEFAULT): ?array
+    public static function parse(string $version, string $style = self::STYLE_DEFAULT, bool $upstream = false): ?array
     {
         $v = trim($version);
         if ($v === '' || strlen($v) > 120) {
@@ -46,7 +52,7 @@ final class VersionUtil
         $v = (string) preg_replace('/^\d+:(?=\d)/', '', $v);
 
         if ($style === self::STYLE_JAVA) {
-            return self::parseJava($v);
+            return self::javaParts($v, $upstream)[0] ?? null;
         }
 
         if (preg_match('/\d+(?:\.\d+)*/', $v, $m, PREG_OFFSET_CAPTURE) !== 1) {
@@ -117,11 +123,6 @@ final class VersionUtil
         return self::javaParts((string) preg_replace('/^\d+:(?=\d)/', '', trim($version)))[1] ?? 0;
     }
 
-    /**
-     * Java notations (see class comment). Result always has 3 parts.
-     *
-     * @return list<int>|null
-     */
     /** Java reading as dotted version ("8.0.2010.9" -> "8.0.201", "8u511" -> "8.0.511"), null if unreadable. */
     public static function javaDotted(string $version): ?string
     {
@@ -129,26 +130,44 @@ final class VersionUtil
         return $p === null ? null : implode('.', $p);
     }
 
-    private static function parseJava(string $v): ?array
+    /**
+     * The installed version with the patch release taken from the software name.
+     * Windows installers often write "17.0.21.1" or "17.0.21.2" as version, which can
+     * not be told apart from a build number; the name "Microsoft Build of OpenJDK
+     * 17.0.21.1+2 (x64)" can. Used only when the first three numbers are the same
+     * and the version itself has no patch release; otherwise the version is returned.
+     */
+    public static function javaWithPatch(string $version, string $name): string
     {
-        return self::javaParts($v)[0] ?? null;
+        if (preg_match('/(?<![\d.])(\d{1,3})\.(\d{1,3})\.(\d{1,4})\.(\d{1,4})\+\d{1,4}(?![\d.])/', $name, $m) !== 1
+            || (int) $m[1] < 9) {
+            return $version;
+        }
+        $own = self::parse($version, self::STYLE_JAVA);
+        if ($own === null || count($own) !== 3 || $own !== [(int) $m[1], (int) $m[2], (int) $m[3]]) {
+            return $version;
+        }
+        return $m[0];
     }
 
     /**
+     * Java notations (see class comment). Result has 3 parts, or 4 with a patch release.
+     *
      * @return array{0:list<int>, 1:int}|null padded parts and the number of parts that were written
      */
-    private static function javaParts(string $v): ?array
+    private static function javaParts(string $v, bool $upstream = false): ?array
     {
         if (preg_match('/^(?:jdk|jre)?[-_ ]?(\d+)u(\d+)/i', $v, $m) === 1) {
             return [[(int) $m[1], 0, (int) $m[2]], 3];
         }
-        if (preg_match('/\d+(?:[._]\d+)*/', $v, $m) !== 1) {
+        if (preg_match('/\d+(?:[._]\d+)*/', $v, $m, PREG_OFFSET_CAPTURE) !== 1) {
             return null;
         }
-        $parts = self::ints($m[0], '._');
+        $parts = self::ints($m[0][0], '._');
         if ($parts === null) {
             return null;
         }
+        $plus = substr($v, $m[0][1] + strlen($m[0][0]), 1) === '+';
         // legacy "1.8.0_391" means Java 8 update 391
         if ($parts[0] === 1 && count($parts) >= 2 && $parts[1] >= 5 && $parts[1] <= 8) {
             array_shift($parts);
@@ -162,6 +181,10 @@ final class VersionUtil
             $parts = [8, 0, $parts[1]];
         }
         $written = count($parts);
+        // JEP 322 patch release ("17.0.21.1+2", or "17.0.21.1" in vendor / CVE data)
+        if ($parts[0] >= 9 && $written >= 4 && ($plus || $upstream)) {
+            return [array_slice($parts, 0, 4), $written];
+        }
         return [array_slice(array_pad($parts, 3, 0), 0, 3), $written];
     }
 

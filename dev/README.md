@@ -41,6 +41,7 @@ only for quick checks.
 | `test_x38_architecture.php` | column "Architecture" (software version field arch): separate read-only query, cleaned values, never breaks the report |
 | `test_x39_overview_pdf.php` | PDF report of the start page: rows (something to do / all), template contract, page numbers and breaks |
 | `test_x40_device_filter.php` | computer lists: status buttons ("not up to date"), copy names / IPs of the rows shown, IP in the computer view, loading circle |
+| `test_x41_java_patch.php` | Java patch releases (JEP 322, "17.0.21.1+2"): parser, patch release from the name, both directions of the CVE check, "fixed in" text |
 | `test_x31_review_fixes.php` | code review: search independent of the rating, same release split in overview and report, trimmed comparisons, proxy login, inventory age |
 | `test_x30_family_prefix.php` | report finds the members of a family when the version sits in the middle of the name |
 | `test_x29_name_case.php` | "Git" / "git": names that differ only in case stay apart (MySQL compares without case) |

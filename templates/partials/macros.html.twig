@@ -166,7 +166,7 @@
                      <span class="sd-muted">{{ v.cve_count }} CVE</span>
                      {% if v.cve_kev > 0 %}{{ m.exploited(false) }}{% endif %}
                      {% if v.cve_update_to %}
-                        <div class="sd-versions__fix"{% if report.cve_java|default(false) %} title="{{ __('Java: the NVD names the last affected update, the fix is in the next newer one. Only the first three numbers count (21.0.13.1 equals 21.0.13).', 'softwaredeck') }}"{% endif %}>{{ __('Fixed in', 'softwaredeck') }} {{ v.cve_update_to }}</div>
+                        <div class="sd-versions__fix"{% if report.cve_java|default(false) %} title="{{ __('Java: the NVD names the last affected update, every newer version has the fix: a patch release like 21.0.13.1 or the next update like 21.0.14.', 'softwaredeck') }}"{% endif %}>{{ __('Fixed in', 'softwaredeck') }} {{ v.cve_update_to }}</div>
                      {% elseif v.status == 'current_vuln' %}
                         <div class="sd-versions__fix">{{ __('No fix known yet', 'softwaredeck') }}</div>
                      {% endif %}

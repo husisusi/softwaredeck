@@ -518,4 +518,5 @@ NEW_DE = [
     ('Copy the names of the computers shown (one per line), e.g. for', 'Die Namen der angezeigten Rechner kopieren (einer pro Zeile), z. B. für Ansible, Rundeck oder ein Ticket'),
     ('Not up to date', 'Nicht aktuell'),
     ('Vulnerability open', 'Lücke offen'),
+    ('Java: the NVD names the last affected update, every newer version has the fix', 'Java: Die NVD nennt das letzte betroffene Update, jede neuere Version enthält den Fix: ein Patch-Release wie 21.0.13.1 oder das nächste Update wie 21.0.14.'),
 ]

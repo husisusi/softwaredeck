@@ -148,11 +148,11 @@ msgstr "Laut CISA KEV aktiv ausgenutzt, aber die NVD hat dazu keine Versionsdate
 msgid "Actively exploited only"
 msgstr "Nur aktiv ausgenutzte"
 
-msgid "actively exploited vulnerabilities (CISA KEV)"
-msgstr "aktiv ausgenutzte Lücken (CISA KEV)"
-
 msgid "Actively exploited vulnerabilities (CISA KEV)"
 msgstr "Aktiv ausgenutzte Sicherheitslücken (CISA KEV)"
+
+msgid "actively exploited vulnerabilities (CISA KEV)"
+msgstr "aktiv ausgenutzte Lücken (CISA KEV)"
 
 msgid "actively exploited vulnerability (CISA KEV) affects this version"
 msgstr "aktiv ausgenutzte Sicherheitslücke (CISA KEV) betrifft diese Version"
@@ -226,10 +226,10 @@ msgstr "Architektur"
 msgid "Architecture of the installed version, as reported by the inventory"
 msgstr "Architektur der installierten Version, wie sie das Inventar meldet"
 
-msgid "As of"
+msgid "as of"
 msgstr "Stand"
 
-msgid "as of"
+msgid "As of"
 msgstr "Stand"
 
 msgid "At most %d exceptions are possible."
@@ -316,10 +316,10 @@ msgstr "Rechner"
 msgid "Computer view"
 msgstr "Rechner-Sicht"
 
-msgid "Computers"
+msgid "computers"
 msgstr "Rechner"
 
-msgid "computers"
+msgid "Computers"
 msgstr "Rechner"
 
 msgid "computers (CISA KEV)"
@@ -388,11 +388,11 @@ msgstr "Angelegt im Report einer Software („Risiko akzeptieren…“). Höchst
 msgid "Created with Softwaredeck for GLPI."
 msgstr "Erstellt mit Softwaredeck für GLPI."
 
-msgid "critical"
-msgstr "kritisch"
-
 msgid "Critical"
 msgstr "Kritisch"
+
+msgid "critical"
+msgstr "kritisch"
 
 msgid "Critical only"
 msgstr "Nur kritische"
@@ -718,10 +718,10 @@ msgstr "unvollständig"
 msgid "install the security updates of the distribution on %d installations"
 msgstr "Sicherheitsupdates der Distribution auf %d Installationen einspielen"
 
-msgid "installations"
+msgid "Installations"
 msgstr "Installationen"
 
-msgid "Installations"
+msgid "installations"
 msgstr "Installationen"
 
 msgid "installations affected"
@@ -757,11 +757,11 @@ msgstr "Installationen ohne Fix der Distribution"
 msgid "Installations: up to date / update available or vulnerability open / action required (end of life, security update missing)"
 msgstr "Installationen: Up-to-date / Update verfügbar oder Lücke offen / Handlungsbedarf (End of Life, Sicherheitsupdate fehlt)"
 
-msgid "Installed"
-msgstr "Installiert"
-
 msgid "installed"
 msgstr "installiert"
+
+msgid "Installed"
+msgstr "Installiert"
 
 msgid "Internal document: contains inventory data of your GLPI."
 msgstr "Internes Dokument: enthält Inventardaten Ihres GLPI."
@@ -796,8 +796,8 @@ msgstr "Es kommt aus den Sicherheitsupdates."
 msgid "It gets no security updates from this release: check whether it is still needed (apt autoremove / apt purge) or replace it."
 msgstr "Es bekommt von diesem Release keine Sicherheitsupdates: Prüfe, ob es noch gebraucht wird (apt autoremove / apt purge), oder ersetze es."
 
-msgid "Java: the NVD names the last affected update, the fix is in the next newer one. Only the first three numbers count (21.0.13.1 equals 21.0.13)."
-msgstr "Java: Die NVD nennt das letzte betroffene Update, der Fix steckt im nächsten neueren. Es zählen nur die ersten drei Zahlen (21.0.13.1 entspricht 21.0.13)."
+msgid "Java: the NVD names the last affected update, every newer version has the fix: a patch release like 21.0.13.1 or the next update like 21.0.14."
+msgstr "Java: Die NVD nennt das letzte betroffene Update, jede neuere Version enthält den Fix: ein Patch-Release wie 21.0.13.1 oder das nächste Update wie 21.0.14."
 
 msgid "Keep the inventory totals for 5 minutes (faster pages)"
 msgstr "Inventar-Summen 5 Minuten aufheben (schnellere Seiten)"
@@ -1342,10 +1342,10 @@ msgstr "Rot: Dieses Release des Betriebssystems hat keinen Support mehr."
 msgid "Red: the release line gets no more updates (end of life)."
 msgstr "Rot: Diese Release-Linie bekommt keine Updates mehr (End of Life)."
 
-msgid "reference"
+msgid "Reference"
 msgstr "Referenz"
 
-msgid "Reference"
+msgid "reference"
 msgstr "Referenz"
 
 msgid "Reference released"
@@ -1756,11 +1756,11 @@ msgstr "Unbekannt"
 msgid "Unknown exception."
 msgstr "Unbekannte Ausnahme."
 
-msgid "up to date"
-msgstr "up-to-date"
-
 msgid "Up to date"
 msgstr "Up-to-date"
+
+msgid "up to date"
+msgstr "up-to-date"
 
 msgid "Up to date %"
 msgstr "Up-to-date %"
@@ -1828,10 +1828,10 @@ msgstr "Versionscheck"
 msgid "Version distribution"
 msgstr "Versionsverteilung"
 
-msgid "Versions"
+msgid "versions"
 msgstr "Versionen"
 
-msgid "versions"
+msgid "Versions"
 msgstr "Versionen"
 
 msgid "Vulnerabilities"

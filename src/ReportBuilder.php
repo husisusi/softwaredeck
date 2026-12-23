@@ -633,14 +633,25 @@ final class ReportBuilder
         // the lifecycle rating compares the Java reading ("8.0.201")
         $isJava = ($vulnProduct['style'] ?? '') === VersionUtil::STYLE_JAVA || self::looksLikeJava($name);
         $evalVersion = static fn (string $ver): string => $isJava ? (VersionUtil::javaDotted($ver) ?? $ver) : $ver;
+        // Java patch release only visible in the name ("Microsoft Build of OpenJDK 17.0.21.1+2 (x64)",
+        // version "17.0.21.1"): rated and scanned as 17.0.21.1, shown as installed
+        if ($isJava) {
+            foreach ($versions as $k => $v) {
+                if (!$v['dpkg']) {
+                    $versions[$k]['ev'] = VersionUtil::javaWithPatch((string) $v['ev'], (string) ($v['raw'] ?? '') !== '' ? (string) $v['raw'] : $name);
+                }
+            }
+            $upstreamRows = array_values(array_filter($versions, static fn (array $v): bool => !$v['dpkg']));
+        }
 
         // other installer variants of the same product (EXE / MSI): their versions count as seen, too
         $siblingRows = [];
         if ($anyUpstream) {
             foreach ($this->siblings[SoftwareFamily::product($name)] ?? [] as $s) {
                 if ($s['family'] !== $name) {
+                    $ev = self::installerVersion($s['raw'], $s['version']) ?? $s['version'];
                     $siblingRows[] = ['raw' => $s['raw'], 'version' => $s['version'],
-                        'ev' => self::installerVersion($s['raw'], $s['version']) ?? $s['version']];
+                        'ev' => $isJava ? VersionUtil::javaWithPatch($ev, $s['raw']) : $ev];
                 }
             }
         }
@@ -686,7 +697,7 @@ final class ReportBuilder
             if ($isJava) {
                 // shown the Java way: "8u511", not "8.0.511"
                 foreach (['latest', 'cycle_latest', 'line_latest'] as $k) {
-                    if (is_string($r[$k] ?? null) && ($jp = VersionUtil::parse($r[$k], VersionUtil::STYLE_JAVA)) !== null) {
+                    if (is_string($r[$k] ?? null) && ($jp = VersionUtil::parse($r[$k], VersionUtil::STYLE_JAVA, true)) !== null) {
                         $r[$k] = VersionUtil::format($jp, VersionUtil::STYLE_JAVA);
                     }
                 }
@@ -806,7 +817,7 @@ final class ReportBuilder
             // vulnerability data proves a newer release: a fixed version ("< 2.7.7"), or a last
             // affected version above the installed one (Java 8 Update 201 alone in GLPI, NVD: up
             // to 8u491 affected). Security update missing. A last affected version equal to the
-            // installed one proves nothing (21.0.13.1 with "<= 21.0.13": stays orange).
+            // installed one proves nothing (21.0.13 with "<= 21.0.13": stays orange).
             $target = $findings !== null && $findings !== [] ? VulnMatcher::updateTarget($findings) : null;
             $newer  = $target !== null && (!$target['gt'] || VersionUtil::compare((array) $target['parts'],
                 VersionUtil::parse((string) $v['ev'], (string) ($vulnProduct['style'] ?? VersionUtil::STYLE_DEFAULT)) ?? []) > 0);
